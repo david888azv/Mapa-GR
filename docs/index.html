@@ -246,7 +246,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.0</div>
+        <div id="headerVersion">v2.11.1</div>
     </div>
 </div>
 
@@ -265,7 +265,7 @@ tr:hover { background: #EEF2F7; }
         <div class="filter-group">
             <h3>🔍 Buscar (sigla, curso ou área)</h3>
             <label><input type="checkbox" id="searchEnabled"> Filtrar por texto</label>
-            <input type="text" id="searchSigla" placeholder="ex: UFPE, Biomédica, ENGENHARIA" disabled
+            <input type="text" id="searchSigla" placeholder="ex: UFPE, Biomédica, ENGENHARIA, código e-MEC" disabled
                 style="width:100%;padding:6px;margin-top:4px;border:1px solid var(--borda);border-radius:4px;font-size:12px;">
             <p style="font-size:10px;color:var(--txt2);margin-top:4px;">Casa a sigla da IES, o nome do curso ou a área ENADE (acento‑insensível). Ex.: "Biomédica" acha a Engenharia Biomédica.</p>
         </div>
@@ -385,13 +385,13 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.0 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.11.1 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.0';
+const VERSION = '2.11.1';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -656,7 +656,11 @@ function filterCursos(f, pool, ignorarFaixa) {
             // Token que É a sigla de uma IES casa só a sigla, e inteira (ver tokensDeSigla).
             const hay = [c.sg, c.nc, c.ar, c.ie, c.mu].map(_srch).join(' ');
             const sg = _srch(c.sg);
-            if (!f.searchTokens.every(t => siglaExata.has(t) ? sg === t : hay.includes(t))) return false;
+            // Token só de dígitos é código e-MEC (do curso ou da IES), comparado
+            // inteiro: "137" não pode trazer o 18033 nem o 1370. Até a v2.11.0 a
+            // busca não olhava os códigos, e procurar o curso pelo e-MEC dava zero.
+            const cod = t => /^\d+$/.test(t) && (String(c.cc) === t || String(c.ci) === t);
+            if (!f.searchTokens.every(t => siglaExata.has(t) ? sg === t : (cod(t) || hay.includes(t)))) return false;
         }
         if ((!global || f.areasParcial) && f.areas.length && !f.areas.includes(c.ar)) return false;
         if ((!global || f.ciclosParcial) && !f.ciclos.includes(c.y)) return false;
@@ -770,7 +774,19 @@ async function analisar() {
     const main = document.getElementById('results');
 
     if (cursos.length === 0) {
-        main.innerHTML = '<div class="card"><h2>Nenhum curso encontrado</h2><p>Ajuste os filtros na barra lateral.</p></div>';
+        // Recorte vazio só por causa da Faixa: diz quantos cursos ela esconde. Até a
+        // v2.11.0 o aviso só saía com algum curso na tela, e um curso "sem conceito"
+        // procurado pelo nome (ex.: Eng. de Redes de Comunicação da UnB, SC no Enade
+        // 2017) parecia não existir no MAPA-GR.
+        const ocultos = cursosOcultosPorFaixa(f, []);
+        let extra = '<p>Ajuste os filtros na barra lateral.</p>';
+        if (ocultos.length) {
+            const porFx = {};
+            ocultos.forEach(c => { const k = rotuloFaixa(c); porFx[k] = (porFx[k] || 0) + 1; });
+            const det = Object.entries(porFx).sort().map(([k, n]) => `${k}: ${n}`).join(' · ');
+            extra = `<p style="font-size:13px;">ℹ️ <b>${ocultos.length} curso(s) atendem a estes filtros, mas estão fora do recorte pelo filtro de Faixa</b> (${det}). Cursos com <b>sem conceito</b> (SC) não receberam faixa do INEP naquele ciclo. <button type="button" onclick="todasFaixas()" style="margin-left:6px;padding:2px 8px;font-size:11px;border:1px solid #F9A825;background:#fff;border-radius:3px;cursor:pointer;">Mostrar todas as faixas</button></p>`;
+        }
+        main.innerHTML = '<div class="card"><h2>Nenhum curso encontrado</h2>' + extra + '</div>';
         setStatus('Filtro vazio');
         return;
     }

@@ -81,8 +81,8 @@ INDEX = [
     ('<label><input type="checkbox" id="searchEnabled"> Filtrar por texto</label>',
      '<label><input type="checkbox" id="searchEnabled"> Filter by text</label>'),
 
-    ('placeholder="ex: UFPE, Biomédica, ENGENHARIA"',
-     'placeholder="e.g.: UFPE, Biomédica, ENGENHARIA"'),
+    ('placeholder="ex: UFPE, Biomédica, ENGENHARIA, código e-MEC"',
+     'placeholder="e.g.: UFPE, Biomédica, ENGENHARIA, e-MEC code"'),
 
     ('Casa a sigla da IES, o nome do curso ou a área ENADE (acento‑insensível). '
      'Ex.: "Biomédica" acha a Engenharia Biomédica.</p>',
@@ -132,7 +132,14 @@ INDEX = [
     ('<option value="1">1 (sem mínimo)</option>', '<option value="1">1 (no minimum)</option>'),
     ("ℹ️ <b>${ocultos.length} curso(s) fora deste recorte pelo filtro de Faixa</b> (${det})${refTxt}. Médias, distribuição, ranking e Top IES não os incluem.",
      "ℹ️ <b>${ocultos.length} programme(s) left out of this selection by the Band filter</b> (${det})${refTxt}. Averages, distribution, ranking and Top institutions do not include them."),
-    ("cursor:pointer;\">Mostrar todas as faixas</button>", "cursor:pointer;\">Show all bands</button>"),
+    ("cursor:pointer;\">Mostrar todas as faixas</button>", "cursor:pointer;\">Show all bands</button>", 2),
+    # aviso no recorte vazio (v2.11.1)
+    ("ℹ️ <b>${ocultos.length} curso(s) atendem a estes filtros, mas estão fora do recorte pelo filtro de Faixa</b> (${det}). Cursos com <b>sem conceito</b> (SC) não receberam faixa do INEP naquele ciclo.",
+     "ℹ️ <b>${ocultos.length} programme(s) match these filters but are left out by the Band filter</b> (${det}). Programmes with <b>no score</b> (SC) received no band from INEP in that cycle."),
+    ("main.innerHTML = '<div class=\"card\"><h2>Nenhum curso encontrado</h2>' + extra + '</div>';",
+     "main.innerHTML = '<div class=\"card\"><h2>No programme found</h2>' + extra + '</div>';"),
+    ("let extra = '<p>Ajuste os filtros na barra lateral.</p>';",
+     "let extra = '<p>Adjust the filters in the sidebar.</p>';"),
     ("const refTxt = nRef ? ` — <b>${nRef} deles da ${escHtml(REF_NOME)}</b>` : '';",
      "const refTxt = nRef ? ` — <b>${nRef} of them from ${escHtml(REF_NOME)}</b>` : '';"),
     ("function rotuloFaixa(c) { return c.pf != null ? 'Faixa ' + c.pf : 'sem conceito'; }",
@@ -277,8 +284,6 @@ INDEX = [
     ("Erro ao carregar metadata.json: ${e.message}", "Failed to load metadata.json: ${e.message}"),
     ("setStatus('Buscando em todas as áreas…')", "setStatus('Searching all fields…')"),
     ("setStatus('Filtro vazio')", "setStatus('No results')"),
-    ("<h2>Nenhum curso encontrado</h2><p>Ajuste os filtros na barra lateral.</p>",
-     "<h2>No programme found</h2><p>Adjust the filters in the sidebar.</p>"),
     ("'🔎 Busca global (todas as áreas)'", "'🔎 Global search (all fields)'", 2),
     ('🔎 <b>Busca global</b> por "<b>${escHtml(f.searchTerm)}</b>" nas 9 grandes áreas. <b>Grau, Modalidade, Categoria, Faixa e Região</b> valem sempre; <b>Área, Ciclo e UF</b> valem quando você desmarca alguma opção (com tudo marcado, a busca cobre todas as áreas, ciclos e UFs).',
      '🔎 <b>Global search</b> for "<b>${escHtml(f.searchTerm)}</b>" across the 9 broad fields. <b>Degree, Mode, Category, Band and Region</b> always apply; <b>Field, Cycle and State</b> apply when you untick some option (with everything ticked, the search covers every field, cycle and state).'),
@@ -1356,17 +1361,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.11.0 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.11.0 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.11.1 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.11.1 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.11.0</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.11.0</h1>"),
-    ("<div>v2.11.0 — Dezembro 2026</div>", "<div>v2.11.0 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.11.1</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.11.1</h1>"),
+    ("<div>v2.11.1 — Dezembro 2026</div>", "<div>v2.11.1 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
