@@ -33,8 +33,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 CENSO_CACHE = os.path.join(BASE, '..', 'censo_sup', 'cache')
 OUT = os.path.join(BASE, 'dados_inep', 'cc_nome.json')
 
-# Ordem crescente: o ultimo (2024) sobrescreve os anteriores em caso de renomeacao.
-ANOS = ['2017', '2021', '2022', '2023', '2024']
+# Ordem crescente: o ultimo (2025) sobrescreve os anteriores em caso de renomeacao.
+ANOS = ['2017', '2021', '2022', '2023', '2024', '2025']
 
 # Conectivos que ficam em minuscula no meio do nome (Title Case pt-BR).
 _MINUS = {'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'a', 'o', 'as', 'os',
@@ -67,14 +67,18 @@ def carregar_ano(ano):
         print(f'  [aviso] microdado {ano} ausente ({zpath}) — pulado')
         return {}
     zf = zipfile.ZipFile(zpath)
+    # ate 2024: MICRODADOS_CADASTRO_CURSOS_<ano>.CSV em latin-1;
+    # 2025 em diante: ces<ano>_microdados_tabela_curso.csv em UTF-8 com BOM
     nome = next((n for n in zf.namelist()
-                 if n.upper().endswith(f'CURSOS_{ano}.CSV')), None)
+                 if n.upper().endswith(f'CURSOS_{ano}.CSV')
+                 or n.upper().endswith('_TABELA_CURSO.CSV')), None)
+    enc = 'utf-8-sig' if nome and nome.upper().endswith('_TABELA_CURSO.CSV') else 'latin-1'
     if nome is None:
         print(f'  [aviso] CSV de CURSOS nao encontrado no zip {ano} — pulado')
         return {}
     out = {}
     with zf.open(nome) as fh:
-        rd = csv.reader(io.TextIOWrapper(fh, encoding='latin-1'), delimiter=';')
+        rd = csv.reader(io.TextIOWrapper(fh, encoding=enc), delimiter=';')
         head = next(rd)
         try:
             ico = head.index('CO_CURSO')
