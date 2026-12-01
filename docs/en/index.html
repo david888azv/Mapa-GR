@@ -250,7 +250,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.0</div>
+        <div id="headerVersion">v2.11.1</div>
     </div>
 </div>
 
@@ -269,7 +269,7 @@ tr:hover { background: #EEF2F7; }
         <div class="filter-group">
             <h3>🔍 Search (acronym, programme or field)</h3>
             <label><input type="checkbox" id="searchEnabled"> Filter by text</label>
-            <input type="text" id="searchSigla" placeholder="e.g.: UFPE, Biomédica, ENGENHARIA" disabled
+            <input type="text" id="searchSigla" placeholder="e.g.: UFPE, Biomédica, ENGENHARIA, e-MEC code" disabled
                 style="width:100%;padding:6px;margin-top:4px;border:1px solid var(--borda);border-radius:4px;font-size:12px;">
             <p style="font-size:10px;color:var(--txt2);margin-top:4px;">Matches the institution acronym, the programme name or the ENADE field (accent-insensitive). Data are in Portuguese: e.g. "Biomédica" finds Engenharia Biomédica (Biomedical Engineering).</p>
         </div>
@@ -389,13 +389,13 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.0 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.11.1 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.0';
+const VERSION = '2.11.1';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -671,7 +671,11 @@ function filterCursos(f, pool, ignorarFaixa) {
             // Token que É a sigla de uma IES casa só a sigla, e inteira (ver tokensDeSigla).
             const hay = [c.sg, c.nc, c.ar, c.ie, c.mu].map(_srch).join(' ');
             const sg = _srch(c.sg);
-            if (!f.searchTokens.every(t => siglaExata.has(t) ? sg === t : hay.includes(t))) return false;
+            // Token só de dígitos é código e-MEC (do curso ou da IES), comparado
+            // inteiro: "137" não pode trazer o 18033 nem o 1370. Até a v2.11.0 a
+            // busca não olhava os códigos, e procurar o curso pelo e-MEC dava zero.
+            const cod = t => /^\d+$/.test(t) && (String(c.cc) === t || String(c.ci) === t);
+            if (!f.searchTokens.every(t => siglaExata.has(t) ? sg === t : (cod(t) || hay.includes(t)))) return false;
         }
         if ((!global || f.areasParcial) && f.areas.length && !f.areas.includes(c.ar)) return false;
         if ((!global || f.ciclosParcial) && !f.ciclos.includes(c.y)) return false;
@@ -785,7 +789,19 @@ async function analisar() {
     const main = document.getElementById('results');
 
     if (cursos.length === 0) {
-        main.innerHTML = '<div class="card"><h2>No programme found</h2><p>Adjust the filters in the sidebar.</p></div>';
+        // Recorte vazio só por causa da Faixa: diz quantos cursos ela esconde. Até a
+        // v2.11.0 o aviso só saía com algum curso na tela, e um curso "sem conceito"
+        // procurado pelo nome (ex.: Eng. de Redes de Comunicação da UnB, SC no Enade
+        // 2017) parecia não existir no MAPA-GR.
+        const ocultos = cursosOcultosPorFaixa(f, []);
+        let extra = '<p>Adjust the filters in the sidebar.</p>';
+        if (ocultos.length) {
+            const porFx = {};
+            ocultos.forEach(c => { const k = rotuloFaixa(c); porFx[k] = (porFx[k] || 0) + 1; });
+            const det = Object.entries(porFx).sort().map(([k, n]) => `${k}: ${n}`).join(' · ');
+            extra = `<p style="font-size:13px;">ℹ️ <b>${ocultos.length} programme(s) match these filters but are left out by the Band filter</b> (${det}). Programmes with <b>no score</b> (SC) received no band from INEP in that cycle. <button type="button" onclick="todasFaixas()" style="margin-left:6px;padding:2px 8px;font-size:11px;border:1px solid #F9A825;background:#fff;border-radius:3px;cursor:pointer;">Show all bands</button></p>`;
+        }
+        main.innerHTML = '<div class="card"><h2>No programme found</h2>' + extra + '</div>';
         setStatus('No results');
         return;
     }
