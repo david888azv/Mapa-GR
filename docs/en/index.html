@@ -250,7 +250,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.1</div>
+        <div id="headerVersion">v2.11.2</div>
     </div>
 </div>
 
@@ -263,6 +263,7 @@ tr:hover { background: #EEF2F7; }
 <div class="container">
     <div class="sidebar" id="sidebar">
         <div class="filter-group" style="margin-bottom:10px;">
+            <button onclick="showQuickHelp()" class="btn" style="width:100%;background:#E91E63;color:#fff;margin-bottom:6px;" title="The three steps to build a search or analysis">🧭 Quick help: how to search</button>
             <button onclick="trocarIes()" class="btn btn-secondary" style="width:100%;">↺ Change reference institution</button>
             <p id="refAtual" style="font-size:10px;color:var(--txt2);margin-top:4px;line-height:1.3;"></p>
         </div>
@@ -375,6 +376,7 @@ tr:hover { background: #EEF2F7; }
         <button class="btn" onclick="window.open('en/estatisticas.html','_blank')" style="background:#FF5722;color:#fff;margin-top:16px;">📊 ENADE statistics</button>
         <button class="btn" onclick="window.open('en/censo.html','_blank')" style="background:#1565C0;color:#fff;margin-top:4px;">📈 Higher Education Census 2017-2025</button>
         <button class="btn" onclick="abrirHelp()" style="background:#607D8B;color:#fff;margin-top:4px;">? Help / Documentation</button>
+        <button class="btn" onclick="showLicenseModal(true)" style="background:#78909C;color:#fff;margin-top:4px;" title="Review the terms of use, the data source and how to cite MAPA-GR">📜 Terms of use</button>
         <button class="btn" onclick="sugerir()" style="background:#00897B;color:#fff;margin-top:16px;" title="Ask for a change, report wrong data or suggest an improvement">💡 Suggest an improvement</button>
     </div>
 
@@ -389,13 +391,13 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.1 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.11.2 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.1';
+const VERSION = '2.11.2';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1242,12 +1244,62 @@ function sugerir() {
     });
 })();
 
+// Ajuda rápida: os três passos de uma busca (v2.11.2). Abre sozinha logo após o
+// "Concordo" da primeira visita, antes do seletor de instituição, e pelo botão da
+// barra lateral. Fecha pelo botão, Esc ou clique fora; depois chama `_aposAjuda`
+// (o seletor, no fluxo da primeira visita).
+let _aposAjuda = null;
+function _escAjuda(e) { if (e.key === 'Escape') fecharQuickHelp(); }
+function fecharQuickHelp() {
+    const ov = document.getElementById('quickHelpOverlay');
+    if (!ov) return;
+    ov.remove();
+    document.removeEventListener('keydown', _escAjuda);
+    const seguir = _aposAjuda; _aposAjuda = null;
+    if (seguir) seguir();
+}
+function showQuickHelp(depois) {
+    if (document.getElementById('quickHelpOverlay')) return;
+    _aposAjuda = typeof depois === 'function' ? depois : null;
+    const ov = document.createElement('div');
+    ov.id = 'quickHelpOverlay';
+    ov.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:9998;display:flex;align-items:center;justify-content:center;';
+    const passo = (n, cor, titulo, texto) => `<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;text-align:left;">
+        <div style="flex:0 0 32px;height:32px;border-radius:50%;background:${cor};color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;">${n}</div>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#2C3E50;"><strong>${titulo}</strong> ${texto}</p></div>`;
+    ov.innerHTML = `<div style="background:#fff;border-radius:12px;padding:26px 28px;max-width:640px;width:92%;box-shadow:0 8px 32px rgba(0,0,0,.4);max-height:90vh;overflow-y:auto;">
+        <h2 style="color:#0F244A;font-size:19px;margin-bottom:4px;text-align:center;">🧭 How to search MAPA-GR</h2>
+        <p style="color:#666;font-size:12px;margin-bottom:16px;text-align:center;">Three steps to build a search or analysis.</p>
+        ${passo(1, '#1565C0', 'Choose what to compare.', 'Click the broad-field tab at the top of the screen (Exact Sciences, Engineering, Health…). In the sidebar, tick the ENADE <b>Fields</b>, a single <b>Cycle</b> (so the ranking does not mix assessments from different years), the <b>Degree type</b>, the <b>Delivery mode</b> and the <b>Category</b>. To find an institution or a programme, tick <b>Filter by text</b> and type the acronym, the name or the e-MEC code (e.g. “UFPE Engenharia”).')}
+        ${passo(2, '#F57C00', 'Set the scope.', 'The <b>CPC/ENADE band</b> filter starts with only 3, 4 and 5 ticked: also tick 1, 2 and <b>No score</b> to see every programme. Narrow down by <b>Region</b> and <b>State</b> if you wish, and pick the <b>Main metric</b>: continuous CPC up to the 2023 cycle, or % of graduates at or above the standard for Enade 2025.')}
+        ${passo(3, '#2E7D32', 'Click Analyse.', 'You get the summary, the distribution by band, the ranking and the Top institutions, with your reference institution highlighted (★). <b>Report</b> and <b>Export CSV</b> take the results with you; the Comparator, the ENADE Statistics and the Census pages round off the analysis.')}
+        <p style="font-size:11px;color:#777;margin:4px 0 14px;text-align:center;">Details on each indicator are under <b>? Help / Documentation</b> in the sidebar.</p>
+        <div style="text-align:center;"><button type="button" onclick="fecharQuickHelp()" style="background:#E91E63;color:#fff;border:none;padding:10px 36px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">Got it</button></div>
+    </div>`;
+    ov.addEventListener('click', e => { if (e.target === ov) fecharQuickHelp(); });
+    document.addEventListener('keydown', _escAjuda);
+    document.body.appendChild(ov);
+}
+
 // License / disclaimer modal
 const LICENSE_KEY = 'mapa-gr-license-accepted-v1';
-function showLicenseModal() {
-    try { if (localStorage.getItem(LICENSE_KEY) === '1') { startRefPicker(); return; } } catch(e){}
+// reabrir = true: chamado pelo botão "Termos de uso" da barra lateral. A janela
+// aparece mesmo para quem já concordou e, ao fechar, não reinicia o seletor de
+// instituição (v2.11.2). Na primeira visita o fluxo segue o de antes.
+let _licencaReaberta = false;
+function _escLicenca(e) { if (e.key === 'Escape') acceptLicense(); }
+function showLicenseModal(reabrir) {
+    if (document.getElementById('licenseOverlay')) return;
+    if (!reabrir) {
+        try { if (localStorage.getItem(LICENSE_KEY) === '1') { startRefPicker(); return; } } catch(e){}
+    }
+    _licencaReaberta = !!reabrir;
     const overlay = document.createElement('div');
     overlay.id = 'licenseOverlay';
+    if (reabrir) {
+        overlay.addEventListener('click', e => { if (e.target === overlay) acceptLicense(); });
+        document.addEventListener('keydown', _escLicenca);
+    }
     overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
     overlay.innerHTML = `<div style="background:#fff;border-radius:12px;padding:32px;max-width:620px;width:92%;box-shadow:0 8px 32px rgba(0,0,0,.4);text-align:center;max-height:90vh;overflow-y:auto;">
         <h2 style="color:#0F244A;margin-bottom:4px;font-size:22px;font-weight:800;letter-spacing:1px;">MAPA-GR</h2>
@@ -1282,8 +1334,11 @@ function showLicenseModal() {
 function acceptLicense() {
     try { localStorage.setItem(LICENSE_KEY, '1'); } catch(e){}
     const ov = document.getElementById('licenseOverlay');
-    if (ov) ov.remove();
-    startRefPicker();
+    if (!ov) return;            // já fechada: Esc, clique fora e botão não somam
+    ov.remove();
+    document.removeEventListener('keydown', _escLicenca);
+    if (_licencaReaberta) { _licencaReaberta = false; return; }
+    showQuickHelp(startRefPicker);
 }
 
 // ── Seletor de instituição de referência (pós-consentimento) ──────────
