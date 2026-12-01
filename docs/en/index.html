@@ -250,7 +250,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.2</div>
+        <div id="headerVersion">v2.11.3</div>
     </div>
 </div>
 
@@ -391,13 +391,13 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.2 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.11.3 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.2';
+const VERSION = '2.11.3';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1281,8 +1281,9 @@ function showQuickHelp(depois) {
     document.body.appendChild(ov);
 }
 
-// License / disclaimer modal
-const LICENSE_KEY = 'mapa-gr-license-accepted-v1';
+// License / disclaimer modal. Chave v2 desde a v2.11.3: quem concordou na v1
+// volta a ver os termos uma vez e, depois deles, a ajuda rápida.
+const LICENSE_KEY = 'mapa-gr-license-accepted-v2';
 // reabrir = true: chamado pelo botão "Termos de uso" da barra lateral. A janela
 // aparece mesmo para quem já concordou e, ao fechar, não reinicia o seletor de
 // instituição (v2.11.2). Na primeira visita o fluxo segue o de antes.
