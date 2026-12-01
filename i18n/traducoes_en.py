@@ -407,6 +407,22 @@ INDEX = [
 
     ('style="background:#607D8B;color:#fff;margin-top:4px;">? Ajuda / Documentação</button>',
      'style="background:#607D8B;color:#fff;margin-top:4px;">? Help / Documentation</button>'),
+    ('title="Rever os termos de uso, a fonte dos dados e como citar o MAPA-GR">📜 Termos de uso</button>',
+     'title="Review the terms of use, the data source and how to cite MAPA-GR">📜 Terms of use</button>'),
+    # ajuda rapida (v2.11.2)
+    ('title="Os três passos para montar uma busca ou análise">🧭 Ajuda rápida: como pesquisar</button>',
+     'title="The three steps to build a search or analysis">🧭 Quick help: how to search</button>'),
+    ("🧭 Como pesquisar no MAPA-GR</h2>", "🧭 How to search MAPA-GR</h2>"),
+    ("Três passos para montar uma busca ou análise.</p>", "Three steps to build a search or analysis.</p>"),
+    ("'Escolha o que comparar.', 'Clique na aba da grande área, no alto da tela (Exatas, Engenharias, Saúde…). Na barra lateral, marque as <b>Áreas</b> ENADE, um único <b>Ciclo</b> (assim o ranking não mistura avaliações de anos diferentes), o <b>Grau</b>, a <b>Modalidade</b> e a <b>Categoria</b>. Para achar uma instituição ou um curso, marque <b>Filtrar por texto</b> e digite a sigla, o nome ou o código e-MEC (ex.: “UFPE Engenharia”).'",
+     "'Choose what to compare.', 'Click the broad-field tab at the top of the screen (Exact Sciences, Engineering, Health…). In the sidebar, tick the ENADE <b>Fields</b>, a single <b>Cycle</b> (so the ranking does not mix assessments from different years), the <b>Degree type</b>, the <b>Delivery mode</b> and the <b>Category</b>. To find an institution or a programme, tick <b>Filter by text</b> and type the acronym, the name or the e-MEC code (e.g. “UFPE Engenharia”).'"),
+    ("'Ajuste a abrangência.', 'A <b>Faixa CPC/ENADE</b> abre só com 3, 4 e 5: marque também 1, 2 e <b>Sem conceito</b> para ver todos os cursos. Restrinja por <b>Região</b> e <b>UF</b>, se quiser, e escolha a <b>Métrica principal</b>: CPC contínuo até o ciclo 2023, ou % concl. ≥ padrão para o Enade 2025.'",
+     "'Set the scope.', 'The <b>CPC/ENADE band</b> filter starts with only 3, 4 and 5 ticked: also tick 1, 2 and <b>No score</b> to see every programme. Narrow down by <b>Region</b> and <b>State</b> if you wish, and pick the <b>Main metric</b>: continuous CPC up to the 2023 cycle, or % of graduates at or above the standard for Enade 2025.'"),
+    ("'Clique em Analisar.', 'Aparecem o resumo, a distribuição por faixa, o ranking e o Top IES, com a sua instituição de referência destacada (★). <b>Relatório</b> e <b>Exportar CSV</b> levam o resultado; o Comparador, as Estatísticas ENADE e o Censo completam a análise.'",
+     "'Click Analyse.', 'You get the summary, the distribution by band, the ranking and the Top institutions, with your reference institution highlighted (★). <b>Report</b> and <b>Export CSV</b> take the results with you; the Comparator, the ENADE Statistics and the Census pages round off the analysis.'"),
+    ("Detalhes de cada indicador estão em <b>? Ajuda / Documentação</b>, na barra lateral.</p>",
+     "Details on each indicator are under <b>? Help / Documentation</b> in the sidebar.</p>"),
+    ('font-weight:700;cursor:pointer;">Entendi</button>', 'font-weight:700;cursor:pointer;">Got it</button>'),
     ('title="Pedir um ajuste, apontar um dado errado ou sugerir uma melhoria">💡 Sugerir melhoria</button>',
      'title="Ask for a change, report wrong data or suggest an improvement">💡 Suggest an improvement</button>'),
     ('<p style="font-size:11px;color:#7F8C8D;margin-bottom:6px;">Clique no cabeçalho para reordenar.</p>',
@@ -1361,17 +1377,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.11.1 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.11.1 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.11.2 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.11.2 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.11.1</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.11.1</h1>"),
-    ("<div>v2.11.1 — Dezembro 2026</div>", "<div>v2.11.1 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.11.2</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.11.2</h1>"),
+    ("<div>v2.11.2 — Dezembro 2026</div>", "<div>v2.11.2 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
