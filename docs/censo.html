@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F244A">
-<title>MAPA-GR — Censo da Educação Superior 2017-2024</title>
-<meta name="description" content="Matrículas, ingressantes e concluintes da graduação brasileira no Censo da Educação Superior (INEP), de 2017 a 2024.">
+<title>MAPA-GR — Censo da Educação Superior 2017-2025</title>
+<meta name="description" content="Matrículas, ingressantes e concluintes da graduação brasileira no Censo da Educação Superior (INEP), de 2017 a 2025.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
 <link rel="canonical" href="https://david888azv.github.io/Mapa-GR/censo.html">
@@ -16,14 +16,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAPA-GR">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="MAPA-GR — Censo da Educação Superior 2017-2024">
-<meta property="og:description" content="Matrículas, ingressantes e concluintes da graduação brasileira no Censo da Educação Superior (INEP), de 2017 a 2024.">
+<meta property="og:title" content="MAPA-GR — Censo da Educação Superior 2017-2025">
+<meta property="og:description" content="Matrículas, ingressantes e concluintes da graduação brasileira no Censo da Educação Superior (INEP), de 2017 a 2025.">
 <meta property="og:url" content="https://david888azv.github.io/Mapa-GR/censo.html">
 <meta property="og:image" content="https://david888azv.github.io/Mapa-GR/icons/icon-512.png">
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MAPA-GR — Censo da Educação Superior 2017-2024">
-<meta name="twitter:description" content="Matrículas, ingressantes e concluintes da graduação brasileira no Censo da Educação Superior (INEP), de 2017 a 2024.">
+<meta name="twitter:title" content="MAPA-GR — Censo da Educação Superior 2017-2025">
+<meta name="twitter:description" content="Matrículas, ingressantes e concluintes da graduação brasileira no Censo da Educação Superior (INEP), de 2017 a 2025.">
 <meta name="twitter:image" content="https://david888azv.github.io/Mapa-GR/icons/icon-512.png">
 <script src="chart.umd.min.js"></script>
 <style>
@@ -190,7 +190,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
     <div class="header-left">
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir filtros">&#9776;</button>
         <img src="icons/icon-192.png" alt="Mapa-GR" class="header-icon">
-        <h1><span>MAPA-GR</span> &#8212; Censo da Educa&#231;&#227;o Superior 2017-2024</h1>
+        <h1><span>MAPA-GR</span> &#8212; Censo da Educa&#231;&#227;o Superior 2017-2025</h1>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
         <div class="meta">
@@ -212,12 +212,14 @@ table.data-table .neg{color:#C62828;font-weight:600;}
     <div class="sidebar" id="sidebar">
         <div class="filter-group">
             <h3>&#128196; Censo INEP</h3>
-            <p style="font-size:11px;color:var(--txt2);margin-bottom:6px;">Fonte: <strong>Portal INEP &#8212; Microdados do Censo da Educa&#231;&#227;o Superior</strong> (2017, 2021, 2022, 2023, 2024). Agregados nacionais, por regi&#227;o, UF, &#225;rea e IES.</p>
+            <p style="font-size:11px;color:var(--txt2);margin-bottom:6px;">Fonte: <strong>Portal INEP &#8212; Microdados do Censo da Educa&#231;&#227;o Superior</strong> (2017, 2021, 2022, 2023, 2024, 2025). Agregados nacionais, por regi&#227;o, UF, &#225;rea e IES.</p>
+            <p style="font-size:10px;color:var(--txt2);margin-bottom:6px;">Em 2025 o INEP passou a publicar os recortes (sexo, cor/ra&#231;a, idade, FIES, PROUNI, cotas, PcD) com supress&#227;o de c&#233;lulas de at&#233; 3 alunos por local de oferta (LGPD). Os totais de cada curso s&#227;o exatos; s&#243; a reparti&#231;&#227;o por UF da parte suprimida &#233; estimada pela propor&#231;&#227;o de matr&#237;culas. A modalidade semipresencial existe a partir de 2025.</p>
         </div>
 
         <div class="filter-group">
             <h3>Ano de refer&#234;ncia</h3>
-            <label><input type="radio" name="ano" value="2024" checked> 2024 (mais recente)</label>
+            <label><input type="radio" name="ano" value="2025" checked> 2025 (mais recente)</label>
+            <label><input type="radio" name="ano" value="2024"> 2024</label>
             <label><input type="radio" name="ano" value="2023"> 2023</label>
             <label><input type="radio" name="ano" value="2022"> 2022</label>
             <label><input type="radio" name="ano" value="2021"> 2021</label>
@@ -256,6 +258,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
             <h3>Modalidade</h3>
             <label><input type="checkbox" class="mod-chk" value="1" checked> Presencial</label>
             <label><input type="checkbox" class="mod-chk" value="2" checked> EAD</label>
+            <label><input type="checkbox" class="mod-chk" value="3" checked> Semipresencial (2025+)</label>
         </div>
 
         <div class="filter-group">
@@ -334,7 +337,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.10.4';
+const VERSION = '2.11.0';
 
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
@@ -353,7 +356,7 @@ const AREA_CORES = {
 };
 
 const GRAU_LABEL = {'1':'Bacharelado','2':'Licenciatura','3':'Tecnol\u00f3gico','4':'\u00c1rea b\u00e1sica'};
-const MOD_LABEL  = {'1':'Presencial','2':'EAD'};
+const MOD_LABEL  = {'1':'Presencial','2':'EAD','3':'Semipresencial'};
 const CAT_LABEL = {
     '1':'P\u00fablica Federal', '2':'P\u00fablica Estadual', '3':'P\u00fablica Municipal',
     '4':'Privada c/ fins lucrativos', '5':'Privada s/ fins lucrativos', '7':'Especial'
@@ -1033,7 +1036,7 @@ function renderGm(f) {
     ['mod','grau','modEvol'].forEach(k => { if (_charts[k]) { try { _charts[k].destroy(); } catch(e){} delete _charts[k]; } });
     const rows = filterAgg(DATA.agregacoes_por_ano.por_uf_ga_mod_grau[f.ano] || [], f);
 
-    const byMod = { '1':0, '2':0 };
+    const byMod = { '1':0, '2':0, '3':0 };
     const byGrau = { '1':0, '2':0, '3':0, '4':0 };
     rows.forEach(r => {
         byMod[r.mod] = (byMod[r.mod]||0) + (r[f.metrica]||0);
@@ -1046,7 +1049,7 @@ function renderGm(f) {
     if (elM) {
         _charts.mod = new Chart(elM, {
             type: 'pie',
-            data: { labels: modLabels, datasets:[{ data: modData, backgroundColor:['#2196F3','#FF9800'] }] },
+            data: { labels: modLabels, datasets:[{ data: modData, backgroundColor:['#2196F3','#FF9800','#8E24AA'] }] },
             options: { responsive:true, maintainAspectRatio:false,
                 plugins:{ legend:{ position:'right' }, tooltip: tooltipPct() } }
         });
@@ -1074,6 +1077,10 @@ function renderGm(f) {
         const rr = filterAgg(DATA.agregacoes_por_ano.por_uf_ga_mod_grau[y] || [], f);
         return rr.filter(r => r.mod === '2').reduce((s,r) => s + (r.mat||0), 0);
     });
+    const semi = anos.map(y => {
+        const rr = filterAgg(DATA.agregacoes_por_ano.por_uf_ga_mod_grau[y] || [], f);
+        return rr.filter(r => r.mod === '3').reduce((s,r) => s + (r.mat||0), 0);
+    });
     const elE = document.getElementById('chartModEvol');
     if (elE) {
         _charts.modEvol = new Chart(elE, {
@@ -1081,7 +1088,9 @@ function renderGm(f) {
             data: { labels: anos, datasets:[
                 { label:'Presencial', data: pres, borderColor:'#1976D2', backgroundColor:'rgba(25,118,210,0.15)', fill:true, tension:0.25, pointRadius:5 },
                 { label:'EAD',        data: ead,  borderColor:'#F57C00', backgroundColor:'rgba(245,124,0,0.15)', fill:true, tension:0.25, pointRadius:5 },
-            ]},
+            ].concat(semi.some(v => v > 0) ? [
+                { label:'Semipresencial', data: semi, borderColor:'#8E24AA', backgroundColor:'rgba(142,36,170,0.15)', fill:true, tension:0.25, pointRadius:5 },
+            ] : [])},
             options: { responsive:true, maintainAspectRatio:false,
                 plugins: { legend:{ display:true }, tooltip: tooltipSimple() },
                 scales: { y:{ beginAtZero:true } }

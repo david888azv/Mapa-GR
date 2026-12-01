@@ -184,8 +184,8 @@ INDEX = [
      'margin-top:4px;">🏆 TOP 10 / 27 — Best and worst rated programmes</button>'),
     ('margin-top:16px;">📊 Estatísticas ENADE</button>',
      'margin-top:16px;">📊 ENADE statistics</button>'),
-    ('margin-top:4px;">📈 Censo Ed. Superior 2017-2024</button>',
-     'margin-top:4px;">📈 Higher Education Census 2017-2024</button>'),
+    ('margin-top:4px;">📈 Censo Ed. Superior 2017-2025</button>',
+     'margin-top:4px;">📈 Higher Education Census 2017-2025</button>'),
     # ======================================================================
     # Strings do JAVASCRIPT. Aqui mora o cuidado principal desta tabela: ao
     # lado de rotulo de interface ha nome de instituicao, sigla e chave de
@@ -207,7 +207,7 @@ INDEX = [
     # --------------------------------------------- modal de licenca/creditos
     ("Monitoramento e Análise da Formação Acadêmica na Graduação</p>",
      "Monitoring and Analysis of Undergraduate Education</p>"),
-    ("v${VERSION} — Novembro 2026</p>", "v${VERSION} — November 2026</p>"),
+    ("v${VERSION} — Dezembro 2026</p>", "v${VERSION} — December 2026</p>"),
     ("Prof. Titular David Lima Azevedo</p>", "Prof. David Lima Azevedo, Full Professor</p>"),
     ("Grupo de Dinâmica e Ab Initio (GDAI) · Núcleo de Estrutura da Matéria · Instituto de Física — UnB<br>",
      "Dynamics and Ab Initio Group (GDAI) · Matter Structure Centre · Institute of Physics — UnB<br>"),
@@ -1061,25 +1061,33 @@ CENSO = [
     ("const REGIAO_LABEL = { N:'Norte', NE:'Nordeste', CO:'Centro-Oeste', SE:'Sudeste', S:'Sul' };",
      "const REGIAO_LABEL = { N:'North', NE:'Northeast', CO:'Central-West', SE:'Southeast', S:'South' };"),
     # ------------------------------------------------------------------ <head>
-    ("<title>MAPA-GR — Censo da Educação Superior 2017-2024</title>",
-     "<title>MAPA-GR — Higher Education Census 2017-2024</title>"),
+    ("<title>MAPA-GR — Censo da Educação Superior 2017-2025</title>",
+     "<title>MAPA-GR — Higher Education Census 2017-2025</title>"),
 
     # --------------------------------------------------------------- cabecalho
     ('aria-label="Abrir filtros">&#9776;</button>', 'aria-label="Open filters">&#9776;</button>'),
-    ("<h1><span>MAPA-GR</span> &#8212; Censo da Educa&#231;&#227;o Superior 2017-2024</h1>",
-     "<h1><span>MAPA-GR</span> &#8212; Higher Education Census 2017-2024</h1>"),
+    ("<h1><span>MAPA-GR</span> &#8212; Censo da Educa&#231;&#227;o Superior 2017-2025</h1>",
+     "<h1><span>MAPA-GR</span> &#8212; Higher Education Census 2017-2025</h1>"),
     ("            &#8592; Voltar\n", "            &#8592; Back\n"),
 
     # ------------------------------------------------------------ barra lateral
     ("<h3>&#128196; Censo INEP</h3>", "<h3>&#128196; INEP Census</h3>"),
     ("Fonte: <strong>Portal INEP &#8212; Microdados do Censo da Educa&#231;&#227;o Superior</strong> "
-     "(2017, 2021, 2022, 2023, 2024). Agregados nacionais, por regi&#227;o, UF, &#225;rea e IES.</p>",
+     "(2017, 2021, 2022, 2023, 2024, 2025). Agregados nacionais, por regi&#227;o, UF, &#225;rea e IES.</p>",
      "Source: <strong>INEP portal &#8212; Higher Education Census microdata</strong> "
-     "(2017, 2021, 2022, 2023, 2024). Aggregated nationally and by region, state, field and "
+     "(2017, 2021, 2022, 2023, 2024, 2025). Aggregated nationally and by region, state, field and "
      "institution.</p>"),
+    ("Em 2025 o INEP passou a publicar os recortes (sexo, cor/ra&#231;a, idade, FIES, PROUNI, cotas, PcD) "
+     "com supress&#227;o de c&#233;lulas de at&#233; 3 alunos por local de oferta (LGPD). Os totais de cada "
+     "curso s&#227;o exatos; s&#243; a reparti&#231;&#227;o por UF da parte suprimida &#233; estimada pela "
+     "propor&#231;&#227;o de matr&#237;culas. A modalidade semipresencial existe a partir de 2025.</p>",
+     "From 2025 on, INEP publishes the breakdowns (sex, race, age, FIES, PROUNI, quotas, disability) "
+     "with cells of up to 3 students per teaching site suppressed (data-protection law). Each "
+     "programme's totals are exact; only the state-level split of the suppressed part is estimated "
+     "from the share of enrolments. The blended (semi-presential) mode exists from 2025 on.</p>"),
     ("<h3>Ano de refer&#234;ncia</h3>", "<h3>Reference year</h3>"),
-    ('value="2024" checked> 2024 (mais recente)</label>',
-     'value="2024" checked> 2024 (most recent)</label>'),
+    ('value="2025" checked> 2025 (mais recente)</label>',
+     'value="2025" checked> 2025 (most recent)</label>'),
     ("Na aba <em>Evolu&#231;&#227;o</em> todos os anos s&#227;o exibidos simultaneamente.</p>",
      "The <em>Trend</em> tab shows every year at once.</p>"),
     ("<h3>M&#233;trica principal</h3>", "<h3>Main metric</h3>"),
@@ -1110,6 +1118,14 @@ CENSO = [
      'class="mod-chk" value="1" checked> On campus</label>'),
     ('class="mod-chk" value="2" checked> EAD</label>',
      'class="mod-chk" value="2" checked> Distance learning</label>'),
+    ('class="mod-chk" value="3" checked> Semipresencial (2025+)</label>',
+     'class="mod-chk" value="3" checked> Blended (2025+)</label>'),
+    # rotulos de modalidade nos graficos (v2.11.0)
+    ("const MOD_LABEL  = {'1':'Presencial','2':'EAD','3':'Semipresencial'};",
+     "const MOD_LABEL  = {'1':'On campus','2':'Distance learning','3':'Blended'};"),
+    ("{ label:'Presencial', data: pres,", "{ label:'On campus', data: pres,"),
+    ("{ label:'EAD',        data: ead,", "{ label:'Distance learning', data: ead,"),
+    ("{ label:'Semipresencial', data: semi,", "{ label:'Blended', data: semi,"),
     ("<h3>Grau Acad&#234;mico</h3>", "<h3>Degree type</h3>"),
     ('class="grau-chk" value="1" checked> Bacharelado</label>',
      'class="grau-chk" value="1" checked> Bachelor</label>'),
@@ -1340,17 +1356,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.10.4 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.10.4 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.11.0 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.11.0 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.10.4</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.10.4</h1>"),
-    ("<div>v2.10.4 — Novembro 2026</div>", "<div>v2.10.4 — November 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.11.0</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.11.0</h1>"),
+    ("<div>v2.11.0 — Dezembro 2026</div>", "<div>v2.11.0 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
