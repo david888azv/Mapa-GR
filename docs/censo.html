@@ -337,7 +337,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.5';
+const VERSION = '2.11.6';
 
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
@@ -985,7 +985,7 @@ function renderReg(f) {
                     backgroundColor: ufEntries.map(e => REGIAO_CORES[UF_REGIAO[e[0]]] || '#999') }] },
             options: { responsive:true, maintainAspectRatio:false,
                 plugins: { legend:{ display:false }, tooltip: tooltipSimple() },
-                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0, font: { size: 10 } } }, y:{ beginAtZero:true } }
+                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0 } }, y:{ beginAtZero:true } }
             }
         });
     }
