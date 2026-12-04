@@ -341,7 +341,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.4';
+const VERSION = '2.11.5';
 
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
@@ -989,7 +989,7 @@ function renderReg(f) {
                     backgroundColor: ufEntries.map(e => REGIAO_CORES[UF_REGIAO[e[0]]] || '#999') }] },
             options: { responsive:true, maintainAspectRatio:false,
                 plugins: { legend:{ display:false }, tooltip: tooltipSimple() },
-                scales: { y:{ beginAtZero:true } }
+                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0, font: { size: 10 } } }, y:{ beginAtZero:true } }
             }
         });
     }
@@ -1575,7 +1575,7 @@ async function exportPNGs() {
     // ("createObjectURL ... Overload resolution failed"). Cada aba é mostrada por um instante para o
     // Chart.js redesenhar no tamanho real, e só então o PNG é gerado; ao fim, volta a aba que estava aberta.
     const canvases = [...document.querySelectorAll('#results canvas')];
-    if (!canvases.length) { toast('No charts to export'); return; }
+    if (!canvases.length) { toast('No chart to export'); return; }
     const d = new Date();
     const pad = n => String(n).padStart(2,'0');
     const stamp = d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
@@ -1629,7 +1629,7 @@ async function exportPNGs() {
     const close= () => { sidebar.classList.remove('open'); overlay.classList.remove('show'); };
     toggle.addEventListener('click', () => { sidebar.classList.contains('open') ? close() : open(); });
     overlay.addEventListener('click', close);
-    // v2.11.4: on mobile, close the menu on Update (it covered ☰ and the results)
+    // v2.11.4: no celular, fecha o menu ao Atualizar (o menu cobria o ☰ e os resultados), como o Analisar do painel
     document.addEventListener('click', (e) => {
         if (window.innerWidth > 768) return;
         const b = e.target && e.target.closest ? e.target.closest('button') : null;
