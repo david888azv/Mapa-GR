@@ -288,7 +288,7 @@ table.data-table tr:hover{background:#FFE0B2;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.5';
+const VERSION = '2.11.6';
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
     'AL':'NE','BA':'NE','CE':'NE','MA':'NE','PB':'NE','PE':'NE','PI':'NE','RN':'NE','SE':'NE',
@@ -809,7 +809,7 @@ function renderRegCharts(cursos) {
                 plugins: { legend: { display: false },
                     tooltip: { callbacks: { label: function(ctx) { var e = ufEntries[ctx.dataIndex]; return [e[0] + ': ' + e[1].cursos + ' cursos', 'Region: ' + REGIAO_LABELS[UF_REGIAO[e[0]]]]; } } }
                 },
-                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0, font: { size: 10 } } }, y: { beginAtZero: true } }
+                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0 } }, y: { beginAtZero: true } }
             }
         });
     }
@@ -826,7 +826,7 @@ function renderRegCharts(cursos) {
                 plugins: { legend: { display: false },
                     tooltip: { callbacks: { label: function(ctx) { var e = ufEntriesNi[ctx.dataIndex]; return [e[0] + ': ' + e[1].ni.toLocaleString('en-US') + ' registered', 'Sat the exam: ' + e[1].np.toLocaleString('en-US')]; } } }
                 },
-                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0, font: { size: 10 } } }, y: { beginAtZero: true } }
+                scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0 } }, y: { beginAtZero: true } }
             }
         });
     }

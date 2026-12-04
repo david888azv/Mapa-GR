@@ -250,7 +250,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.5</div>
+        <div id="headerVersion">v2.11.6</div>
     </div>
 </div>
 
@@ -391,13 +391,13 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.5 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.11.6 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.5';
+const VERSION = '2.11.6';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1037,7 +1037,7 @@ function renderCharts(cursos, f) {
         },
         options: { responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0, font: { size: 10 } } }, y: { beginAtZero: true, title: { display: true, text: 'No. of programmes' } } } }
+            scales: { x: { ticks: { autoSkip: false, maxRotation: 90, minRotation: 0 } }, y: { beginAtZero: true, title: { display: true, text: 'No. of programmes' } } } }
     });
 
     // 4. Evolução temporal
