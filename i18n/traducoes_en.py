@@ -1329,6 +1329,18 @@ CENSO = [
     ("'Relatório TXT salvo'", "'TXT report saved'"),
     ("'Nenhum gráfico para exportar'", "'No chart to export'"),
     ("' gráficos exportados'", "' charts exported'"),
+    # v2.11.7: menu de escolha dos gráficos PNG
+    ("'Gráficos PNG: escolha quais gerar'", "'PNG charts: choose which to generate'"),
+    ("'Cada gráfico já segue os filtros aplicados. Desmarque os que não quer baixar.'",
+     "'Each chart already follows the filters applied. Untick the ones you do not want to download.'"),
+    ("'Marcar todos'", "'Select all'"),
+    ("'Desmarcar todos'", "'Clear all'"),
+    ("'Cancelar'", "'Cancel'"),
+    ("'Gerar'", "'Generate'"),
+    ("'Todos os {n} gráficos serão gerados'", "'All {n} charts will be generated'"),
+    ("'{k} de {n} gráficos serão gerados'", "'{k} of {n} charts will be generated'"),
+    ("'1 de {n} gráficos será gerado'", "'1 of {n} charts will be generated'"),
+    ("'Nenhum gráfico marcado'", "'No chart selected'"),
 
     # -------------------------------------------------------- JS: relatorio TXT
     ("'  MAPA-GR — CENSO DA EDUCAÇÃO SUPERIOR'", "'  MAPA-GR — HIGHER EDUCATION CENSUS'"),

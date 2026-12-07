@@ -113,6 +113,26 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx
     padding:12px 20px;border-radius:8px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3);
     opacity:0;transition:opacity .3s;z-index:999;}
 .toast.show{opacity:1;}
+/* v2.11.7: menu de escolha dos gráficos PNG */
+.png-sel-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px;}
+.png-sel{background:#fff;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.35);width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;}
+.png-sel h3{font-size:16px;color:var(--txt);padding:14px 16px 4px;}
+.png-sel-dica{font-size:11px;color:var(--txt2);padding:0 16px 8px;}
+.png-sel-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);background:#f8f9fa;}
+.png-sel-bar button{padding:6px 12px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;background:var(--azul);color:#fff;}
+.png-sel-bar button.sec{background:#90A4AE;}
+.png-sel-cont{margin-left:auto;font-size:12px;font-weight:700;color:var(--censo1);}
+.png-sel-lista{overflow-y:auto;padding:6px 16px 10px;flex:1;}
+.png-sel-grupo{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--txt2);margin:10px 0 4px;}
+.png-sel-lista label{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 2px;cursor:pointer;border-radius:4px;}
+.png-sel-lista label:hover{background:#f1f5f9;}
+.png-sel-lista input{margin-top:2px;width:16px;height:16px;flex:none;}
+.png-sel-num{color:var(--txt2);font-variant-numeric:tabular-nums;flex:none;}
+.png-sel-pe{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid var(--borda);}
+.png-sel-pe button{padding:9px 16px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;}
+.png-sel-pe .ok{background:#FF9800;color:#fff;}
+.png-sel-pe .ok:disabled{background:#ccc;cursor:not-allowed;}
+.png-sel-pe .cancelar{background:#eceff1;color:var(--txt);}
 
 .status-bar{background:var(--azul3);color:#aaa;padding:4px 24px;font-size:11px;
     display:flex;justify-content:space-between;}
@@ -341,7 +361,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.11.6';
+const VERSION = '2.11.7';
 
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
@@ -1570,12 +1590,77 @@ function exportReport() {
     toast('TXT report saved');
 }
 
-async function exportPNGs() {
+// v2.11.7: antes de gerar os PNGs, um menu lista todos os gráficos (agrupados pela aba, todos marcados);
+// o usuário desmarca os que não quer, ou usa Marcar todos / Desmarcar todos, e vê quantos serão gerados.
+const PNG_TX = {
+    titulo: 'PNG charts: choose which to generate',
+    dica: 'Each chart already follows the filters applied. Untick the ones you do not want to download.',
+    marcar: 'Select all', desmarcar: 'Clear all', cancelar: 'Cancel', gerar: 'Generate',
+    todos: 'All {n} charts will be generated',
+    alguns: '{k} of {n} charts will be generated',
+    um: '1 of {n} charts will be generated',
+    zero: 'No chart selected'
+};
+function exportPNGs() {
+    const canvases = [...document.querySelectorAll('#results canvas')];
+    if (!canvases.length) { toast('No chart to export'); return; }
+    const velho = document.getElementById('pngSel'); if (velho) velho.remove();
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const ov = el('div', 'png-sel-ov'); ov.id = 'pngSel';
+    const box = el('div', 'png-sel'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'pngSelTit');
+    const tit = el('h3', null, PNG_TX.titulo); tit.id = 'pngSelTit';
+    const bar = el('div', 'png-sel-bar');
+    const bTodos = el('button', null, PNG_TX.marcar), bNenhum = el('button', 'sec', PNG_TX.desmarcar), cont = el('span', 'png-sel-cont');
+    bTodos.type = bNenhum.type = 'button'; cont.setAttribute('aria-live', 'polite');
+    bar.append(bTodos, bNenhum, cont);
+    const lista = el('div', 'png-sel-lista');
+    let grupo = null;
+    const caixas = canvases.map((cv, i) => {
+        const panel = cv.closest('.section-panel');
+        const aba = panel ? document.querySelector('.tab-sec[data-sec="' + panel.id + '"]') : null;
+        const g = aba ? aba.textContent.trim() : '';
+        if (g && g !== grupo) { grupo = g; lista.append(el('div', 'png-sel-grupo', g)); }
+        const card = cv.closest('.card'), h2 = card ? card.querySelector('h2') : null;
+        const lab = el('label'), cb = el('input');
+        cb.type = 'checkbox'; cb.checked = true;
+        lab.append(cb, el('span', 'png-sel-num', String(i + 1).padStart(2, '0')), el('span', null, h2 ? h2.textContent.trim() : cv.id));
+        lista.append(lab);
+        return cb;
+    });
+    const pe = el('div', 'png-sel-pe');
+    const bCancelar = el('button', 'cancelar', PNG_TX.cancelar), bGerar = el('button', 'ok');
+    bCancelar.type = bGerar.type = 'button';
+    pe.append(bCancelar, bGerar);
+    box.append(tit, el('p', 'png-sel-dica', PNG_TX.dica), bar, lista, pe);
+    ov.append(box); document.body.append(ov);
+    const n = caixas.length;
+    const conta = () => {
+        const k = caixas.filter(c => c.checked).length;
+        cont.textContent = k === 0 ? PNG_TX.zero : k === n ? PNG_TX.todos.replace('{n}', n)
+            : (k === 1 ? PNG_TX.um : PNG_TX.alguns).replace('{k}', k).replace('{n}', n);
+        bGerar.textContent = PNG_TX.gerar + ' (' + k + ')'; bGerar.disabled = k === 0;
+    };
+    const fechar = () => { ov.remove(); document.removeEventListener('keydown', tecla); };
+    const tecla = e => { if (e.key === 'Escape') fechar(); };
+    caixas.forEach(c => c.addEventListener('change', conta));
+    bTodos.addEventListener('click', () => { caixas.forEach(c => c.checked = true); conta(); });
+    bNenhum.addEventListener('click', () => { caixas.forEach(c => c.checked = false); conta(); });
+    bCancelar.addEventListener('click', fechar);
+    ov.addEventListener('click', e => { if (e.target === ov) fechar(); });
+    document.addEventListener('keydown', tecla);
+    bGerar.addEventListener('click', () => {
+        const sel = new Set(caixas.map((c, i) => c.checked ? i : -1).filter(i => i >= 0));
+        fechar();
+        if (sel.size) gerarPNGs(sel);
+    });
+    conta(); bGerar.focus();
+}
+
+async function gerarPNGs(selecionados) {
     // v2.11.4: gráficos de abas ocultas (display:none) têm tamanho 0 e toBlob devolve null
     // ("createObjectURL ... Overload resolution failed"). Cada aba é mostrada por um instante para o
     // Chart.js redesenhar no tamanho real, e só então o PNG é gerado; ao fim, volta a aba que estava aberta.
     const canvases = [...document.querySelectorAll('#results canvas')];
-    if (!canvases.length) { toast('No chart to export'); return; }
     const d = new Date();
     const pad = n => String(n).padStart(2,'0');
     const stamp = d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
@@ -1585,6 +1670,7 @@ async function exportPNGs() {
     const blobDe = cv => new Promise(r => cv.toBlob(r, 'image/png'));
     let n = 0;
     for (const [i, cv] of canvases.entries()) {
+        if (selecionados && !selecionados.has(i)) continue;   // v2.11.7: só os marcados no menu (o número do arquivo não muda)
         const panel = cv.closest('.section-panel');
         if (panel && !panel.classList.contains('active')) {
             panels.forEach(p => p.classList.toggle('active', p === panel));
