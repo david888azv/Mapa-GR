@@ -1,4 +1,4 @@
-const CACHE = 'mapa-gr-v2.11.7';
+const CACHE = 'mapa-gr-v2.11.8';
 
 // Essential assets cached on install
 const CORE_ASSETS = [
