@@ -323,6 +323,14 @@ tr:first-child td { font-weight: 700; }
 <div class="toast" id="toast"></div>
 
 <script>
+// Arredondamento ÚNICO, meio para cima, do valor do INEP (v2.11.8). O toFixed
+// arredonda o binário: 2,175 (3 casas no CPC 2021) virava 2,17 e 2,165 virava 2,17.
+// toPrecision(15) tira o ruído binário; o deslocamento por expoente é decimal exato.
+function arred(v, d) {
+    const a = Math.abs(v);
+    const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
+    return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
+}
 // ===================================================
 // MAPA-GR Comparador + TOP 10 — Prof. David L. Azevedo
 // ===================================================
@@ -900,14 +908,14 @@ function renderTopResults(picks, area, slug, cfg) {
             <td>${c.y||'—'}</td>
             <td style="font-size:11px;white-space:nowrap;" title="e-MEC codes in force at ENADE ${c.y} registration">${c.ci != null ? c.ci : '—'}<span style="color:#B0B6BD;"> / </span>${c.cc != null ? c.cc : '—'}</td>
             ${pfCell}
-            <td>${c.pc != null ? c.pc.toFixed(2) : '—'}</td>
-            <td>${c.e != null ? c.e.toFixed(2) : '—'}</td>
-            <td>${c.ip != null ? c.ip.toFixed(2) : '—'}</td>
-            <td>${c.dr != null ? c.dr.toFixed(2) : '—'}</td>
-            <td>${c.ms != null ? c.ms.toFixed(2) : '—'}</td>
-            <td>${c.rg != null ? c.rg.toFixed(2) : '—'}</td>
-            <td>${c.nf != null ? c.nf.toFixed(2) : '—'}</td>
-            <td>${c.op != null ? c.op.toFixed(2) : '—'}</td>
+            <td>${c.pc != null ? arred(c.pc, 2) : '—'}</td>
+            <td>${c.e != null ? arred(c.e, 2) : '—'}</td>
+            <td>${c.ip != null ? arred(c.ip, 2) : '—'}</td>
+            <td>${c.dr != null ? arred(c.dr, 2) : '—'}</td>
+            <td>${c.ms != null ? arred(c.ms, 2) : '—'}</td>
+            <td>${c.rg != null ? arred(c.rg, 2) : '—'}</td>
+            <td>${c.nf != null ? arred(c.nf, 2) : '—'}</td>
+            <td>${c.op != null ? arred(c.op, 2) : '—'}</td>
         </tr>`;
     });
     html += `</tbody></table></div>
@@ -1087,14 +1095,14 @@ function renderResults(picks, missing, area, slug, thresholds) {
             <td>${c.y||'—'}</td>
             <td style="font-size:11px;white-space:nowrap;" title="e-MEC codes in force at ENADE ${c.y} registration">${c.ci != null ? c.ci : '—'}<span style="color:#B0B6BD;"> / </span>${c.cc != null ? c.cc : '—'}</td>
             ${pfCell}
-            <td>${c.pc != null ? c.pc.toFixed(2) : '—'}</td>
-            <td>${c.e != null ? c.e.toFixed(2) : '—'}</td>
-            <td>${c.ip != null ? c.ip.toFixed(2) : '—'}</td>
-            <td>${c.dr != null ? c.dr.toFixed(2) : '—'}</td>
-            <td>${c.ms != null ? c.ms.toFixed(2) : '—'}</td>
-            <td>${c.rg != null ? c.rg.toFixed(2) : '—'}</td>
-            <td>${c.nf != null ? c.nf.toFixed(2) : '—'}</td>
-            <td>${c.op != null ? c.op.toFixed(2) : '—'}</td>
+            <td>${c.pc != null ? arred(c.pc, 2) : '—'}</td>
+            <td>${c.e != null ? arred(c.e, 2) : '—'}</td>
+            <td>${c.ip != null ? arred(c.ip, 2) : '—'}</td>
+            <td>${c.dr != null ? arred(c.dr, 2) : '—'}</td>
+            <td>${c.ms != null ? arred(c.ms, 2) : '—'}</td>
+            <td>${c.rg != null ? arred(c.rg, 2) : '—'}</td>
+            <td>${c.nf != null ? arred(c.nf, 2) : '—'}</td>
+            <td>${c.op != null ? arred(c.op, 2) : '—'}</td>
         </tr>`;
     });
     html += `</tbody></table></div>
@@ -1164,7 +1172,7 @@ function renderChart(picks, area, sameYear) {
                             const c = picks[i];
                             return `${c.sg} — ${c.u} (${c.y || '?'})`;
                         },
-                        label: (ctx) => `  ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}`,
+                        label: (ctx) => `  ${ctx.dataset.label}: ${arred(ctx.parsed.y, 2)}`,
                         afterBody: (items) => {
                             const i = items[0].dataIndex;
                             const c = picks[i];

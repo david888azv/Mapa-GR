@@ -173,10 +173,13 @@ def group_of(area):
 
 
 def fnum(v):
+    # Sem arredondar (v2.11.8): o valor exato do INEP vai para o JSON e o app arredonda
+    # UMA vez, ao exibir (função arred). Guardar 3 casas e exibir 2 era arredondamento
+    # duplo: o Enade 2,1747 virava 2,175 e aparecia como 2,18.
     if v is None or v in ('', '-', 'SC', 'NS'):
         return None
     try:
-        return round(float(str(v).replace(',', '.')), 3)
+        return float(str(v).replace(",", "."))
     except Exception:
         return None
 
