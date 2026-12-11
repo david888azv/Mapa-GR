@@ -1439,17 +1439,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.13.1 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.13.1 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.13.2 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.13.2 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.13.1</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.13.1</h1>"),
-    ("<div>v2.13.1 — Dezembro 2026</div>", "<div>v2.13.1 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.13.2</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.13.2</h1>"),
+    ("<div>v2.13.2 — Dezembro 2026</div>", "<div>v2.13.2 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1481,6 +1481,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.13.0</strong></td><td>2026-12-11</td><td><strong>Dropout: 2010 to 2021 entering classes.</strong> The <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a> page goes from 2 to 12 entering classes, each followed up to the last year of its edition of INEP’s Trajectory Indicators: 10 years for the 2010 to 2016 classes (2010 up to 2019, …, 2016 up to 2025) and fewer for the most recent ones (2021: 5 years). “Entering class” becomes a list of checkboxes: tick one class or several (their counts are added up). Ticking a class with limitations (2010–2012 and 2018–2021) opens a short window with its caveats, using the class’s own figures (lower coverage, short follow-up, partial rate at the end of standard duration, pandemic), which only closes with the Got it button. The “up to 2025” point is now called “end of follow-up”. Each class lives in its own file, downloaded only when ticked. In all 12 classes, the computation reproduces INEP’s TDA and TCA programme by programme.</td></tr>'),
     ('        <tr><td><strong>v2.13.1</strong></td><td>2026-12-11</td><td><strong>Observação sobre o prazo.</strong> A janela de metodologia da evasão (botão 🚪 da barra lateral) explica que o prazo registrado pelo INEP costuma ser um ano maior que a duração usual do curso (Física: 5 anos; Direito e Engenharia Civil: 6; Medicina: 7), o que dá à turma um ano a mais na medida no fim do prazo. Exemplo: Física, turma de 2016: formatura prevista no fim de 2019, fim do prazo do INEP em 2020.</td></tr>',
      '        <tr><td><strong>v2.13.1</strong></td><td>2026-12-11</td><td><strong>Note on standard duration.</strong> The dropout methodology window (sidebar 🚪 button) explains that the duration INEP records is usually one year longer than the programme’s usual length (Physics: 5 years; Law and Civil Engineering: 6; Medicine: 7), which gives the class one extra year in the measurement at the end of standard duration. Example: Physics, 2016 class: expected graduation at the end of 2019, INEP’s end of standard duration in 2020.</td></tr>'),
+    ('        <tr><td><strong>v2.13.2</strong></td><td>2026-12-11</td><td><strong>Correção: erro ao abrir a Evasão depois da atualização.</strong> Quem já tinha aberto a página na v2.12 podia ver “Erro ao carregar dados/evasao.json”: o navegador entregava o arquivo de dados guardado da versão anterior, em outro formato. Agora a página pede os dados com a versão no endereço (cada versão nova baixa os seus) e, se mesmo assim chegar um arquivo antigo, baixa de novo sem cache.</td></tr>',
+     '        <tr><td><strong>v2.13.2</strong></td><td>2026-12-11</td><td><strong>Fix: error when opening Dropout after the update.</strong> Users who had opened the page in v2.12 could see “Error loading dados/evasao.json”: the browser served the stored data file of the previous version, in another format. The page now requests the data with the version in the address (each new version downloads its own) and, if an old file still arrives, downloads it again without cache.</td></tr>'),
 ]
 
 
@@ -1582,7 +1584,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.13.1 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.1 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.13.2 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.2 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),

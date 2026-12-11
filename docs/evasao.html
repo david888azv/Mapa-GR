@@ -361,13 +361,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Carregando...</span>
-    <span id="statusRight">MAPA-GR v2.13.1 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.13.2 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.13.1';
+const VERSION = '2.13.2';
 const LOC = 'pt-BR';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -491,9 +491,18 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&l
 
 async function loadAll() {
     try {
-        const r = await fetch('dados/evasao.json');
+        // ?v=VERSION: cada versão da página pede os dados com endereço próprio, para o
+        // cache do navegador (10 min no GitHub Pages) e o do service worker
+        // (stale-while-revalidate) não entregarem o evasao.json de uma versão antiga,
+        // em outro formato (v2.13.2: a v2.13.0 recebia o da v2.12, sem `turmas`)
+        let r = await fetch('dados/evasao.json?v=' + VERSION);
         if (!r.ok) throw new Error('HTTP ' + r.status);
         D = await r.json();
+        if (!Array.isArray(D.turmas)) {          // formato antigo mesmo assim: baixa de novo, sem cache
+            r = await fetch('dados/evasao.json?v=' + VERSION + '&t=' + Date.now(), { cache: 'reload' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            D = await r.json();
+        }
         buildFilters();
         await carregaTurmas(turmas());
         document.getElementById('loading').style.display = 'none';
@@ -510,7 +519,7 @@ async function carregaTurmas(lista) {
     for (const a of lista) {
         if (K[a]) continue;
         setStatus(T.carregando + ' ' + a + '…');
-        const r = await fetch('dados/evasao_' + a + '.json');
+        const r = await fetch('dados/evasao_' + a + '.json?v=' + VERSION);
         if (!r.ok) throw new Error('evasao_' + a + '.json: HTTP ' + r.status);
         K[a] = (await r.json()).k;
     }
