@@ -6,7 +6,7 @@
      procurados em /Mapa-GR/en/ e nao existiriam la. -->
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAPA-GR v2.12.1 — Documentation and Data Sources</title>
+<title>MAPA-GR v2.12.2 — Documentation and Data Sources</title>
 <meta name="description" content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators (CPC, ENADE, IDD, IGC) and INEP public data sources.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
@@ -90,13 +90,13 @@ a{color:#2563EB;}
 <div class="header">
     <div class="left">
         <a class="brand" href="https://daciencia.org" target="_blank" rel="noopener" title="DA ciência — daciencia.org"><img src="mark-da-ciencia.png" alt="DA ciência" width="232" height="233"></a>
-        <h1><em>MAPA-GR</em> — Documentation v2.12.1</h1>
+        <h1><em>MAPA-GR</em> — Documentation v2.12.2</h1>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
         <div class="meta">
             <div class="langsel"><a href="../help-doc.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
             <div>Prof. David L. Azevedo</div>
-            <div>v2.12.1 — December 2026</div>
+            <div>v2.12.2 — December 2026</div>
         </div>
         <button onclick="window.close(); if(!window.closed) window.location.href='en/index.html';"
             style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3);"
@@ -535,6 +535,7 @@ a{color:#2563EB;}
         <tr><td><strong>v2.11.8</strong></td><td>2026-12-10</td><td><strong>Single rounding of the indicators.</strong> The data stored CPC, Enade, IDD and input scores already rounded to 3 decimals, and the screens rounded them again to 2; a value such as 2.1747 (Enade 2017) became 2.175 and was shown as 2.18. The files now keep the exact value published by INEP and each number is rounded only once, half up, when displayed (the browser's binary rounding also showed 2.175, with 3 decimals in CPC 2021, as 2.17). Ranking, tables, charts and TXT report of the dashboard and the comparator. Rankings tied at 3 decimals are now broken by the exact value.</td></tr>
         <tr><td><strong>v2.12.0</strong></td><td>2026-12-11</td><td><strong>Dropout by programme.</strong> New page <a href="en/evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a>, opened by the 🚪 button of the dashboard: dropout, completion and retention rates of the 2016 and 2017 entering classes followed by INEP up to 2025 (Higher Education Trajectory Indicators), in 26,619 programmes. Three points of measurement (end of the 1st year, end of the standard duration and 2025), filters by field, degree type, delivery mode, region, state, sector and acronym, and four tabs: overview, by breakdown (field, state, sector, institution…), dropout × CPC and a sortable list of programmes. Exports CSV, TXT report and PNG. Aggregated rates are recomputed from the counts, as INEP does.</td></tr>
         <tr><td><strong>v2.12.1</strong></td><td>2026-12-11</td><td><strong>Dropout notice and methodology.</strong> Right after “I agree”, a red notice blinking for 5 s announces the Dropout module; it closes with OK or on its own. Users who had already accepted the terms see them once more. The sidebar 🚪 <b>Dropout by programme (INEP)</b> button now first opens a window with INEP’s methodology (where the data come from, the cumulative dropout rate, the three measurement points and the caveat about changing programme) and the basic analysis options; the OK at its end opens the Dropout panel with the filter menu open and highlighted.</td></tr>
+        <tr><td><strong>v2.12.2</strong></td><td>2026-12-11</td><td><strong>Unbiased dropout at the end of standard duration.</strong> In the 2017 class, the 21 programmes with a 10-year completion time only reach the end of their standard duration in 2026, after the data end, and entered the “end of standard duration” rate with zero dropouts and all their entrants in the denominator, which pulled the rate down. These programmes are now left out of that measurement (shown as “—”), and their entrants leave the denominator. National effect: 54.65 % → 54.68 % in the 2017 class; the 2016 class is unchanged.</td></tr>
         <tr><td><strong>v2.11.6</strong></td><td>2026-12-04</td><td><strong>Larger labels.</strong> The state abbreviations in the bar charts by state return to the default size (12 px); they rotate only when space is short.</td></tr>
         <tr><td><strong>v2.11.5</strong></td><td>2026-12-04</td><td><strong>State labels.</strong> The bar charts by state (Dashboard, Statistics and Census) now show the abbreviation of <strong>every</strong> state; Chart.js used to skip labels when space was short (in the Northeast only PE, BA, RN, PI and AL appeared). With many states, the labels rotate instead of disappearing.</td></tr>
         <tr><td><strong>v2.11.4</strong></td><td>2026-12-03</td><td><strong>Census on mobile.</strong> The filter menu now closes by itself on “Update statistics” (it used to cover the ☰ button and the results). The “Charts as PNG” button now saves the charts of <strong>all</strong> tabs (charts in closed tabs used to fail, so only the open tab was saved); each file carries the chart name.</td></tr>
@@ -664,7 +665,7 @@ a{color:#2563EB;}
 </div>
 
 <div class="contact">
-    <strong>MAPA-GR</strong> v2.12.1 | Prof. David L. Azevedo |
+    <strong>MAPA-GR</strong> v2.12.2 | Prof. David L. Azevedo |
     <a href="mailto:contato@daciencia.org">contato@daciencia.org</a> |
     <a href="https://daciencia.org" target="_blank" rel="noopener">daciencia.org</a>
 </div>

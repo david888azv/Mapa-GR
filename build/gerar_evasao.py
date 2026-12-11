@@ -139,10 +139,16 @@ def main():
             if cc in tab[co].index:
                 r = tab[co].loc[cc]
                 inep = r
+                # o curso cujo prazo termina depois de ANO_REF (prazo de 10 anos na
+                # turma de 2017 acaba em 2026) não tem linha no fim do prazo: as
+                # contagens do prazo ficam 0 e os ingressantes dele também saem do
+                # denominador do prazo (último campo), senão a taxa no prazo cai (v2.12.2)
+                tem_prazo = pd.notna(r['DESISTENCIA_AC_P'])
                 conts.append([int(r.QT_INGRESSANTE)] + [
                     int(r[q + suf]) if pd.notna(r[q + suf]) else 0
                     for suf in ('', '_1', '_P')
-                    for q in ('CONCLUINTE_AC', 'DESISTENCIA_AC', 'FALECIDO_AC')])
+                    for q in ('CONCLUINTE_AC', 'DESISTENCIA_AC', 'FALECIDO_AC')]
+                    + [int(r.QT_INGRESSANTE) if tem_prazo else 0])
             else:
                 conts.append(None)
         y_cpc, pf, pc = cpc.get(cc, (None, None, None))
@@ -155,7 +161,7 @@ def main():
             pf, y_cpc, pc, conts[0], conts[1]])
 
     saida = {
-        'versao': '2.12.0',
+        'versao': '2.12.2',
         'gerado_em': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
         'fonte': 'INEP — Indicadores de Trajetória da Educação Superior',
         'fonte_url': FONTE_URL,
@@ -167,7 +173,8 @@ def main():
         # falecidos no fim (2025), no fim do 1º ano e no fim do prazo do curso
         'contagens': ['ingressantes', 'concluintes', 'desistentes', 'falecidos',
                       'concluintes_1ano', 'desistentes_1ano', 'falecidos_1ano',
-                      'concluintes_prazo', 'desistentes_prazo', 'falecidos_prazo'],
+                      'concluintes_prazo', 'desistentes_prazo', 'falecidos_prazo',
+                      'ingressantes_prazo'],   # 0 se o prazo do curso termina depois de ano_ref
         'grau': {'1': 'Bacharelado', '2': 'Licenciatura', '3': 'Tecnológico'},
         'mod': {'1': 'Presencial', '2': 'A distância'},
         'ga': ORDEM_GA,

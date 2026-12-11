@@ -362,13 +362,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Loading...</span>
-    <span id="statusRight">MAPA-GR v2.12.1 &#8212; INEP dropout | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.12.2 &#8212; INEP dropout | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.12.1';
+const VERSION = '2.12.2';
 const LOC = 'en-US';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -577,13 +577,15 @@ function filtrar() {
 
 // soma de contagens -> taxas, nos tres momentos
 function soma(lista) {
-    const s = { n: lista.length, ing: 0, v: new Array(10).fill(0) };
+    const s = { n: lista.length, ing: 0, v: new Array(11).fill(0) };
     lista.forEach(o => { s.ing += o.k[0]; o.k.forEach((x, i) => s.v[i] += x); });
     return taxas(s.v, s);
 }
 function taxas(v, s = {}) {
     for (const m of ['ano1', 'prazo', 'fim']) {
-        const o = OFF[m], den = v[0] - v[o + 2];
+        // no prazo, o denominador usa só os ingressantes dos cursos cujo prazo já
+        // terminou até 2025 (v[10]); os demais ficam de fora da taxa (v2.12.2)
+        const o = OFF[m], den = (m === 'prazo' ? v[10] : v[0]) - v[o + 2];
         s[m] = den > 0 ? { des: v[o + 1] / den, con: v[o] / den } : { des: null, con: null };
         if (s[m].des != null) s[m].per = 1 - s[m].des - s[m].con;
     }
