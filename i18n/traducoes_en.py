@@ -202,8 +202,8 @@ INDEX = [
      'text-align:center;">Higher Education Trajectory Indicators (INEP)</p>'),
     ('<h3>De onde vêm os dados</h3>',
      '<h3>Where the data come from</h3>'),
-    ('<p>O INEP acompanha cada turma de ingressantes, curso a curso e ano a ano, pelo Censo da Educação Superior. O MAPA-GR usa as turmas de <b>2016</b> (10 anos de acompanhamento) e de <b>2017</b> (9 anos), seguidas até <b>2025</b>.</p>',
-     '<p>INEP follows each entering class, programme by programme and year by year, through the Higher Education Census. MAPA-GR uses the <b>2016</b> (10 years of follow-up) and <b>2017</b> (9 years) classes, followed up to <b>2025</b>.</p>'),
+    ('<p>O INEP acompanha cada turma de ingressantes, curso a curso e ano a ano, pelo Censo da Educação Superior. O MAPA-GR usa as turmas que ingressaram de <b>2010</b> a <b>2021</b>, cada uma seguida até o último ano que o INEP publicou para ela: <b>10 anos</b> nas turmas de 2010 a 2016 (a de 2010 até 2019, …, a de 2016 até 2025) e menos nas mais recentes (a de 2021, 5 anos, até 2025).</p>',
+     '<p>INEP follows each entering class, programme by programme and year by year, through the Higher Education Census. MAPA-GR uses the classes that entered from <b>2010</b> to <b>2021</b>, each followed up to the last year INEP published for it: <b>10 years</b> for the 2010 to 2016 classes (2010 up to 2019, …, 2016 up to 2025) and fewer for the most recent ones (2021: 5 years, up to 2025).</p>'),
     ('<h3>A situação de cada aluno</h3>',
      '<h3>Each student’s status</h3>'),
     ('<p>A cada ano, o aluno da turma <b>concluiu</b>, <b>desistiu</b>, <b>faleceu</b> ou <b>permanece</b> no curso (matriculado ou com a matrícula trancada). As contagens se acumulam ano após ano.</p>',
@@ -214,8 +214,8 @@ INDEX = [
      '<p><b>Cumulative dropout = dropouts ÷ (entrants − deaths)</b>, counted up to the year of the measurement. The completion rate uses the same formula with the graduates, and the remainder is retention.</p>'),
     ('<h3>Os três momentos da medida</h3>',
      '<h3>The three measurement points</h3>'),
-    ('<p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Até 2025</b>, a taxa final.</p>',
-     '<p><b>End of 1st year</b>, the entry year itself. <b>End of standard duration</b>, the year the class is expected to graduate: entry year + minimum completion time − 1, with the time INEP records for each programme. <b>Up to 2025</b>, the final rate.</p>'),
+    ('<p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Fim do acompanhamento</b>, a taxa final (de 2019 a 2025, conforme a turma). Se o prazo do curso termina depois do fim do acompanhamento, o curso fica de fora da taxa no prazo.</p>',
+     '<p><b>End of 1st year</b>, the entry year itself. <b>End of standard duration</b>, the year the class is expected to graduate: entry year + minimum completion time − 1, with the time INEP records for each programme. <b>End of follow-up</b>, the final rate (2019 to 2025, depending on the class). If the programme’s standard duration ends after the follow-up does, the programme is left out of the rate at the end of standard duration.</p>'),
     ('<h3>Ao juntar cursos</h3>',
      '<h3>When programmes are pooled</h3>'),
     ('<p>Num recorte (área, estado, rede…), o painel soma desistentes, ingressantes e falecidos de todos os cursos e só então divide: cada curso pesa pelo número de ingressantes, como faz o INEP. Curso a curso, a conta reproduz a taxa publicada pelo INEP.</p>',
@@ -226,10 +226,10 @@ INDEX = [
      '<p>A student who <b>changes programme</b>, even within the same institution, counts as a dropout: the rate measures leaving the programme, not necessarily higher education. Small classes give unstable rates.</p>'),
     ('<h3>Como analisar no painel de Evasão</h3>',
      '<h3>How to analyse in the Dropout panel</h3>'),
-    ('<li>Escolha a <b>Turma de ingresso</b>: 2016, 2017 ou as duas somadas.</li>',
-     '<li>Choose the <b>Entering class</b>: 2016, 2017 or both combined.</li>'),
-    ('<li>Escolha o <b>Momento da medida</b>: fim do 1º ano, fim do prazo do curso ou até 2025.</li>',
-     '<li>Choose the <b>Point of measurement</b>: end of 1st year, end of standard duration or up to 2025.</li>'),
+    ('<li>Marque uma ou mais <b>Turmas de ingresso</b>, de 2010 a 2021; as turmas marcadas são somadas.</li>',
+     '<li>Tick one or more <b>Entering classes</b>, from 2010 to 2021; the ticked classes are added up.</li>'),
+    ('<li>Escolha o <b>Momento da medida</b>: fim do 1º ano, fim do prazo do curso ou fim do acompanhamento.</li>',
+     '<li>Choose the <b>Point of measurement</b>: end of 1st year, end of standard duration or end of follow-up.</li>'),
     ('<li>Defina o recorte: <b>Grande Área</b> ou <b>Área de avaliação</b>, <b>Grau</b>, <b>Modalidade</b>, <b>Região</b>, <b>UF</b>, <b>Categoria Administrativa</b> e, se quiser, a <b>sigla da IES</b>.</li>',
      '<li>Set the subset: <b>Broad field</b> or <b>Assessment area</b>, <b>Degree type</b>, <b>Delivery mode</b>, <b>Region</b>, <b>State</b>, <b>Institution type</b> and, if you wish, the <b>institution acronym</b>.</li>'),
     ('<li>Ajuste o <b>Mínimo de ingressantes</b> (padrão: 20) e clique em <b>Atualizar Estatísticas</b>.</li>',
@@ -239,8 +239,8 @@ INDEX = [
     ('font-weight:700;cursor:pointer;">OK, abrir o painel de Evasão</button>',
      'font-weight:700;cursor:pointer;">OK, open the Dropout panel</button>'),
     # botao da pagina de evasao (v2.12.0)
-    ('title="Desistência e conclusão por curso, turmas de 2016 e 2017 acompanhadas até 2025 (INEP)">🚪 Evasão por curso (INEP)</button>',
-     'title="Dropout and completion by programme, 2016 and 2017 entering classes followed up to 2025 (INEP)">🚪 Dropout by programme (INEP)</button>'),
+    ('title="Desistência e conclusão por curso, turmas de 2010 a 2021 acompanhadas por até 10 anos (INEP)">🚪 Evasão por curso (INEP)</button>',
+     'title="Dropout and completion by programme, 2010 to 2021 entering classes followed for up to 10 years (INEP)">🚪 Dropout by programme (INEP)</button>'),
     # ======================================================================
     # Strings do JAVASCRIPT. Aqui mora o cuidado principal desta tabela: ao
     # lado de rotulo de interface ha nome de instituicao, sigla e chave de
@@ -1437,17 +1437,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.12.2 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.12.2 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.13.0 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.13.0 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.12.2</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.12.2</h1>"),
-    ("<div>v2.12.2 — Dezembro 2026</div>", "<div>v2.12.2 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.13.0</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.13.0</h1>"),
+    ("<div>v2.13.0 — Dezembro 2026</div>", "<div>v2.13.0 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1475,6 +1475,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.12.1</strong></td><td>2026-12-11</td><td><strong>Dropout notice and methodology.</strong> Right after “I agree”, a red notice blinking for 5 s announces the Dropout module; it closes with OK or on its own. Users who had already accepted the terms see them once more. The sidebar 🚪 <b>Dropout by programme (INEP)</b> button now first opens a window with INEP’s methodology (where the data come from, the cumulative dropout rate, the three measurement points and the caveat about changing programme) and the basic analysis options; the OK at its end opens the Dropout panel with the filter menu open and highlighted.</td></tr>'),
     ('        <tr><td><strong>v2.12.2</strong></td><td>2026-12-11</td><td><strong>Evasão no prazo sem viés.</strong> Na turma de 2017, os 21 cursos com prazo de integralização de 10 anos só chegam ao fim do prazo em 2026, depois dos dados, e entravam na taxa “no fim do prazo” com zero desistentes e todos os ingressantes no denominador, o que puxava a taxa para baixo. Agora esses cursos ficam de fora da conta no prazo (aparecem com “—”), e os ingressantes deles saem do denominador. Efeito nacional: 54,65 % → 54,68 % na turma de 2017; a turma de 2016 não muda.</td></tr>',
      '        <tr><td><strong>v2.12.2</strong></td><td>2026-12-11</td><td><strong>Unbiased dropout at the end of standard duration.</strong> In the 2017 class, the 21 programmes with a 10-year completion time only reach the end of their standard duration in 2026, after the data end, and entered the “end of standard duration” rate with zero dropouts and all their entrants in the denominator, which pulled the rate down. These programmes are now left out of that measurement (shown as “—”), and their entrants leave the denominator. National effect: 54.65 % → 54.68 % in the 2017 class; the 2016 class is unchanged.</td></tr>'),
+    ('        <tr><td><strong>v2.13.0</strong></td><td>2026-12-11</td><td><strong>Evasão: turmas de 2010 a 2021.</strong> A página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a> passa de 2 para 12 turmas de ingresso, cada uma acompanhada até o último ano da sua edição dos Indicadores de Trajetória do INEP: 10 anos nas turmas de 2010 a 2016 (2010 até 2019, …, 2016 até 2025) e menos nas mais recentes (2021: 5 anos). “Turma de ingresso” vira uma lista de caixas: marque uma turma ou várias (as contagens são somadas). O momento “até 2025” passa a se chamar “fim do acompanhamento”. Cada turma fica num arquivo próprio, baixado só quando marcada. Em todas as 12 turmas, a conta reproduz a TDA e a TCA do INEP curso a curso.</td></tr>',
+     '        <tr><td><strong>v2.13.0</strong></td><td>2026-12-11</td><td><strong>Dropout: 2010 to 2021 entering classes.</strong> The <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a> page goes from 2 to 12 entering classes, each followed up to the last year of its edition of INEP’s Trajectory Indicators: 10 years for the 2010 to 2016 classes (2010 up to 2019, …, 2016 up to 2025) and fewer for the most recent ones (2021: 5 years). “Entering class” becomes a list of checkboxes: tick one class or several (their counts are added up). The “up to 2025” point is now called “end of follow-up”. Each class lives in its own file, downloaded only when ticked. In all 12 classes, the computation reproduces INEP’s TDA and TCA programme by programme.</td></tr>'),
 ]
 
 
@@ -1484,15 +1486,15 @@ HELP_DOC = [
 # Nenhuma traducao que vai para string JS usa apostrofe (ver I18N.md).
 # ==========================================================================
 _EVASAO_META_PT = ("Taxas de desistência, conclusão e permanência dos cursos de graduação brasileiros, "
-                   "pelos Indicadores de Trajetória do INEP (ingressantes de 2016 e 2017 acompanhados até 2025).")
+                   "pelos Indicadores de Trajetória do INEP (ingressantes de 2010 a 2021, acompanhados por até 10 anos).")
 _EVASAO_META_EN = ("Dropout, completion and retention rates of Brazilian undergraduate programmes, from "
-                   "INEP Trajectory Indicators (2016 and 2017 entrants followed up to 2025).")
+                   "INEP Trajectory Indicators (2010 to 2021 entrants, followed for up to 10 years).")
 EVASAO = [
     # ------------------------------------------------------------------ <head>
-    ("<title>MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)</title>",
-     "<title>MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)</title>"),
-    ('content="MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)">',
-     'content="MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)">', 2),
+    ("<title>MAPA-GR — Evasão por curso (INEP, turmas de 2010 a 2021)</title>",
+     "<title>MAPA-GR — Dropout by programme (INEP, 2010 to 2021 entering classes)</title>"),
+    ('content="MAPA-GR — Evasão por curso (INEP, turmas de 2010 a 2021)">',
+     'content="MAPA-GR — Dropout by programme (INEP, 2010 to 2021 entering classes)">', 2),
     (_EVASAO_META_PT, _EVASAO_META_EN, 3),
     # --------------------------------------------------------------- cabecalho
     ('aria-label="Abrir filtros">&#9776;</button>', 'aria-label="Open filters">&#9776;</button>'),
@@ -1502,19 +1504,22 @@ EVASAO = [
     # ------------------------------------------------------------ barra lateral
     ("<h3>&#128682; Evas&#227;o INEP</h3>", "<h3>&#128682; INEP dropout</h3>"),
     ("Fonte: <strong>INEP &#8212; Indicadores de Trajet&#243;ria da Educa&#231;&#227;o Superior</strong>. "
-     "Cada turma de ingressantes &#233; acompanhada, curso a curso, at&#233; 2025.</p>",
+     "Cada turma de ingressantes &#233; acompanhada, curso a curso, por at&#233; 10 anos (at&#233; 2019 a 2025, conforme a turma).</p>",
      "Source: <strong>INEP &#8212; Higher Education Trajectory Indicators</strong>. "
-     "Each entering class is followed, programme by programme, up to 2025.</p>"),
+     "Each entering class is followed, programme by programme, for up to 10 years (up to 2019 to 2025, depending on the class).</p>"),
     ("No recorte por curso, quem <strong>troca de curso</strong>, mesmo na mesma institui&#231;&#227;o, "
      "conta como desistente: a taxa mede a sa&#237;da do curso, n&#227;o necessariamente do ensino superior.</p>",
      "At programme level, a student who <strong>switches programme</strong>, even within the same institution, "
      "counts as a dropout: the rate measures leaving the programme, not necessarily leaving higher education.</p>"),
     ("<h3>Turma de ingresso</h3>", "<h3>Entering class</h3>"),
-    ('value="2016" checked> 2016 (10 anos de acompanhamento)</label>', 'value="2016" checked> 2016 (10 years of follow-up)</label>'),
-    ('value="2017"> 2017 (9 anos de acompanhamento)</label>', 'value="2017"> 2017 (9 years of follow-up)</label>'),
-    ('value="ambas"> 2016 + 2017 somadas</label>', 'value="ambas"> 2016 + 2017 combined</label>'),
+    ("onclick=\"grupoTodos('.turma-chk', true)\" style=\"flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;\">Todas</button>",
+     "onclick=\"grupoTodos('.turma-chk', true)\" style=\"flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;\">All</button>"),
+    ("onclick=\"grupoTodos('.turma-chk', false)\" style=\"flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;\">Nenhuma</button>",
+     "onclick=\"grupoTodos('.turma-chk', false)\" style=\"flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;\">None</button>"),
+    ("Entre par&#234;nteses, o &#250;ltimo ano acompanhado e os anos de acompanhamento. Marcando mais de uma turma, as contagens s&#227;o somadas.</p>",
+     "In brackets, the last year followed and the years of follow-up. If you tick more than one class, their counts are added up.</p>"),
     ("<h3>Momento da medida</h3>", "<h3>Point of measurement</h3>"),
-    ('value="fim" checked> At&#233; 2025 (taxa final)</label>', 'value="fim" checked> Up to 2025 (final rate)</label>'),
+    ('value="fim" checked> Fim do acompanhamento (taxa final)</label>', 'value="fim" checked> End of follow-up (final rate)</label>'),
     ('value="prazo"> Fim do prazo do curso</label>', 'value="prazo"> End of standard duration</label>'),
     ('value="ano1"> Fim do 1&#186; ano</label>', 'value="ano1"> End of 1st year</label>'),
     ("<h3>Grande &#193;rea</h3>", "<h3>Broad field</h3>"),
@@ -1573,7 +1578,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.12.2 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.12.2 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.13.0 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.0 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),
@@ -1587,11 +1592,15 @@ EVASAO = [
     ("    perm: 'Ainda matriculados',", "    perm: 'Still enrolled',"),
     ("    desist1: 'Desistência no 1º ano',", "    desist1: 'Dropout in 1st year',"),
     ("    desistP: 'Desistência no prazo',", "    desistP: 'Dropout by standard duration',"),
-    ("    desistF: 'Desistência até 2025',", "    desistF: 'Dropout up to 2025',"),
-    ("    conclF: 'Conclusão até 2025',", "    conclF: 'Completion up to 2025',"),
+    ("    desistF: 'Desistência no fim do acompanhamento',", "    desistF: 'Dropout at the end of follow-up',"),
+    ("    conclF: 'Conclusão no fim do acompanhamento',", "    conclF: 'Completion at the end of follow-up',"),
     ("    turma: 'Turma',", "    turma: 'Entering class',"),
     ("    momento: 'Momento',", "    momento: 'Point of measurement',"),
-    ("    mFim: 'até 2025',", "    mFim: 'up to 2025',"),
+    ("    mFim: 'no fim do acompanhamento',", "    mFim: 'at the end of follow-up',"),
+    ("    ate: ' a ',", "    ate: ' to ',"),
+    ("    turmaRot: '{a} (até {r} · {n} anos)',", "    turmaRot: '{a} (up to {r} · {n} years)',"),
+    ("    semTurma: 'Marque ao menos uma turma de ingresso.',", "    semTurma: 'Tick at least one entering class.',"),
+    ("    carregando: 'Carregando a turma',", "    carregando: 'Loading entering class',"),
     ("    mPrazo: 'no fim do prazo do curso',", "    mPrazo: 'at the end of standard duration',"),
     ("    mAno1: 'no fim do 1º ano',", "    mAno1: 'at the end of the 1st year',"),
     ("    resumo: 'Resumo do recorte',", "    resumo: 'Summary of the selection',"),
@@ -1601,13 +1610,11 @@ EVASAO = [
     ("    eixoPct: '% dos ingressantes',", "    eixoPct: '% of entrants',"),
     ("    fimAno1: 'Fim do 1º ano',", "    fimAno1: 'End of 1st year',"),
     ("    fimPrazo: 'Fim do prazo',", "    fimPrazo: 'End of standard duration',"),
-    ("    ate2025: 'Até 2025',", "    ate2025: 'Up to 2025',"),
+    ("    ate2025: 'Fim do acompanhamento',", "    ate2025: 'End of follow-up',"),
     ("    cobertura: 'Cobertura: o MAPA-GR casa pelo código e-MEC os cursos do INEP com os que têm Enade; "
-     "ficam de fora os que nunca fizeram Enade. Na turma de 2016 entram {a} de {b} cursos ({p} dos ingressantes); "
-     "na de 2017, {c} de {d} ({q}).',",
+     "ficam de fora os que nunca fizeram Enade. Nas turmas marcadas entram {a} de {b} cursos-turma do INEP ({p} dos ingressantes).',",
      "    cobertura: 'Coverage: MAPA-GR matches the INEP programmes to those with an Enade by their e-MEC code; "
-     "programmes that never took the Enade are left out. The 2016 class includes {a} of {b} programmes ({p} of entrants); "
-     "the 2017 class, {c} of {d} ({q}).',"),
+     "programmes that never took the Enade are left out. The ticked classes include {a} of {b} INEP programme-classes ({p} of entrants).',"),
     ("    leitura: 'Como ler: taxas sobre os ingressantes da turma, descontados os falecidos (TDA = desistentes / "
      "(ingressantes − falecidos), como no INEP). Somando cursos, somam-se as contagens, não as taxas. "
      "Quem troca de curso conta como desistente do curso de origem.',",
@@ -1644,8 +1651,8 @@ EVASAO = [
      "    colIES: 'Inst.', colCurso: 'Programme', colArea: 'Area', colUF: 'State', colCat: 'Type',"),
     ("    colGrau: 'Grau', colMod: 'Modalidade', colIng: 'Ingr.', colD1: 'Desist. 1º ano',",
      "    colGrau: 'Degree', colMod: 'Mode', colIng: 'Entr.', colD1: 'Dropout 1st yr',"),
-    ("    colDP: 'Desist. prazo', colDF: 'Desist. 2025', colCF: 'Concl. 2025', colCPC: 'CPC',",
-     "    colDP: 'Dropout std. dur.', colDF: 'Dropout 2025', colCF: 'Compl. 2025', colCPC: 'CPC',"),
+    ("    colDP: 'Desist. prazo', colDF: 'Desist. final', colCF: 'Concl. final', colCPC: 'CPC',",
+     "    colDP: 'Dropout std. dur.', colDF: 'Dropout final', colCF: 'Compl. final', colCPC: 'CPC',"),
     ("    nenhumGrafico: 'Nenhum gráfico nesta aba',", "    nenhumGrafico: 'No chart in this tab',"),
     ("    pngOk: 'gráficos exportados',", "    pngOk: 'charts exported',"),
     ("    csvOk: 'CSV exportado',", "    csvOk: 'CSV exported',"),

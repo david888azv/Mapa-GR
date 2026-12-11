@@ -226,7 +226,7 @@ tr:hover { background: #EEF2F7; }
 .langsel a { color:#BFD4F5; }
 .langsel a:hover { color:#fff; background:rgba(255,255,255,.18); }
 .langsel .cur { color:#fff; background:var(--accent, #E8145F); }
-/* v2.12.2: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
+/* v2.13.0: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
 @keyframes piscaAviso { 0%,100% { opacity:1; } 50% { opacity:.12; } }
 .aviso-evasao-txt { color:#D50000; font-weight:900; font-size:30px; line-height:1.3; margin:0 0 22px;
     animation:piscaAviso 1s ease-in-out 5; }
@@ -256,7 +256,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.12.2</div>
+        <div id="headerVersion">v2.13.0</div>
     </div>
 </div>
 
@@ -381,7 +381,7 @@ tr:hover { background: #EEF2F7; }
         <button class="btn" onclick="window.open('comparador.html?mode=top10','_blank')" style="background:#D4AF37;color:#fff;margin-top:4px;">🏆 TOP 10 / 27 — Cursos mais e menos bem avaliados</button>
         <button class="btn" onclick="window.open('estatisticas.html','_blank')" style="background:#FF5722;color:#fff;margin-top:16px;">📊 Estatísticas ENADE</button>
         <button class="btn" onclick="window.open('censo.html','_blank')" style="background:#1565C0;color:#fff;margin-top:4px;">📈 Censo Ed. Superior 2017-2025</button>
-        <button class="btn" onclick="mostrarMetodoEvasao()" style="background:#B71C4A;color:#fff;margin-top:4px;" title="Desistência e conclusão por curso, turmas de 2016 e 2017 acompanhadas até 2025 (INEP)">🚪 Evasão por curso (INEP)</button>
+        <button class="btn" onclick="mostrarMetodoEvasao()" style="background:#B71C4A;color:#fff;margin-top:4px;" title="Desistência e conclusão por curso, turmas de 2010 a 2021 acompanhadas por até 10 anos (INEP)">🚪 Evasão por curso (INEP)</button>
         <button class="btn" onclick="abrirHelp()" style="background:#607D8B;color:#fff;margin-top:4px;">? Ajuda / Documentação</button>
         <button class="btn" onclick="showLicenseModal(true)" style="background:#78909C;color:#fff;margin-top:4px;" title="Rever os termos de uso, a fonte dos dados e como citar o MAPA-GR">📜 Termos de uso</button>
         <button class="btn" onclick="sugerir()" style="background:#00897B;color:#fff;margin-top:16px;" title="Pedir um ajuste, apontar um dado errado ou sugerir uma melhoria">💡 Sugerir melhoria</button>
@@ -398,7 +398,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.12.2 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.13.0 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -412,7 +412,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.12.2';
+const VERSION = '2.13.0';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1287,7 +1287,7 @@ function showQuickHelp(depois) {
 
 // License / disclaimer modal. Chave v2 desde a v2.11.3: quem concordou na v1
 // volta a ver os termos uma vez e, depois deles, a ajuda rápida. Chave v3 desde a
-// v2.12.2: quem já tinha concordado volta a ver os termos uma vez, para receber o
+// v2.13.0: quem já tinha concordado volta a ver os termos uma vez, para receber o
 // aviso do módulo de Evasão.
 const LICENSE_KEY = 'mapa-gr-license-accepted-v3';
 // reabrir = true: chamado pelo botão "Termos de uso" da barra lateral. A janela
@@ -1348,7 +1348,7 @@ function acceptLicense() {
     mostrarAvisoEvasao(() => showQuickHelp(startRefPicker));
 }
 
-// ── Aviso do módulo de Evasão (v2.12.2) ───────────────────────────────
+// ── Aviso do módulo de Evasão (v2.13.0) ───────────────────────────────
 // Logo após o "Concordo": texto vermelho, em negrito e piscando, por 5 s. Fecha
 // pelo OK antes disso ou sozinho aos 5 s; depois segue o fluxo (`depois`).
 function mostrarAvisoEvasao(depois) {
@@ -1375,7 +1375,7 @@ function mostrarAvisoEvasao(depois) {
     ok.focus();
 }
 
-// ── Metodologia da evasão (v2.12.2) ───────────────────────────────────
+// ── Metodologia da evasão (v2.13.0) ───────────────────────────────────
 // Botão 🚪 da barra lateral: explica a conta do INEP e as opções da página; o
 // único botão, OK, fica no fim do texto e abre o painel de Evasão com o menu de
 // filtros aberto (?filtros=1). Esc ou clique fora fecham sem abrir.
@@ -1396,21 +1396,21 @@ function mostrarMetodoEvasao() {
         <h2 id="metodoEvasaoTit" style="color:#4A0F24;font-size:19px;margin-bottom:4px;text-align:center;">🚪 Evasão por curso: como o INEP calcula</h2>
         <p style="color:#666;font-size:12px;margin-bottom:6px;text-align:center;">Indicadores de Trajetória da Educação Superior (INEP)</p>
         <h3>De onde vêm os dados</h3>
-        <p>O INEP acompanha cada turma de ingressantes, curso a curso e ano a ano, pelo Censo da Educação Superior. O MAPA-GR usa as turmas de <b>2016</b> (10 anos de acompanhamento) e de <b>2017</b> (9 anos), seguidas até <b>2025</b>.</p>
+        <p>O INEP acompanha cada turma de ingressantes, curso a curso e ano a ano, pelo Censo da Educação Superior. O MAPA-GR usa as turmas que ingressaram de <b>2010</b> a <b>2021</b>, cada uma seguida até o último ano que o INEP publicou para ela: <b>10 anos</b> nas turmas de 2010 a 2016 (a de 2010 até 2019, …, a de 2016 até 2025) e menos nas mais recentes (a de 2021, 5 anos, até 2025).</p>
         <h3>A situação de cada aluno</h3>
         <p>A cada ano, o aluno da turma <b>concluiu</b>, <b>desistiu</b>, <b>faleceu</b> ou <b>permanece</b> no curso (matriculado ou com a matrícula trancada). As contagens se acumulam ano após ano.</p>
         <h3>A taxa de desistência</h3>
         <p><b>Desistência acumulada = desistentes ÷ (ingressantes − falecidos)</b>, contados até o ano da medida. A taxa de conclusão usa a mesma conta, com os concluintes, e o que sobra é a permanência.</p>
         <h3>Os três momentos da medida</h3>
-        <p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Até 2025</b>, a taxa final.</p>
+        <p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Fim do acompanhamento</b>, a taxa final (de 2019 a 2025, conforme a turma). Se o prazo do curso termina depois do fim do acompanhamento, o curso fica de fora da taxa no prazo.</p>
         <h3>Ao juntar cursos</h3>
         <p>Num recorte (área, estado, rede…), o painel soma desistentes, ingressantes e falecidos de todos os cursos e só então divide: cada curso pesa pelo número de ingressantes, como faz o INEP. Curso a curso, a conta reproduz a taxa publicada pelo INEP.</p>
         <h3>Cuidado de leitura</h3>
         <p>Quem <b>troca de curso</b>, mesmo dentro da mesma instituição, conta como desistente: a taxa mede a saída do curso, não necessariamente do ensino superior. Turmas pequenas dão taxas instáveis.</p>
         <h3>Como analisar no painel de Evasão</h3>
         <ol>
-            <li>Escolha a <b>Turma de ingresso</b>: 2016, 2017 ou as duas somadas.</li>
-            <li>Escolha o <b>Momento da medida</b>: fim do 1º ano, fim do prazo do curso ou até 2025.</li>
+            <li>Marque uma ou mais <b>Turmas de ingresso</b>, de 2010 a 2021; as turmas marcadas são somadas.</li>
+            <li>Escolha o <b>Momento da medida</b>: fim do 1º ano, fim do prazo do curso ou fim do acompanhamento.</li>
             <li>Defina o recorte: <b>Grande Área</b> ou <b>Área de avaliação</b>, <b>Grau</b>, <b>Modalidade</b>, <b>Região</b>, <b>UF</b>, <b>Categoria Administrativa</b> e, se quiser, a <b>sigla da IES</b>.</li>
             <li>Ajuste o <b>Mínimo de ingressantes</b> (padrão: 20) e clique em <b>Atualizar Estatísticas</b>.</li>
             <li>Leia o resultado nas abas <b>Visão geral</b>, <b>Por recorte</b>, <b>Evasão × CPC</b> e <b>Cursos</b>, e exporte em CSV, TXT ou PNG.</li>

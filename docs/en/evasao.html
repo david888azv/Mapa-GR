@@ -7,8 +7,8 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4A0F24">
-<title>MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)</title>
-<meta name="description" content="Dropout, completion and retention rates of Brazilian undergraduate programmes, from INEP Trajectory Indicators (2016 and 2017 entrants followed up to 2025).">
+<title>MAPA-GR — Dropout by programme (INEP, 2010 to 2021 entering classes)</title>
+<meta name="description" content="Dropout, completion and retention rates of Brazilian undergraduate programmes, from INEP Trajectory Indicators (2010 to 2021 entrants, followed for up to 10 years).">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
 <link rel="canonical" href="https://david888azv.github.io/Mapa-GR/en/evasao.html">
@@ -20,14 +20,14 @@
 <meta property="og:site_name" content="MAPA-GR">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
-<meta property="og:title" content="MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)">
-<meta property="og:description" content="Dropout, completion and retention rates of Brazilian undergraduate programmes, from INEP Trajectory Indicators (2016 and 2017 entrants followed up to 2025).">
+<meta property="og:title" content="MAPA-GR — Dropout by programme (INEP, 2010 to 2021 entering classes)">
+<meta property="og:description" content="Dropout, completion and retention rates of Brazilian undergraduate programmes, from INEP Trajectory Indicators (2010 to 2021 entrants, followed for up to 10 years).">
 <meta property="og:url" content="https://david888azv.github.io/Mapa-GR/en/evasao.html">
 <meta property="og:image" content="https://david888azv.github.io/Mapa-GR/icons/icon-512.png">
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)">
-<meta name="twitter:description" content="Dropout, completion and retention rates of Brazilian undergraduate programmes, from INEP Trajectory Indicators (2016 and 2017 entrants followed up to 2025).">
+<meta name="twitter:title" content="MAPA-GR — Dropout by programme (INEP, 2010 to 2021 entering classes)">
+<meta name="twitter:description" content="Dropout, completion and retention rates of Brazilian undergraduate programmes, from INEP Trajectory Indicators (2010 to 2021 entrants, followed for up to 10 years).">
 <meta name="twitter:image" content="https://david888azv.github.io/Mapa-GR/icons/icon-512.png">
 <script src="chart.umd.min.js"></script>
 <style>
@@ -226,20 +226,23 @@ table.data-table th.ord:hover{background:var(--censo2);}
     <div class="sidebar" id="sidebar">
         <div class="filter-group">
             <h3>&#128682; INEP dropout</h3>
-            <p style="font-size:11px;color:var(--txt2);margin-bottom:6px;">Source: <strong>INEP &#8212; Higher Education Trajectory Indicators</strong>. Each entering class is followed, programme by programme, up to 2025.</p>
+            <p style="font-size:11px;color:var(--txt2);margin-bottom:6px;">Source: <strong>INEP &#8212; Higher Education Trajectory Indicators</strong>. Each entering class is followed, programme by programme, for up to 10 years (up to 2019 to 2025, depending on the class).</p>
             <p style="font-size:10px;color:var(--txt2);margin-bottom:6px;">At programme level, a student who <strong>switches programme</strong>, even within the same institution, counts as a dropout: the rate measures leaving the programme, not necessarily leaving higher education.</p>
         </div>
 
         <div class="filter-group">
             <h3>Entering class</h3>
-            <label><input type="radio" name="turma" value="2016" checked> 2016 (10 years of follow-up)</label>
-            <label><input type="radio" name="turma" value="2017"> 2017 (9 years of follow-up)</label>
-            <label><input type="radio" name="turma" value="ambas"> 2016 + 2017 combined</label>
+            <div style="display:flex;gap:4px;margin-bottom:6px;">
+                <button type="button" onclick="grupoTodos('.turma-chk', true)" style="flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;">All</button>
+                <button type="button" onclick="grupoTodos('.turma-chk', false)" style="flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;">None</button>
+            </div>
+            <div id="turmaFilter"></div>
+            <p style="font-size:10px;color:var(--txt2);margin-top:4px;">In brackets, the last year followed and the years of follow-up. If you tick more than one class, their counts are added up.</p>
         </div>
 
         <div class="filter-group">
             <h3>Point of measurement</h3>
-            <label><input type="radio" name="momento" value="fim" checked> Up to 2025 (final rate)</label>
+            <label><input type="radio" name="momento" value="fim" checked> End of follow-up (final rate)</label>
             <label><input type="radio" name="momento" value="prazo"> End of standard duration</label>
             <label><input type="radio" name="momento" value="ano1"> End of 1st year</label>
         </div>
@@ -362,13 +365,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Loading...</span>
-    <span id="statusRight">MAPA-GR v2.12.2 &#8212; INEP dropout | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.13.0 &#8212; INEP dropout | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.12.2';
+const VERSION = '2.13.0';
 const LOC = 'en-US';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -384,22 +387,25 @@ const T = {
     perm: 'Still enrolled',
     desist1: 'Dropout in 1st year',
     desistP: 'Dropout by standard duration',
-    desistF: 'Dropout up to 2025',
-    conclF: 'Completion up to 2025',
+    desistF: 'Dropout at the end of follow-up',
+    conclF: 'Completion at the end of follow-up',
     turma: 'Entering class',
     momento: 'Point of measurement',
-    mFim: 'up to 2025',
+    mFim: 'at the end of follow-up',
     mPrazo: 'at the end of standard duration',
     mAno1: 'at the end of the 1st year',
-    ambas: '2016 + 2017',
+    ate: ' to ',
+    turmaRot: '{a} (up to {r} · {n} years)',
+    semTurma: 'Tick at least one entering class.',
+    carregando: 'Loading entering class',
     resumo: 'Summary of the selection',
     trajetoria: 'Class trajectory: dropout, completion and those still enrolled',
     porGA: 'Dropout by broad field',
     eixoPct: '% of entrants',
     fimAno1: 'End of 1st year',
     fimPrazo: 'End of standard duration',
-    ate2025: 'Up to 2025',
-    cobertura: 'Coverage: MAPA-GR matches the INEP programmes to those with an Enade by their e-MEC code; programmes that never took the Enade are left out. The 2016 class includes {a} of {b} programmes ({p} of entrants); the 2017 class, {c} of {d} ({q}).',
+    ate2025: 'End of follow-up',
+    cobertura: 'Coverage: MAPA-GR matches the INEP programmes to those with an Enade by their e-MEC code; programmes that never took the Enade are left out. The ticked classes include {a} of {b} INEP programme-classes ({p} of entrants).',
     leitura: 'How to read: rates over the entrants of the class, excluding the deceased (TDA = dropouts / (entrants − deceased), as INEP does). When programmes are added up, the counts are summed, not the rates. A student who switches programme counts as a dropout of the original programme.',
     grupo: 'Group',
     tituloRec: 'Rates by {g}',
@@ -418,7 +424,7 @@ const T = {
     cursosNota: '{n} programmes with at least {m} entrants. Click a header to sort. The table shows the first {k}; the CSV has them all.',
     colIES: 'Inst.', colCurso: 'Programme', colArea: 'Area', colUF: 'State', colCat: 'Type',
     colGrau: 'Degree', colMod: 'Mode', colIng: 'Entr.', colD1: 'Dropout 1st yr',
-    colDP: 'Dropout std. dur.', colDF: 'Dropout 2025', colCF: 'Compl. 2025', colCPC: 'CPC',
+    colDP: 'Dropout std. dur.', colDF: 'Dropout final', colCF: 'Compl. final', colCPC: 'CPC',
     nenhumGrafico: 'No chart in this tab',
     pngOk: 'charts exported',
     csvOk: 'CSV exported',
@@ -434,7 +440,7 @@ const T = {
     relSigla: 'Acronym',
     relMin: 'Minimum entrants',
     grandeArea: 'Broad field', grau: 'Degree type', modalidade: 'Delivery mode', regiao: 'Region', categoria: 'Institution type',
-    csvCab: 'cod_curso_emec;sigla_ies;ies;curso;area_avaliacao;grande_area;uf;regiao;categoria;grau;modalidade;turma;ingressantes;concluintes_2025;desistentes_2025;falecidos_2025;tda_1ano_pct;tda_prazo_pct;tda_2025_pct;tca_2025_pct;cpc_faixa;cpc;cpc_ano'
+    csvCab: 'cod_curso_emec;sigla_ies;ies;curso;area_avaliacao;grande_area;uf;regiao;categoria;grau;modalidade;turmas;ingressantes;concluintes_final;desistentes_final;falecidos_final;tda_1ano_pct;tda_prazo_pct;tda_final_pct;tca_final_pct;cpc_faixa;cpc;cpc_ano'
 };
 const GA_LABEL = {
     exatas:'Exact and Earth Sciences', biologicas:'Biological Sciences', engenharias:'Engineering',
@@ -465,6 +471,7 @@ const COR = { des:'#C62828', con:'#2E7D32', per:'#90A4AE' };
 const OFF = { ano1:4, prazo:7, fim:1 };
 
 let D = null, SEL = [], _charts = {}, _ord = { col:'df', desc:true };
+const K = {};   // contagens por turma (dados/evasao_<turma>.json), baixadas sob demanda
 
 function setStatus(msg) { document.getElementById('statusLeft').textContent = msg; }
 function toast(msg) {
@@ -483,16 +490,31 @@ async function loadAll() {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         D = await r.json();
         buildFilters();
+        await carregaTurmas(turmas());
         document.getElementById('loading').style.display = 'none';
         document.getElementById('results').style.display = 'block';
-        atualizar();
-        setStatus(fmt(D.cursos.length) + ' ' + T.status + ' (INEP, ' + D.coortes.join(', ') + ' → ' + D.ano_ref + ')');
+        await atualizar();
+        setStatus(fmt(D.cursos.length) + ' ' + T.status + ' (INEP, ' + D.turmas[0].ano + T.ate + D.turmas[D.turmas.length - 1].ano + ')');
     } catch (e) {
         document.getElementById('loadingMsg').innerHTML = '<span style="color:#E74C3C;">' + T.erroCarga + esc(e.message) + '</span>';
     }
 }
 
+// baixa as turmas que ainda não estão em K
+async function carregaTurmas(lista) {
+    for (const a of lista) {
+        if (K[a]) continue;
+        setStatus(T.carregando + ' ' + a + '…');
+        const r = await fetch('dados/evasao_' + a + '.json');
+        if (!r.ok) throw new Error('evasao_' + a + '.json: HTTP ' + r.status);
+        K[a] = (await r.json()).k;
+    }
+}
+
 function buildFilters() {
+    document.getElementById('turmaFilter').innerHTML = D.turmas.map(t =>
+        '<label><input type="checkbox" class="turma-chk" value="' + t.ano + '"' + (t.ano === 2016 ? ' checked' : '') + '> ' +
+        txt(T.turmaRot, { a: t.ano, r: t.ref, n: t.anos }) + '</label>').join('');
     document.getElementById('gaFilter').innerHTML = D.ga.map(g =>
         '<label><input type="checkbox" class="ga-chk" value="' + g + '" checked> ' + GA_LABEL[g] + '</label>').join('');
     document.getElementById('ctFilter').innerHTML = CT_ORDEM.filter(c => D.ct.includes(c)).map(c =>
@@ -531,7 +553,7 @@ function grupoTodos(cls, v) {
     if (cls === '.ga-chk') preencheAreas();
 }
 function marcarTodos() {
-    document.querySelectorAll('.sidebar input[type=checkbox]:not(#searchEnabled)').forEach(c => c.checked = true);
+    document.querySelectorAll('.sidebar input[type=checkbox]:not(#searchEnabled):not(.turma-chk)').forEach(c => c.checked = true);
     document.getElementById('selArea').value = '';
     preencheAreas();
 }
@@ -543,28 +565,30 @@ function abrirAba(id) {
 }
 
 function vals(cls) { return new Set([...document.querySelectorAll(cls + ':checked')].map(c => c.value)); }
-function turma() { return document.querySelector('input[name=turma]:checked').value; }
+function turmas() { return [...document.querySelectorAll('.turma-chk:checked')].map(c => Number(c.value)); }
 function momento() { return document.querySelector('input[name=momento]:checked').value; }
 function minIng() { return Math.max(1, parseInt(document.getElementById('minIng').value, 10) || 1); }
 
-// contagens da turma escolhida (2016, 2017 ou as duas somadas)
-function conts(r, t) {
-    if (t === '2016') return r[13];
-    if (t === '2017') return r[14];
-    if (!r[13]) return r[14];
-    if (!r[14]) return r[13];
-    return r[13].map((v, i) => v + r[14][i]);
+// contagens do curso i nas turmas marcadas (somadas)
+function conts(i, ts) {
+    let s = null;
+    for (const a of ts) {
+        const k = K[a][i];
+        if (!k) continue;
+        s = s ? s.map((v, j) => v + k[j]) : k.slice();
+    }
+    return s;
 }
 
 function filtrar() {
     const ga = new Set([...vals('.ga-chk')].map(g => D.ga.indexOf(g)));
     const grau = vals('.grau-chk'), mod = vals('.mod-chk'), reg = vals('.reg-chk'), uf = vals('.uf-chk');
-    const ct = vals('.ct-chk'), area = document.getElementById('selArea').value, t = turma();
+    const ct = vals('.ct-chk'), area = document.getElementById('selArea').value, ts = turmas();
     const sigOn = document.getElementById('searchEnabled').checked;
     const sig = document.getElementById('searchSigla').value.trim().toUpperCase().split(/[\s,;]+/).filter(Boolean);
     const out = [];
-    for (const r of D.cursos) {
-        const k = conts(r, t);
+    for (let i = 0; i < D.cursos.length; i++) {
+        const r = D.cursos[i], k = conts(i, ts);
         if (!k || !k[0]) continue;
         if (!ga.has(r[1]) || !grau.has(String(r[8])) || !mod.has(String(r[9]))) continue;
         if (!uf.has(r[6]) || !reg.has(UF_REGIAO[r[6]]) || !ct.has(String(r[5]))) continue;
@@ -584,7 +608,7 @@ function soma(lista) {
 function taxas(v, s = {}) {
     for (const m of ['ano1', 'prazo', 'fim']) {
         // no prazo, o denominador usa só os ingressantes dos cursos cujo prazo já
-        // terminou até 2025 (v[10]); os demais ficam de fora da taxa (v2.12.2)
+        // terminou até o fim do acompanhamento (v[10]); os demais ficam de fora da taxa (v2.12.2)
         const o = OFF[m], den = (m === 'prazo' ? v[10] : v[0]) - v[o + 2];
         s[m] = den > 0 ? { des: v[o + 1] / den, con: v[o] / den } : { des: null, con: null };
         if (s[m].des != null) s[m].per = 1 - s[m].des - s[m].con;
@@ -612,26 +636,37 @@ function pilha(labels, linhas, horizontal) {
 }
 
 function nomeMomento(m) { return { fim: T.mFim, prazo: T.mPrazo, ano1: T.mAno1 }[m]; }
-function nomeTurma(t) { return t === 'ambas' ? T.ambas : t; }
+// "2016", "2016 + 2018" ou, se for um intervalo de 3 ou mais anos seguidos, "2010 a 2015"
+function nomeTurma() {
+    const ts = turmas().sort((a, b) => a - b);
+    if (ts.length >= 3 && ts[ts.length - 1] - ts[0] === ts.length - 1) return ts[0] + T.ate + ts[ts.length - 1];
+    return ts.join(' + ');
+}
 
-function atualizar() {
-    SEL = filtrar();
+async function atualizar() {
+    const ts = turmas();
+    try { await carregaTurmas(ts); }
+    catch (e) { setStatus(T.erroCarga + e.message); return; }
+    SEL = ts.length ? filtrar() : [];
     ['sec-geral', 'sec-cpc', 'sec-cursos'].forEach(id => document.getElementById(id).innerHTML = '');
     if (!SEL.length) {
-        document.getElementById('sec-geral').innerHTML = '<div class="card"><p>' + T.semCursos + '</p></div>';
+        document.getElementById('sec-geral').innerHTML = '<div class="card"><p>' + (ts.length ? T.semCursos : T.semTurma) + '</p></div>';
         Object.values(_charts).forEach(c => c.destroy()); _charts = {};
         document.getElementById('tabRecorte').innerHTML = '';
         return;
     }
     renderGeral(); renderRecorte(); renderCPC(); renderCursos();
-    setStatus(fmt(SEL.length) + ' ' + T.cursos.toLowerCase() + ' · ' + T.turma.toLowerCase() + ' ' + nomeTurma(turma()));
+    setStatus(fmt(SEL.length) + ' ' + T.cursos.toLowerCase() + ' · ' + T.turma.toLowerCase() + ' ' + nomeTurma());
 }
 
 function renderGeral() {
-    const s = soma(SEL), m = momento(), t = turma(), c = D.cobertura;
+    const s = soma(SEL), m = momento(), ts = new Set(turmas());
+    const c = D.turmas.filter(t => ts.has(t.ano)).reduce((a, t) => {
+        ['cursos_no_app', 'cursos_inep', 'ingressantes_no_app', 'ingressantes_inep'].forEach(x => a[x] += t[x]); return a;
+    }, { cursos_no_app: 0, cursos_inep: 0, ingressantes_no_app: 0, ingressantes_inep: 0 });
     const sm = s[m];
     const box = (v, l, cls) => '<div class="stat-box' + (cls ? ' ' + cls : '') + '"><div class="value">' + v + '</div><div class="label">' + l + '</div></div>';
-    let h = '<div class="card"><h2>' + T.resumo + ' — ' + T.turma.toLowerCase() + ' ' + nomeTurma(t) + ', ' + nomeMomento(m) + '</h2>';
+    let h = '<div class="card"><h2>' + T.resumo + ' — ' + T.turma.toLowerCase() + ' ' + nomeTurma() + ', ' + nomeMomento(m) + '</h2>';
     h += '<div class="stats-row">' + box(fmt(s.n), T.cursos) + box(fmt(s.ing), T.ingressantes) +
         box(pct(sm.des), T.desist, 'alert') + box(pct(sm.con), T.concl, 'positive') + box(pct(sm.per), T.perm) + '</div>';
     h += '<div class="stats-row">' + box(pct(s.ano1.des), T.desist1) + box(pct(s.prazo.des), T.desistP) +
@@ -639,10 +674,8 @@ function renderGeral() {
     h += '<p class="nota">' + T.leitura + '</p></div>';
     h += '<div class="card"><h2>' + T.trajetoria + '</h2><div class="chart-container" style="height:260px;"><canvas id="chTraj"></canvas></div></div>';
     h += '<div class="card"><h2>' + T.porGA + ' (' + nomeMomento(m) + ')</h2><div class="chart-container"><canvas id="chGA"></canvas></div></div>';
-    const p16 = c['2016'], p17 = c['2017'];
     h += '<div class="aviso">' + txt(T.cobertura, {
-        a: fmt(p16.cursos_no_app), b: fmt(p16.cursos_inep), p: pct(p16.ingressantes_no_app / p16.ingressantes_inep),
-        c: fmt(p17.cursos_no_app), d: fmt(p17.cursos_inep), q: pct(p17.ingressantes_no_app / p17.ingressantes_inep) }) + '</div>';
+        a: fmt(c.cursos_no_app), b: fmt(c.cursos_inep), p: pct(c.ingressantes_no_app / c.ingressantes_inep) }) + '</div>';
     document.getElementById('sec-geral').innerHTML = h;
     chart('chTraj', pilha([T.fimAno1, T.fimPrazo, T.ate2025], [s.ano1, s.prazo, s.fim], true));
     const g = agrupa('ga').filter(x => x.ing >= minIng());
@@ -809,7 +842,7 @@ function exportCSV() {
     const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
     const linhas = [T.csvCab];
     SEL.map(linhaCurso).forEach(c => linhas.push([c.cc, q(c.sg), q(c.ie), q(c.nome), q(c.area), q(c.ga), c.uf, q(c.reg), q(c.cat), q(c.grau), q(c.mod),
-        nomeTurma(turma()), c.ing, c.k[1], c.k[2], c.k[3], n(c.d1), n(c.dp), n(c.df), n(c.cf), c.cpcf ?? '',
+        nomeTurma(), c.ing, c.k[1], c.k[2], c.k[3], n(c.d1), n(c.dp), n(c.df), n(c.cf), c.cpcf ?? '',
         c.cpc == null ? '' : String(c.cpc).replace('.', ','), c.cpcano ?? ''].join(';')));
     baixar('mapa-gr-evasao-' + carimbo() + '.csv', '﻿' + linhas.join('\n'), 'text/csv;charset=utf-8');
     toast(T.csvOk);
@@ -821,7 +854,7 @@ function exportReport() {
     const sa = document.getElementById('selArea');
     const L = [T.relTit, '='.repeat(70), T.relGerado + ': ' + new Date().toLocaleString(LOC) + ' (v' + VERSION + ')',
         T.relFonte + ': ' + D.fonte + ' — ' + D.fonte_url, '',
-        T.relFiltros + ':', '  ' + T.turma + ': ' + nomeTurma(turma()), '  ' + T.momento + ': ' + nomeMomento(momento()),
+        T.relFiltros + ':', '  ' + T.turma + ': ' + nomeTurma(), '  ' + T.momento + ': ' + nomeMomento(momento()),
         '  ' + T.grandeArea + ': ' + todas('.ga-chk'), '  ' + T.relArea + ': ' + (sa.value === '' ? T.relTodas : sa.options[sa.selectedIndex].text),
         '  ' + T.grau + ': ' + todas('.grau-chk'), '  ' + T.modalidade + ': ' + todas('.mod-chk'), '  ' + T.regiao + ': ' + todas('.reg-chk'),
         '  UF: ' + todas('.uf-chk'), '  ' + T.categoria + ': ' + todas('.ct-chk'),
