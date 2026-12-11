@@ -398,6 +398,15 @@ const T = {
     turmaRot: '{a} (up to {r} · {n} years)',
     semTurma: 'Tick at least one entering class.',
     carregando: 'Loading entering class',
+    turmasPl: 'Entering classes',
+    ressTit1: '⚠️ Caveats for the {a} entering class',
+    ressTitN: '⚠️ Caveats for the ticked entering classes',
+    ressTurma: '{a} entering class',
+    ressCob: '<b>Lower coverage:</b> MAPA-GR has only {p} of the entrants of this class; programmes that never took the Enade are left out.',
+    ressPerm: '<b>Short follow-up:</b> only {n} years (up to {r}); {p} of the entrants were still enrolled, so the rate at the end of follow-up is not yet final and tends to rise.',
+    ressPrazo: '<b>Partial end of standard duration:</b> {p} of the entrants are in programmes whose standard duration ends after {r}; they are left out of that rate, which then mostly reflects the shorter programmes.',
+    ressPand: '<b>Pandemic:</b> the trajectory went through 2020 and 2021 (emergency remote teaching); compare with earlier classes with care.',
+    entendi: 'Got it',
     resumo: 'Summary of the selection',
     trajetoria: 'Class trajectory: dropout, completion and those still enrolled',
     porGA: 'Dropout by broad field',
@@ -515,6 +524,7 @@ function buildFilters() {
     document.getElementById('turmaFilter').innerHTML = D.turmas.map(t =>
         '<label><input type="checkbox" class="turma-chk" value="' + t.ano + '"' + (t.ano === 2016 ? ' checked' : '') + '> ' +
         txt(T.turmaRot, { a: t.ano, r: t.ref, n: t.anos }) + '</label>').join('');
+    document.querySelectorAll('.turma-chk').forEach(c => c.addEventListener('change', () => { if (c.checked) avisoTurmas([Number(c.value)]); }));
     document.getElementById('gaFilter').innerHTML = D.ga.map(g =>
         '<label><input type="checkbox" class="ga-chk" value="' + g + '" checked> ' + GA_LABEL[g] + '</label>').join('');
     document.getElementById('ctFilter').innerHTML = CT_ORDEM.filter(c => D.ct.includes(c)).map(c =>
@@ -549,7 +559,9 @@ function preencheAreas() {
 }
 
 function grupoTodos(cls, v) {
+    const novas = cls === '.turma-chk' && v ? [...document.querySelectorAll(cls + ':not(:checked)')].map(c => Number(c.value)) : [];
     document.querySelectorAll(cls).forEach(c => c.checked = v);
+    if (novas.length) avisoTurmas(novas);
     if (cls === '.ga-chk') preencheAreas();
 }
 function marcarTodos() {
@@ -636,6 +648,38 @@ function pilha(labels, linhas, horizontal) {
 }
 
 function nomeMomento(m) { return { fim: T.mFim, prazo: T.mPrazo, ano1: T.mAno1 }[m]; }
+function rotTurma() { return turmas().length > 1 ? T.turmasPl : T.turma; }
+
+// ── Ressalvas por turma (v2.13.0) ─────────────────────────────────────
+// Ao marcar uma turma com limitação, uma janela curta explica a ressalva; só
+// fecha pelo botão "Entendi". Os números vêm de evasao.json (cobertura, alunos
+// ainda matriculados no fim e ingressantes fora da taxa no prazo).
+function ressalvas(t) {
+    const r = [], cob = t.ingressantes_no_app / t.ingressantes_inep;
+    if (cob < 0.88) r.push(txt(T.ressCob, { p: pct(cob) }));
+    if (t.perm_fim >= 0.02) r.push(txt(T.ressPerm, { n: t.anos, r: t.ref, p: pct(t.perm_fim) }));
+    if (t.fora_prazo >= 0.01) r.push(txt(T.ressPrazo, { p: pct(t.fora_prazo), r: t.ref }));
+    if (t.ano >= 2019 && t.ano <= 2021) r.push(T.ressPand);
+    return r;
+}
+function avisoTurmas(anos) {
+    const com = D.turmas.filter(t => anos.includes(t.ano)).map(t => [t, ressalvas(t)]).filter(x => x[1].length);
+    if (!com.length || document.getElementById('ressalvaOverlay')) return;
+    const lista = rs => '<ul style="margin:6px 0 0 18px;padding:0;">' + rs.map(x => '<li style="margin-bottom:6px;">' + x + '</li>').join('') + '</ul>';
+    const corpo = com.length === 1 ? lista(com[0][1]) : com.map(([t, rs]) =>
+        '<p style="margin:10px 0 0;font-weight:700;color:var(--censo1);">' + txt(T.ressTurma, { a: t.ano }) + '</p>' + lista(rs)).join('');
+    const ov = document.createElement('div');
+    ov.id = 'ressalvaOverlay';
+    ov.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;';
+    ov.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="ressalvaTit" style="background:#fff;border-radius:10px;border-top:5px solid #F39C12;padding:20px 22px;max-width:520px;width:92%;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.4);font-size:13px;line-height:1.55;color:var(--txt);">' +
+        '<h2 id="ressalvaTit" style="font-size:16px;color:#E65100;margin:0 0 4px;">' + (com.length === 1 ? txt(T.ressTit1, { a: com[0][0].ano }) : T.ressTitN) + '</h2>' + corpo +
+        '<div style="text-align:center;margin-top:14px;"><button type="button" id="ressalvaOk" style="background:var(--censo2);color:#fff;border:none;padding:9px 34px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;">' + T.entendi + '</button></div></div>';
+    document.body.appendChild(ov);
+    const ok = document.getElementById('ressalvaOk');
+    ok.addEventListener('click', () => ov.remove());
+    ok.focus();
+}
+
 // "2016", "2016 + 2018" ou, se for um intervalo de 3 ou mais anos seguidos, "2010 a 2015"
 function nomeTurma() {
     const ts = turmas().sort((a, b) => a - b);
@@ -656,7 +700,7 @@ async function atualizar() {
         return;
     }
     renderGeral(); renderRecorte(); renderCPC(); renderCursos();
-    setStatus(fmt(SEL.length) + ' ' + T.cursos.toLowerCase() + ' · ' + T.turma.toLowerCase() + ' ' + nomeTurma());
+    setStatus(fmt(SEL.length) + ' ' + T.cursos.toLowerCase() + ' · ' + rotTurma().toLowerCase() + ' ' + nomeTurma());
 }
 
 function renderGeral() {
@@ -666,7 +710,7 @@ function renderGeral() {
     }, { cursos_no_app: 0, cursos_inep: 0, ingressantes_no_app: 0, ingressantes_inep: 0 });
     const sm = s[m];
     const box = (v, l, cls) => '<div class="stat-box' + (cls ? ' ' + cls : '') + '"><div class="value">' + v + '</div><div class="label">' + l + '</div></div>';
-    let h = '<div class="card"><h2>' + T.resumo + ' — ' + T.turma.toLowerCase() + ' ' + nomeTurma() + ', ' + nomeMomento(m) + '</h2>';
+    let h = '<div class="card"><h2>' + T.resumo + ' — ' + rotTurma().toLowerCase() + ' ' + nomeTurma() + ', ' + nomeMomento(m) + '</h2>';
     h += '<div class="stats-row">' + box(fmt(s.n), T.cursos) + box(fmt(s.ing), T.ingressantes) +
         box(pct(sm.des), T.desist, 'alert') + box(pct(sm.con), T.concl, 'positive') + box(pct(sm.per), T.perm) + '</div>';
     h += '<div class="stats-row">' + box(pct(s.ano1.des), T.desist1) + box(pct(s.prazo.des), T.desistP) +

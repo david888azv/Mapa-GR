@@ -177,6 +177,14 @@ def main():
             int(inep.TP_MODALIDADE_ENSINO) if pd.notna(inep.TP_MODALIDADE_ENSINO) else 0,
             pf, y_cpc, pc])
 
+    # números das ressalvas de cada turma (v2.13.0), sobre os cursos do app: quantos
+    # ainda estão matriculados no fim do acompanhamento e quantos ingressantes ficam
+    # fora da taxa no prazo (prazo do curso termina depois do fim do acompanhamento)
+    for t in turmas:
+        v = [sum(x[i] for x in k[t['ano']] if x) for i in range(11)]
+        t['perm_fim'] = round((v[0] - v[1] - v[2] - v[3]) / v[0], 4)
+        t['fora_prazo'] = round(1 - v[10] / v[0], 4)
+
     gerado = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     saida = {
         'versao': VERSAO,
