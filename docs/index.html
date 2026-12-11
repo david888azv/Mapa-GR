@@ -226,7 +226,7 @@ tr:hover { background: #EEF2F7; }
 .langsel a { color:#BFD4F5; }
 .langsel a:hover { color:#fff; background:rgba(255,255,255,.18); }
 .langsel .cur { color:#fff; background:var(--accent, #E8145F); }
-/* v2.13.0: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
+/* v2.13.1: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
 @keyframes piscaAviso { 0%,100% { opacity:1; } 50% { opacity:.12; } }
 .aviso-evasao-txt { color:#D50000; font-weight:900; font-size:30px; line-height:1.3; margin:0 0 22px;
     animation:piscaAviso 1s ease-in-out 5; }
@@ -256,7 +256,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.13.0</div>
+        <div id="headerVersion">v2.13.1</div>
     </div>
 </div>
 
@@ -398,7 +398,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.13.0 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.13.1 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -412,7 +412,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.13.0';
+const VERSION = '2.13.1';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1287,7 +1287,7 @@ function showQuickHelp(depois) {
 
 // License / disclaimer modal. Chave v2 desde a v2.11.3: quem concordou na v1
 // volta a ver os termos uma vez e, depois deles, a ajuda rápida. Chave v3 desde a
-// v2.13.0: quem já tinha concordado volta a ver os termos uma vez, para receber o
+// v2.13.1: quem já tinha concordado volta a ver os termos uma vez, para receber o
 // aviso do módulo de Evasão.
 const LICENSE_KEY = 'mapa-gr-license-accepted-v3';
 // reabrir = true: chamado pelo botão "Termos de uso" da barra lateral. A janela
@@ -1348,7 +1348,7 @@ function acceptLicense() {
     mostrarAvisoEvasao(() => showQuickHelp(startRefPicker));
 }
 
-// ── Aviso do módulo de Evasão (v2.13.0) ───────────────────────────────
+// ── Aviso do módulo de Evasão (v2.13.1) ───────────────────────────────
 // Logo após o "Concordo": texto vermelho, em negrito e piscando, por 5 s. Fecha
 // pelo OK antes disso ou sozinho aos 5 s; depois segue o fluxo (`depois`).
 function mostrarAvisoEvasao(depois) {
@@ -1375,7 +1375,7 @@ function mostrarAvisoEvasao(depois) {
     ok.focus();
 }
 
-// ── Metodologia da evasão (v2.13.0) ───────────────────────────────────
+// ── Metodologia da evasão (v2.13.1) ───────────────────────────────────
 // Botão 🚪 da barra lateral: explica a conta do INEP e as opções da página; o
 // único botão, OK, fica no fim do texto e abre o painel de Evasão com o menu de
 // filtros aberto (?filtros=1). Esc ou clique fora fecham sem abrir.
@@ -1403,6 +1403,7 @@ function mostrarMetodoEvasao() {
         <p><b>Desistência acumulada = desistentes ÷ (ingressantes − falecidos)</b>, contados até o ano da medida. A taxa de conclusão usa a mesma conta, com os concluintes, e o que sobra é a permanência.</p>
         <h3>Os três momentos da medida</h3>
         <p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Fim do acompanhamento</b>, a taxa final (de 2019 a 2025, conforme a turma). Se o prazo do curso termina depois do fim do acompanhamento, o curso fica de fora da taxa no prazo.</p>
+        <p><b>Observação sobre o prazo:</b> o prazo que o INEP registra costuma ser um ano maior que a duração usual do curso (Física: 5 anos; Direito e Engenharia Civil: 6; Medicina: 7). Por isso, a medida no fim do prazo dá à turma um ano a mais. Exemplo: no bacharelado em Física, a turma de 2016 deveria se formar no fim de 2019, mas o fim do prazo do INEP é 2020.</p>
         <h3>Ao juntar cursos</h3>
         <p>Num recorte (área, estado, rede…), o painel soma desistentes, ingressantes e falecidos de todos os cursos e só então divide: cada curso pesa pelo número de ingressantes, como faz o INEP. Curso a curso, a conta reproduz a taxa publicada pelo INEP.</p>
         <h3>Cuidado de leitura</h3>

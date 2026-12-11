@@ -216,6 +216,8 @@ INDEX = [
      '<h3>The three measurement points</h3>'),
     ('<p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Fim do acompanhamento</b>, a taxa final (de 2019 a 2025, conforme a turma). Se o prazo do curso termina depois do fim do acompanhamento, o curso fica de fora da taxa no prazo.</p>',
      '<p><b>End of 1st year</b>, the entry year itself. <b>End of standard duration</b>, the year the class is expected to graduate: entry year + minimum completion time − 1, with the time INEP records for each programme. <b>End of follow-up</b>, the final rate (2019 to 2025, depending on the class). If the programme’s standard duration ends after the follow-up does, the programme is left out of the rate at the end of standard duration.</p>'),
+    ('<p><b>Observação sobre o prazo:</b> o prazo que o INEP registra costuma ser um ano maior que a duração usual do curso (Física: 5 anos; Direito e Engenharia Civil: 6; Medicina: 7). Por isso, a medida no fim do prazo dá à turma um ano a mais. Exemplo: no bacharelado em Física, a turma de 2016 deveria se formar no fim de 2019, mas o fim do prazo do INEP é 2020.</p>',
+     '<p><b>A note on standard duration:</b> the duration INEP records is usually one year longer than the programme’s usual length (Physics: 5 years; Law and Civil Engineering: 6; Medicine: 7). The measurement at the end of standard duration therefore gives the class one extra year. Example: in the Physics bachelor’s degree, the 2016 class should graduate at the end of 2019, but INEP’s end of standard duration is 2020.</p>'),
     ('<h3>Ao juntar cursos</h3>',
      '<h3>When programmes are pooled</h3>'),
     ('<p>Num recorte (área, estado, rede…), o painel soma desistentes, ingressantes e falecidos de todos os cursos e só então divide: cada curso pesa pelo número de ingressantes, como faz o INEP. Curso a curso, a conta reproduz a taxa publicada pelo INEP.</p>',
@@ -1437,17 +1439,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.13.0 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.13.0 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.13.1 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.13.1 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.13.0</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.13.0</h1>"),
-    ("<div>v2.13.0 — Dezembro 2026</div>", "<div>v2.13.0 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.13.1</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.13.1</h1>"),
+    ("<div>v2.13.1 — Dezembro 2026</div>", "<div>v2.13.1 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1477,6 +1479,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.12.2</strong></td><td>2026-12-11</td><td><strong>Unbiased dropout at the end of standard duration.</strong> In the 2017 class, the 21 programmes with a 10-year completion time only reach the end of their standard duration in 2026, after the data end, and entered the “end of standard duration” rate with zero dropouts and all their entrants in the denominator, which pulled the rate down. These programmes are now left out of that measurement (shown as “—”), and their entrants leave the denominator. National effect: 54.65 % → 54.68 % in the 2017 class; the 2016 class is unchanged.</td></tr>'),
     ('        <tr><td><strong>v2.13.0</strong></td><td>2026-12-11</td><td><strong>Evasão: turmas de 2010 a 2021.</strong> A página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a> passa de 2 para 12 turmas de ingresso, cada uma acompanhada até o último ano da sua edição dos Indicadores de Trajetória do INEP: 10 anos nas turmas de 2010 a 2016 (2010 até 2019, …, 2016 até 2025) e menos nas mais recentes (2021: 5 anos). “Turma de ingresso” vira uma lista de caixas: marque uma turma ou várias (as contagens são somadas). Ao marcar uma turma com limitação (2010–2012 e 2018–2021), uma janela curta mostra as ressalvas dela, com os números da turma (cobertura menor, acompanhamento curto, taxa no prazo parcial, pandemia), e só fecha pelo botão Entendi. O momento “até 2025” passa a se chamar “fim do acompanhamento”. Cada turma fica num arquivo próprio, baixado só quando marcada. Em todas as 12 turmas, a conta reproduz a TDA e a TCA do INEP curso a curso.</td></tr>',
      '        <tr><td><strong>v2.13.0</strong></td><td>2026-12-11</td><td><strong>Dropout: 2010 to 2021 entering classes.</strong> The <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a> page goes from 2 to 12 entering classes, each followed up to the last year of its edition of INEP’s Trajectory Indicators: 10 years for the 2010 to 2016 classes (2010 up to 2019, …, 2016 up to 2025) and fewer for the most recent ones (2021: 5 years). “Entering class” becomes a list of checkboxes: tick one class or several (their counts are added up). Ticking a class with limitations (2010–2012 and 2018–2021) opens a short window with its caveats, using the class’s own figures (lower coverage, short follow-up, partial rate at the end of standard duration, pandemic), which only closes with the Got it button. The “up to 2025” point is now called “end of follow-up”. Each class lives in its own file, downloaded only when ticked. In all 12 classes, the computation reproduces INEP’s TDA and TCA programme by programme.</td></tr>'),
+    ('        <tr><td><strong>v2.13.1</strong></td><td>2026-12-11</td><td><strong>Observação sobre o prazo.</strong> A janela de metodologia da evasão (botão 🚪 da barra lateral) explica que o prazo registrado pelo INEP costuma ser um ano maior que a duração usual do curso (Física: 5 anos; Direito e Engenharia Civil: 6; Medicina: 7), o que dá à turma um ano a mais na medida no fim do prazo. Exemplo: Física, turma de 2016: formatura prevista no fim de 2019, fim do prazo do INEP em 2020.</td></tr>',
+     '        <tr><td><strong>v2.13.1</strong></td><td>2026-12-11</td><td><strong>Note on standard duration.</strong> The dropout methodology window (sidebar 🚪 button) explains that the duration INEP records is usually one year longer than the programme’s usual length (Physics: 5 years; Law and Civil Engineering: 6; Medicine: 7), which gives the class one extra year in the measurement at the end of standard duration. Example: Physics, 2016 class: expected graduation at the end of 2019, INEP’s end of standard duration in 2020.</td></tr>'),
 ]
 
 
@@ -1578,7 +1582,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.13.0 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.0 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.13.1 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.1 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),
