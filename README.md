@@ -27,9 +27,11 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
   (licenciaturas e Medicina) segue o modelo novo do INEP: só o Conceito Enade, calculado pelo
   percentual de concluintes acima do padrão de proficiência, sem CPC nem IDD
 - **Censo da Educação Superior**: matrículas, ingressantes e concluintes, 2017–2024
-- **Evasão por curso** (v2.12): taxas de desistência, conclusão e permanência das turmas de
-  2016 e 2017, acompanhadas até 2025 pelos *Indicadores de Trajetória da Educação Superior* do
-  INEP, em 26.619 cursos (92 % dos ingressantes). Três momentos (1º ano, prazo do curso, 2025),
+- **Evasão por curso** (v2.12; 12 turmas desde a v2.13): taxas de desistência, conclusão e
+  permanência das turmas de ingresso de 2010 a 2021, cada uma acompanhada por até 10 anos (até
+  2019–2025, conforme a turma) pelos *Indicadores de Trajetória da Educação Superior* do INEP, em
+  32.716 cursos (83–92 % dos ingressantes, conforme a turma); turmas marcadas são somadas e cada
+  uma vem de `docs/dados/evasao_<turma>.json`. Três momentos (1º ano, prazo do curso, fim do acompanhamento),
   recortes por área, UF, rede e IES, evasão × CPC e lista de cursos. Gerado por
   `build/gerar_evasao.py`. No recorte por curso, quem troca de curso conta como desistente
 - **Indicadores**: CPC, ENADE, IDD, IGC, % Doutores, Infraestrutura, Organização

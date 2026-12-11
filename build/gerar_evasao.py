@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
-MAPA-GR v2.12 — evasão por curso (Indicadores de Trajetória do INEP).
+MAPA-GR v2.13 — evasão por curso (Indicadores de Trajetória do INEP).
 
-Lê as planilhas dos "Indicadores de Trajetória da Educação Superior" (uma por
-turma de ingresso: 2016 e 2017, ambas acompanhadas até 2025) e grava
-docs/dados/evasao.json, autocontido, com UMA linha por curso do app (código
-e-MEC `cc` = CO_CURSO do INEP).
+Lê as planilhas dos "Indicadores de Trajetória da Educação Superior", uma por
+turma de ingresso (2010 a 2021; cada uma acompanhada até o último ano da sua
+edição: 2010→2019, 2011→2020, …, 2015→2024 e 2016–2021→2025), e grava:
+- docs/dados/evasao.json: UMA linha por curso do app (código e-MEC `cc` =
+  CO_CURSO do INEP), sem contagens, e a lista das turmas com a cobertura;
+- docs/dados/evasao_<turma>.json: as contagens da turma, alinhadas às linhas de
+  evasao.json (null onde o curso não tem a turma). A página só baixa as turmas
+  marcadas.
 
     python3 build/gerar_evasao.py                       # planilhas no lugar de sempre
     python3 build/gerar_evasao.py --trajetoria <pasta>  # outra pasta com os .xlsx
@@ -13,11 +17,14 @@ e-MEC `cc` = CO_CURSO do INEP).
 Fonte: gov.br/inep → Dados abertos → Indicadores educacionais →
 Indicadores de Trajetória da Educação Superior
 (download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/
-indicadores_trajetoria_es_2016-2025.zip e ..._2017-2025.zip).
+indicadores_trajetoria_es_2016-2025.zip etc.; a turma de 2015 vem de
+indicadores_trajetoria_es_2015_2024.zip e as de 2010 a 2014 de
+"Indicadores_Fluxo_ES_<turma>_<fim>.zip", no mesmo formato).
+Se existir <pasta>/cache/<planilha>.pkl (pandas), é lido no lugar do .xlsx.
 
 O QUE SAI DE CADA FONTE
-- Do INEP (planilha de trajetória), na linha do ÚLTIMO ano de referência (2025):
-  ingressantes e, somados ano a ano, concluintes, desistentes e falecidos (até 2025,
+- Do INEP (planilha de trajetória), na linha do ÚLTIMO ano de referência da turma:
+  ingressantes e, somados ano a ano, concluintes, desistentes e falecidos (até o fim,
   até o fim do 1º ano e até o fim do prazo de integralização); nome do curso;
   grau (bacharelado/licenciatura/tecnológico) e modalidade.
 - Do app (docs/dados/<área>.json), no registro do ciclo Enade mais recente do curso:
@@ -43,8 +50,10 @@ import pandas as pd
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(BASE, 'docs', 'dados')
 TRAJ_PADRAO = os.path.join(BASE, '..', 'indicadores_fluxo_inep', 'trajetoria')
-COORTES = (2016, 2017)
-ANO_REF = 2025
+# turma de ingresso -> último ano de acompanhamento da edição do INEP
+COORTES = {2010: 2019, 2011: 2020, 2012: 2021, 2013: 2022, 2014: 2023, 2015: 2024,
+           2016: 2025, 2017: 2025, 2018: 2025, 2019: 2025, 2020: 2025, 2021: 2025}
+VERSAO = '2.13.0'
 ORDEM_GA = ['exatas', 'biologicas', 'engenharias', 'saude', 'agrarias',
             'sociais', 'humanas', 'letras', 'tecnologos']
 FONTE_URL = ('https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/'
@@ -66,23 +75,29 @@ def le_app():
     return ref, cpc
 
 
-def le_coorte(pasta, coorte):
-    """Uma linha por curso: contagens ACUMULADAS até o fim (2025), até o fim do
+def le_coorte(pasta, coorte, ano_ref):
+    """Uma linha por curso: contagens ACUMULADAS até o fim (ano_ref), até o fim do
     1º ano e até o fim do prazo de integralização do curso.
 
     As colunas QT_* da planilha são do ano de referência (fluxo do ano), não
     acumuladas: QT_INGRESSANTE é o tamanho da turma e se repete; concluintes,
     desistentes e falecidos somam-se ano a ano, como o INEP faz para a TCA/TDA."""
-    arq = os.path.join(pasta, 'indicadores_trajetoria_educacao_superior_%d_%d.xlsx' % (coorte, ANO_REF))
-    print('  lendo', os.path.basename(arq), '...', flush=True)
-    df = pd.read_excel(arq, header=8)
+    nome = 'indicadores_trajetoria_educacao_superior_%d_%d' % (coorte, ano_ref)
+    cache = os.path.join(pasta, 'cache', nome + '.pkl')
+    if os.path.exists(cache):
+        print('  lendo', nome + '.pkl (cache) ...', flush=True)
+        df = pd.read_pickle(cache)
+    else:
+        print('  lendo', nome + '.xlsx ...', flush=True)
+        df = pd.read_excel(os.path.join(pasta, nome + '.xlsx'), header=8)
     df = df[df.CO_CURSO.notna()].copy()   # a última linha é a nota de rodapé da fonte
+    assert (df.NU_ANO_INGRESSO == coorte).all() and df.NU_ANO_REFERENCIA.max() == ano_ref
     df['CO_CURSO'] = df.CO_CURSO.astype(int)
     df = df.sort_values(['CO_CURSO', 'NU_ANO_REFERENCIA'])
     g = df.groupby('CO_CURSO')
     for q in ('CONCLUINTE', 'DESISTENCIA', 'FALECIDO'):
         df[q + '_AC'] = g['QT_' + q].cumsum()
-    fim = df[df.NU_ANO_REFERENCIA == ANO_REF].set_index('CO_CURSO')
+    fim = df[df.NU_ANO_REFERENCIA == ano_ref].set_index('CO_CURSO')
     ano1 = df[df.NU_ANO_REFERENCIA == df.NU_ANO_INGRESSO].set_index('CO_CURSO')
     prazo = df[df.NU_ANO_REFERENCIA == df.NU_ANO_INTEGRALIZACAO].set_index('CO_CURSO')
     for t in (fim, ano1, prazo):
@@ -112,7 +127,7 @@ def main():
     print('MAPA-GR — evasão (Indicadores de Trajetória do INEP)')
     ref, cpc = le_app()
     print('  app: %d cursos (códigos e-MEC distintos)' % len(ref))
-    tab = {c: le_coorte(a.trajetoria, c) for c in COORTES}
+    tab = {c: le_coorte(a.trajetoria, c, r) for c, r in COORTES.items()}
 
     tabelas = {k: [] for k in ('ar', 'ie', 'ct', 'nome')}
     idx = {k: {} for k in tabelas}
@@ -123,34 +138,36 @@ def main():
             tabelas[k].append(v)
         return idx[k][v]
 
-    linhas, cobertura = [], {}
-    for co in COORTES:
+    turmas = []
+    for co, ano_ref in COORTES.items():
         df = tab[co]
         casa = df.index.isin(list(ref))
-        cobertura[str(co)] = {
+        turmas.append({
+            'ano': co, 'ref': ano_ref, 'anos': ano_ref - co + 1,
             'cursos_inep': int(len(df)), 'cursos_no_app': int(casa.sum()),
             'ingressantes_inep': int(df.QT_INGRESSANTE.sum()),
-            'ingressantes_no_app': int(df.QT_INGRESSANTE[casa].sum())}
+            'ingressantes_no_app': int(df.QT_INGRESSANTE[casa].sum())})
     todos = sorted(set().union(*[set(tab[c].index) for c in COORTES]) & set(ref))
+    linhas, k = [], {co: [] for co in COORTES}
     for cc in todos:
         _, ga, c = ref[cc]
-        conts, inep = [], None
-        for co in COORTES:
+        inep = None
+        for co in COORTES:            # em ordem: nome/grau/modalidade da turma mais recente
             if cc in tab[co].index:
                 r = tab[co].loc[cc]
                 inep = r
-                # o curso cujo prazo termina depois de ANO_REF (prazo de 10 anos na
-                # turma de 2017 acaba em 2026) não tem linha no fim do prazo: as
-                # contagens do prazo ficam 0 e os ingressantes dele também saem do
-                # denominador do prazo (último campo), senão a taxa no prazo cai (v2.12.2)
+                # o curso cujo prazo termina depois do fim do acompanhamento (ex.: prazo
+                # de 10 anos na turma de 2017 acaba em 2026) não tem linha no fim do
+                # prazo: as contagens do prazo ficam 0 e os ingressantes dele também saem
+                # do denominador do prazo (último campo), senão a taxa no prazo cai (v2.12.2)
                 tem_prazo = pd.notna(r['DESISTENCIA_AC_P'])
-                conts.append([int(r.QT_INGRESSANTE)] + [
+                k[co].append([int(r.QT_INGRESSANTE)] + [
                     int(r[q + suf]) if pd.notna(r[q + suf]) else 0
                     for suf in ('', '_1', '_P')
                     for q in ('CONCLUINTE_AC', 'DESISTENCIA_AC', 'FALECIDO_AC')]
                     + [int(r.QT_INGRESSANTE) if tem_prazo else 0])
             else:
-                conts.append(None)
+                k[co].append(None)
         y_cpc, pf, pc = cpc.get(cc, (None, None, None))
         linhas.append([
             cc, ORDEM_GA.index(ga), ix('ar', c['ar']), c.get('sg') or '',
@@ -158,23 +175,34 @@ def main():
             ix('nome', str(inep.NO_CURSO).strip()),
             int(inep.TP_GRAU_ACADEMICO) if pd.notna(inep.TP_GRAU_ACADEMICO) else 0,
             int(inep.TP_MODALIDADE_ENSINO) if pd.notna(inep.TP_MODALIDADE_ENSINO) else 0,
-            pf, y_cpc, pc, conts[0], conts[1]])
+            pf, y_cpc, pc])
 
+    # números das ressalvas de cada turma (v2.13.0), sobre os cursos do app: quantos
+    # ainda estão matriculados no fim do acompanhamento e quantos ingressantes ficam
+    # fora da taxa no prazo (prazo do curso termina depois do fim do acompanhamento)
+    for t in turmas:
+        v = [sum(x[i] for x in k[t['ano']] if x) for i in range(11)]
+        t['perm_fim'] = round((v[0] - v[1] - v[2] - v[3]) / v[0], 4)
+        t['fora_prazo'] = round(1 - v[10] / v[0], 4)
+
+    gerado = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     saida = {
-        'versao': '2.12.2',
-        'gerado_em': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+        'versao': VERSAO,
+        'gerado_em': gerado,
         'fonte': 'INEP — Indicadores de Trajetória da Educação Superior',
         'fonte_url': FONTE_URL,
-        'coortes': list(COORTES), 'ano_ref': ANO_REF,
-        'cobertura': cobertura,
+        # turmas: ano de ingresso, último ano acompanhado, anos de acompanhamento e
+        # cobertura (cursos e ingressantes do INEP que o app casa pelo código e-MEC)
+        'turmas': turmas,
         'campos': ['cc', 'ga', 'ar', 'sg', 'ie', 'ct', 'uf', 'nome', 'grau', 'mod',
-                   'cpc_faixa', 'cpc_ano', 'cpc', 'k2016', 'k2017'],
-        # contagens por turma: ingressantes e, ACUMULADOS, concluintes/desistentes/
-        # falecidos no fim (2025), no fim do 1º ano e no fim do prazo do curso
+                   'cpc_faixa', 'cpc_ano', 'cpc'],
+        # contagens por turma (arquivos evasao_<turma>.json): ingressantes e,
+        # ACUMULADOS, concluintes/desistentes/falecidos no fim do acompanhamento, no
+        # fim do 1º ano e no fim do prazo do curso
         'contagens': ['ingressantes', 'concluintes', 'desistentes', 'falecidos',
                       'concluintes_1ano', 'desistentes_1ano', 'falecidos_1ano',
                       'concluintes_prazo', 'desistentes_prazo', 'falecidos_prazo',
-                      'ingressantes_prazo'],   # 0 se o prazo do curso termina depois de ano_ref
+                      'ingressantes_prazo'],   # 0 se o prazo do curso termina depois do fim
         'grau': {'1': 'Bacharelado', '2': 'Licenciatura', '3': 'Tecnológico'},
         'mod': {'1': 'Presencial', '2': 'A distância'},
         'ga': ORDEM_GA,
@@ -186,10 +214,15 @@ def main():
         json.dump(saida, f, ensure_ascii=False, separators=(',', ':'))
     print('  %d cursos do app com trajetória → %s (%.0f KB)'
           % (len(linhas), os.path.relpath(destino, BASE), os.path.getsize(destino) / 1024))
-    for co, v in cobertura.items():
-        print('  turma %s: %d de %d cursos do INEP no app; %.1f %% dos ingressantes'
-              % (co, v['cursos_no_app'], v['cursos_inep'],
-                 100 * v['ingressantes_no_app'] / v['ingressantes_inep']))
+    for t in turmas:
+        arq = os.path.join(DADOS, 'evasao_%d.json' % t['ano'])
+        with open(arq, 'w', encoding='utf-8') as f:
+            json.dump({'versao': VERSAO, 'gerado_em': gerado, 'ano': t['ano'], 'ref': t['ref'],
+                       'k': k[t['ano']]}, f, separators=(',', ':'))
+        print('  turma %d (até %d): %d de %d cursos do INEP no app; %.1f %% dos ingressantes → %s (%.0f KB)'
+              % (t['ano'], t['ref'], t['cursos_no_app'], t['cursos_inep'],
+                 100 * t['ingressantes_no_app'] / t['ingressantes_inep'],
+                 os.path.basename(arq), os.path.getsize(arq) / 1024))
 
 
 if __name__ == '__main__':
