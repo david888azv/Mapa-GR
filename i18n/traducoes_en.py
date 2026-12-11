@@ -1437,17 +1437,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.12.1 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.12.1 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.12.2 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.12.2 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.12.1</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.12.1</h1>"),
-    ("<div>v2.12.1 — Dezembro 2026</div>", "<div>v2.12.1 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.12.2</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.12.2</h1>"),
+    ("<div>v2.12.2 — Dezembro 2026</div>", "<div>v2.12.2 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1473,6 +1473,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.12.0</strong></td><td>2026-12-11</td><td><strong>Dropout by programme.</strong> New page <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a>, opened by the 🚪 button of the dashboard: dropout, completion and retention rates of the 2016 and 2017 entering classes followed by INEP up to 2025 (Higher Education Trajectory Indicators), in 26,619 programmes. Three points of measurement (end of the 1st year, end of the standard duration and 2025), filters by field, degree type, delivery mode, region, state, sector and acronym, and four tabs: overview, by breakdown (field, state, sector, institution…), dropout × CPC and a sortable list of programmes. Exports CSV, TXT report and PNG. Aggregated rates are recomputed from the counts, as INEP does.</td></tr>'),
     ('        <tr><td><strong>v2.12.1</strong></td><td>2026-12-11</td><td><strong>Aviso e metodologia da evasão.</strong> Logo após o “Concordo”, um aviso em vermelho, piscando por 5 s, anuncia o módulo de Evasão; fecha pelo OK ou sozinho. Quem já tinha concordado com os termos volta a vê-los uma vez. O botão 🚪 <b>Evasão por curso (INEP)</b> da barra lateral passa a abrir antes uma janela com a metodologia do INEP (de onde vêm os dados, a conta da desistência acumulada, os três momentos da medida e o cuidado com a troca de curso) e as opções básicas de análise; o OK no fim dela abre o painel de Evasão com o menu de filtros aberto e em destaque.</td></tr>',
      '        <tr><td><strong>v2.12.1</strong></td><td>2026-12-11</td><td><strong>Dropout notice and methodology.</strong> Right after “I agree”, a red notice blinking for 5 s announces the Dropout module; it closes with OK or on its own. Users who had already accepted the terms see them once more. The sidebar 🚪 <b>Dropout by programme (INEP)</b> button now first opens a window with INEP’s methodology (where the data come from, the cumulative dropout rate, the three measurement points and the caveat about changing programme) and the basic analysis options; the OK at its end opens the Dropout panel with the filter menu open and highlighted.</td></tr>'),
+    ('        <tr><td><strong>v2.12.2</strong></td><td>2026-12-11</td><td><strong>Evasão no prazo sem viés.</strong> Na turma de 2017, os 21 cursos com prazo de integralização de 10 anos só chegam ao fim do prazo em 2026, depois dos dados, e entravam na taxa “no fim do prazo” com zero desistentes e todos os ingressantes no denominador, o que puxava a taxa para baixo. Agora esses cursos ficam de fora da conta no prazo (aparecem com “—”), e os ingressantes deles saem do denominador. Efeito nacional: 54,65 % → 54,68 % na turma de 2017; a turma de 2016 não muda.</td></tr>',
+     '        <tr><td><strong>v2.12.2</strong></td><td>2026-12-11</td><td><strong>Unbiased dropout at the end of standard duration.</strong> In the 2017 class, the 21 programmes with a 10-year completion time only reach the end of their standard duration in 2026, after the data end, and entered the “end of standard duration” rate with zero dropouts and all their entrants in the denominator, which pulled the rate down. These programmes are now left out of that measurement (shown as “—”), and their entrants leave the denominator. National effect: 54.65 % → 54.68 % in the 2017 class; the 2016 class is unchanged.</td></tr>'),
 ]
 
 
@@ -1571,7 +1573,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.12.1 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.12.1 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.12.2 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.12.2 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),
