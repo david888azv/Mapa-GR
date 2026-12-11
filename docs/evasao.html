@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4A0F24">
+<title>MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)</title>
+<meta name="description" content="Taxas de desistência, conclusão e permanência dos cursos de graduação brasileiros, pelos Indicadores de Trajetória do INEP (ingressantes de 2016 e 2017 acompanhados até 2025).">
+<meta name="robots" content="index, follow">
+<meta name="author" content="David L. Azevedo">
+<link rel="canonical" href="https://david888azv.github.io/Mapa-GR/evasao.html">
+<link rel="alternate" hreflang="pt-BR" href="https://david888azv.github.io/Mapa-GR/evasao.html">
+<link rel="alternate" hreflang="en" href="https://david888azv.github.io/Mapa-GR/en/evasao.html">
+<link rel="alternate" hreflang="x-default" href="https://david888azv.github.io/Mapa-GR/evasao.html">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAPA-GR">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)">
+<meta property="og:description" content="Taxas de desistência, conclusão e permanência dos cursos de graduação brasileiros, pelos Indicadores de Trajetória do INEP (ingressantes de 2016 e 2017 acompanhados até 2025).">
+<meta property="og:url" content="https://david888azv.github.io/Mapa-GR/evasao.html">
+<meta property="og:image" content="https://david888azv.github.io/Mapa-GR/icons/icon-512.png">
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)">
+<meta name="twitter:description" content="Taxas de desistência, conclusão e permanência dos cursos de graduação brasileiros, pelos Indicadores de Trajetória do INEP (ingressantes de 2016 e 2017 acompanhados até 2025).">
+<meta name="twitter:image" content="https://david888azv.github.io/Mapa-GR/icons/icon-512.png">
+<script src="chart.umd.min.js"></script>
+<style>
+:root {
+    --azul:#0F244A; --azul2:#113B8B; --azul3:#0B1B38;
+    --censo1:#4A0F24; --censo2:#B71C4A; --censo3:#F48FB1; --censoAccent:#E8145F;
+    --accent:#E8145F;
+    --verde:#27AE60; --laranja:#F39C12; --vermelho:#E74C3C;
+    --bg:#F5F7FA; --card:#FFFFFF; --borda:#E0E4E8;
+    --txt:#2C3E50; --txt2:#7F8C8D;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);}
+
+.header{background:linear-gradient(135deg,var(--censo1),var(--censo2));color:#fff;padding:12px 24px;
+    display:flex;justify-content:space-between;align-items:center;
+    position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0;}
+.header-icon{width:44px;height:44px;border-radius:8px;flex-shrink:0;
+    background:#fff;object-fit:contain;box-shadow:0 2px 6px rgba(0,0,0,.4);}
+.header h1{font-size:20px;font-weight:700;letter-spacing:1px;}
+.header h1 span{color:var(--censoAccent);}
+.header .meta{text-align:right;font-size:12px;opacity:.85;line-height:1.5;}
+
+.container{display:flex;min-height:calc(100vh - 90px);}
+.sidebar{width:300px;min-width:300px;background:var(--card);border-right:1px solid var(--borda);
+    padding:14px;overflow-y:auto;max-height:calc(100vh - 90px);}
+.main{flex:1;padding:18px;overflow-y:auto;max-height:calc(100vh - 90px);}
+
+.filter-group{margin-bottom:14px;}
+.filter-group h3{font-size:12px;text-transform:uppercase;color:var(--txt2);
+    margin-bottom:6px;letter-spacing:.5px;border-bottom:2px solid var(--censo2);padding-bottom:3px;}
+.filter-group label{display:block;padding:2px 0;font-size:12px;cursor:pointer;}
+.filter-group label:hover{background:#f0f2f5;}
+.filter-group input[type="checkbox"]{margin-right:6px;accent-color:var(--censo2);}
+.filter-group input[type="radio"]{margin-right:6px;accent-color:var(--censo2);}
+.filter-group select{width:100%;padding:5px;border:1px solid var(--borda);border-radius:4px;font-size:12px;}
+
+.btn{display:block;width:100%;padding:9px;margin-top:6px;border:none;border-radius:6px;
+    font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-primary{background:var(--censo2);color:#fff;}
+.btn-primary:hover{background:var(--censo1);transform:translateY(-1px);}
+.btn-secondary{background:var(--azul);color:#fff;}
+.btn-secondary:hover{background:var(--azul3);}
+.btn-export{background:var(--verde);color:#fff;}
+.btn-export:hover{background:#1E8449;}
+
+.card{background:var(--card);border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+    padding:14px;margin-bottom:12px;}
+.card h2{font-size:14px;color:var(--censo1);margin-bottom:8px;border-bottom:2px solid var(--censo2);padding-bottom:4px;}
+
+.stats-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.stat-box{flex:1;min-width:100px;background:#FCE4EC;border-radius:4px;padding:8px 6px;text-align:center;
+    border-left:3px solid var(--censo2);}
+.stat-box .value{font-size:18px;font-weight:700;color:var(--censo1);}
+.stat-box .label{font-size:9px;color:var(--txt2);text-transform:uppercase;line-height:1.2;margin-top:2px;}
+.stat-box.highlight{background:#FFF8E1;border-left-color:var(--censoAccent);}
+.stat-box.highlight .value{color:#E65100;}
+.stat-box.alert{background:#FFEBEE;border-left-color:var(--vermelho);}
+.stat-box.alert .value{color:#C62828;}
+.stat-box.positive{background:#E8F5E9;border-left-color:var(--verde);}
+.stat-box.positive .value{color:#1B5E20;}
+
+.chart-container{position:relative;height:380px;margin:10px 0;}
+.chart-row{display:flex;gap:14px;flex-wrap:wrap;}
+.chart-half{flex:1;min-width:380px;}
+
+.tabs-section{display:flex;gap:0;margin-bottom:14px;border-bottom:2px solid var(--borda);flex-wrap:wrap;}
+.tab-sec{padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--txt2);
+    border-bottom:3px solid transparent;transition:.2s;white-space:nowrap;}
+.tab-sec:hover{color:var(--txt);background:#f8f8f8;}
+.tab-sec.active{color:var(--censo1);border-bottom-color:var(--censo2);}
+
+.section-panel{display:none;}
+.section-panel.active{display:block;}
+
+.loading{text-align:center;padding:40px;}
+.loading .spinner{width:48px;height:48px;border:4px solid var(--borda);
+    border-top-color:var(--censo2);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.toast{position:fixed;bottom:20px;right:20px;background:var(--verde);color:#fff;
+    padding:12px 20px;border-radius:8px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.3);
+    opacity:0;transition:opacity .3s;z-index:999;}
+.toast.show{opacity:1;}
+.status-bar{background:var(--azul3);color:#aaa;padding:4px 24px;font-size:11px;
+    display:flex;justify-content:space-between;}
+
+table.data-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;}
+table.data-table th{background:var(--censo1);color:#fff;padding:6px 8px;text-align:left;font-weight:600;font-size:11px;position:sticky;top:0;}
+table.data-table td{padding:5px 8px;border-bottom:1px solid var(--borda);}
+table.data-table tr:nth-child(even){background:#FFF5F8;}
+table.data-table tr:hover{background:#F8BBD0;}
+table.data-table .num{text-align:right;font-variant-numeric:tabular-nums;}
+table.data-table .pos{color:#1B5E20;font-weight:600;}
+table.data-table .neg{color:#C62828;font-weight:600;}
+
+.chip-toggle{display:inline-flex;gap:0;border:1px solid var(--borda);border-radius:6px;overflow:hidden;margin:6px 0;}
+.chip-toggle button{border:none;padding:6px 14px;font-size:11px;font-weight:600;cursor:pointer;
+    background:#f0f0f0;color:var(--txt2);transition:.2s;}
+.chip-toggle button.active{background:var(--censo2);color:#fff;}
+.chip-toggle button:hover:not(.active){background:#ddd;}
+
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:26px;
+    cursor:pointer;padding:4px 10px;margin-right:6px;}
+.sidebar-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(0,0,0,.5);z-index:90;}
+.sidebar-overlay.show{display:block;}
+
+@media(max-width:900px){
+    .container{flex-direction:column;}
+    .sidebar{width:100%;min-width:auto;max-height:none;}
+    .main{max-height:none;padding:10px;}
+    .chart-half{min-width:100%;}
+}
+@media(max-width:768px){
+    .header{padding:10px 14px;}
+    .header-left{gap:8px;}
+    .header-icon{width:36px;height:36px;}
+    .header h1{font-size:14px;line-height:1.2;}
+    .header h1 span{display:block;font-size:16px;margin-bottom:2px;}
+    .header .meta{font-size:10px;}
+    .menu-toggle{display:inline-block;}
+    .container{flex-direction:column;min-height:calc(100vh - 110px);}
+    .sidebar{position:fixed;top:64px;left:-100%;width:86%;max-width:320px;
+        height:calc(100vh - 64px);max-height:none;z-index:100;transition:left .3s;
+        box-shadow:2px 0 12px rgba(0,0,0,.25);}
+    .sidebar.open{left:0;}
+    .main{padding:10px;max-height:none;}
+    .stat-box{min-width:75px;padding:5px 3px;}
+    .stat-box .value{font-size:14px;}
+    .card{padding:10px;margin-bottom:8px;}
+    .chart-container{height:260px;margin:8px 0;}
+    .tabs-section{overflow-x:auto;flex-wrap:nowrap;}
+    .tab-sec{padding:6px 10px;font-size:11px;}
+    .btn{padding:8px;font-size:12px;}
+    .status-bar{padding:4px 10px;font-size:9px;flex-wrap:wrap;gap:4px;}
+}
+
+/* Alternador de idioma — um clique leva a versao em ingles (en/) e de volta.
+   Links de verdade: funcionam sem JS e o buscador os segue. O lado marcado e
+   virado por gerar_ingles.py; nao editar so de um lado. */
+.langsel { display:flex; align-items:center; gap:2px; font-size:10px; font-weight:700;
+    letter-spacing:.05em; background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:2px;
+    margin-bottom:3px; align-self:flex-end; }
+.langsel a, .langsel .cur { padding:1px 7px; border-radius:999px; line-height:1.4;
+    text-decoration:none; }
+.langsel a { color:#BFD4F5; }
+.langsel a:hover { color:#fff; background:rgba(255,255,255,.18); }
+.langsel .cur { color:#fff; background:var(--accent, #E8145F); }
+/* v2.12.0: aba de evasao */
+.aviso{background:#FFF8E1;border-left:4px solid #F39C12;border-radius:4px;padding:8px 10px;font-size:12px;line-height:1.5;margin-bottom:10px;}
+.nota{font-size:11px;color:var(--txt2);line-height:1.5;margin-top:6px;}
+table.data-table th.ord{cursor:pointer;user-select:none;}
+table.data-table th.ord:hover{background:var(--censo2);}
+.tab-wrap{max-height:560px;overflow:auto;}
+.filter-group input[type="number"]{width:80px;padding:4px;border:1px solid var(--borda);border-radius:4px;font-size:12px;}
+</style>
+<!-- cf-web-analytics -->
+<!-- Contagem de acessos sem cookie e sem identificar pessoas (Cloudflare Web
+     Analytics). Inserido por aplicar_web_analytics.py — nao editar a mao. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "7e53d7747ba7495f9dc1b67bb81e69f5"}'></script>
+<!-- /cf-web-analytics -->
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir filtros">&#9776;</button>
+        <img src="icons/icon-192.png" alt="Mapa-GR" class="header-icon">
+        <h1><span>MAPA-GR</span> &#8212; Evas&#227;o por curso (INEP)</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;">
+        <div class="meta">
+            <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/evasao.html" hreflang="en" lang="en">EN</a></div>
+            <div>Prof. David L. Azevedo</div>
+            <div id="headerDate"></div>
+        </div>
+        <button onclick="window.close(); if(!window.closed) window.location.href='index.html';"
+            style="background:#FFF;color:var(--censo1);border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3);"
+            onmouseover="this.style.background='#FCE4EC'" onmouseout="this.style.background='#FFF'">
+            &#8592; Voltar
+        </button>
+    </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="container">
+    <div class="sidebar" id="sidebar">
+        <div class="filter-group">
+            <h3>&#128682; Evas&#227;o INEP</h3>
+            <p style="font-size:11px;color:var(--txt2);margin-bottom:6px;">Fonte: <strong>INEP &#8212; Indicadores de Trajet&#243;ria da Educa&#231;&#227;o Superior</strong>. Cada turma de ingressantes &#233; acompanhada, curso a curso, at&#233; 2025.</p>
+            <p style="font-size:10px;color:var(--txt2);margin-bottom:6px;">No recorte por curso, quem <strong>troca de curso</strong>, mesmo na mesma institui&#231;&#227;o, conta como desistente: a taxa mede a sa&#237;da do curso, n&#227;o necessariamente do ensino superior.</p>
+        </div>
+
+        <div class="filter-group">
+            <h3>Turma de ingresso</h3>
+            <label><input type="radio" name="turma" value="2016" checked> 2016 (10 anos de acompanhamento)</label>
+            <label><input type="radio" name="turma" value="2017"> 2017 (9 anos de acompanhamento)</label>
+            <label><input type="radio" name="turma" value="ambas"> 2016 + 2017 somadas</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>Momento da medida</h3>
+            <label><input type="radio" name="momento" value="fim" checked> At&#233; 2025 (taxa final)</label>
+            <label><input type="radio" name="momento" value="prazo"> Fim do prazo do curso</label>
+            <label><input type="radio" name="momento" value="ano1"> Fim do 1&#186; ano</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>Grande &#193;rea</h3>
+            <div style="display:flex;gap:4px;margin-bottom:6px;">
+                <button type="button" onclick="grupoTodos('.ga-chk', true)" style="flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;">Todos</button>
+                <button type="button" onclick="grupoTodos('.ga-chk', false)" style="flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;">Nenhum</button>
+            </div>
+            <div id="gaFilter"></div>
+        </div>
+
+        <div class="filter-group">
+            <h3>&#193;rea de avalia&#231;&#227;o (Enade)</h3>
+            <select id="selArea"><option value="">Todas as &#225;reas</option></select>
+        </div>
+
+        <div class="filter-group">
+            <h3>Grau Acad&#234;mico</h3>
+            <label><input type="checkbox" class="grau-chk" value="1" checked> Bacharelado</label>
+            <label><input type="checkbox" class="grau-chk" value="2" checked> Licenciatura</label>
+            <label><input type="checkbox" class="grau-chk" value="3" checked> Tecnol&#243;gico</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>Modalidade</h3>
+            <label><input type="checkbox" class="mod-chk" value="1" checked> Presencial</label>
+            <label><input type="checkbox" class="mod-chk" value="2" checked> A dist&#226;ncia (EAD)</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>Regi&#227;o</h3>
+            <label><input type="checkbox" class="reg-chk" value="N" checked> Norte</label>
+            <label><input type="checkbox" class="reg-chk" value="NE" checked> Nordeste</label>
+            <label><input type="checkbox" class="reg-chk" value="CO" checked> Centro-Oeste</label>
+            <label><input type="checkbox" class="reg-chk" value="SE" checked> Sudeste</label>
+            <label><input type="checkbox" class="reg-chk" value="S" checked> Sul</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>UF</h3>
+            <div style="display:flex;gap:4px;margin-bottom:6px;">
+                <button type="button" onclick="grupoTodos('.uf-chk', true)" style="flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;">Todos</button>
+                <button type="button" onclick="grupoTodos('.uf-chk', false)" style="flex:1;padding:3px;font-size:10px;border:1px solid var(--borda);background:#F0F2F5;border-radius:3px;cursor:pointer;">Nenhum</button>
+            </div>
+            <div id="ufFilter" style="max-height:180px;overflow-y:auto;border:1px solid var(--borda);padding:6px;border-radius:4px;background:#FAFBFC;"></div>
+        </div>
+
+        <div class="filter-group">
+            <h3>Categoria Administrativa</h3>
+            <div id="ctFilter"></div>
+        </div>
+
+        <div class="filter-group">
+            <h3>&#128269; Buscar por sigla da IES</h3>
+            <label><input type="checkbox" id="searchEnabled"> Filtrar por sigla</label>
+            <input type="text" id="searchSigla" placeholder="ex: USP, UFRJ, UNB" disabled
+                style="width:100%;padding:6px;margin-top:4px;border:1px solid var(--borda);border-radius:4px;font-size:12px;text-transform:uppercase;">
+        </div>
+
+        <div class="filter-group">
+            <h3>M&#237;nimo de ingressantes</h3>
+            <input type="number" id="minIng" value="20" min="1" step="1">
+            <p style="font-size:10px;color:var(--txt2);margin-top:4px;">Vale para a lista de cursos, para a correla&#231;&#227;o com o CPC e para os grupos das tabelas: turma pequena d&#225; taxa inst&#225;vel (aparece &#8212;).</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="atualizar()">Atualizar Estat&#237;sticas</button>
+        <button class="btn btn-secondary" onclick="marcarTodos()">Marcar todos</button>
+
+        <div style="margin-top:16px;border-top:2px solid var(--borda);padding-top:12px;">
+            <div class="filter-group"><h3>&#128230; Exportar</h3></div>
+            <button class="btn btn-export" onclick="exportCSV()">Exportar CSV (cursos)</button>
+            <button class="btn btn-export" onclick="exportReport()">Relat&#243;rio TXT</button>
+            <button class="btn btn-export" onclick="exportPNGs()" style="background:#FF9800;">Gr&#225;ficos PNG (aba aberta)</button>
+        </div>
+
+        <button class="btn" onclick="window.open('index.html','_self')" style="background:var(--azul);color:#fff;margin-top:16px;">&#128200; Painel Principal</button>
+        <button class="btn" onclick="window.open('help-doc.html','_blank')" style="background:#607D8B;color:#fff;margin-top:4px;">? Ajuda / Documenta&#231;&#227;o</button>
+        <button class="btn" onclick="window.open('https://daciencia.org/sugestao?app=mapa-gr','_blank','noopener')" style="background:#00897B;color:#fff;margin-top:16px;" title="Pedir um ajuste, apontar um dado errado ou sugerir uma melhoria">&#128161; Sugerir melhoria</button>
+    </div>
+
+    <div class="main" id="main">
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p id="loadingMsg">Carregando os Indicadores de Trajet&#243;ria do INEP...</p>
+        </div>
+        <div id="results" style="display:none;">
+            <div class="tabs-section">
+                <div class="tab-sec active" data-sec="sec-geral">Vis&#227;o geral</div>
+                <div class="tab-sec" data-sec="sec-recorte">Por recorte</div>
+                <div class="tab-sec" data-sec="sec-cpc">Evas&#227;o &#215; CPC</div>
+                <div class="tab-sec" data-sec="sec-cursos">Cursos</div>
+            </div>
+            <div class="section-panel active" id="sec-geral"></div>
+            <div class="section-panel" id="sec-recorte">
+                <div class="card">
+                    <h2 id="tituloRecorte">Taxas por recorte</h2>
+                    <label style="font-size:12px;">Agrupar por:
+                        <select id="selGrupo" onchange="renderRecorte()" style="padding:4px;font-size:12px;">
+                            <option value="ga">Grande &#225;rea</option>
+                            <option value="ar">&#193;rea de avalia&#231;&#227;o</option>
+                            <option value="reg">Regi&#227;o</option>
+                            <option value="uf">UF</option>
+                            <option value="ct">Categoria administrativa</option>
+                            <option value="grau">Grau acad&#234;mico</option>
+                            <option value="mod">Modalidade</option>
+                            <option value="ies">Institui&#231;&#227;o (IES)</option>
+                        </select>
+                    </label>
+                    <div class="chart-container" id="boxRecorte"><canvas id="chRecorte"></canvas></div>
+                    <div id="tabRecorte"></div>
+                </div>
+            </div>
+            <div class="section-panel" id="sec-cpc"></div>
+            <div class="section-panel" id="sec-cursos"></div>
+        </div>
+    </div>
+</div>
+
+<div class="status-bar">
+    <span id="statusLeft">Carregando...</span>
+    <span id="statusRight">MAPA-GR v2.12.0 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VERSION = '2.12.0';
+const LOC = 'pt-BR';
+
+// Textos da interface montados pelo JS. Um por linha: a versao em ingles
+// (gerar_ingles.py) troca cada um pela tabela EVASAO de i18n/traducoes_en.py.
+const T = {
+    erroCarga: 'Erro ao carregar dados/evasao.json: ',
+    status: 'cursos com trajetória carregados',
+    semCursos: 'Nenhum curso no recorte. Marque mais filtros e clique em Atualizar.',
+    cursos: 'Cursos',
+    ingressantes: 'Ingressantes',
+    desist: 'Desistência',
+    concl: 'Conclusão',
+    perm: 'Ainda matriculados',
+    desist1: 'Desistência no 1º ano',
+    desistP: 'Desistência no prazo',
+    desistF: 'Desistência até 2025',
+    conclF: 'Conclusão até 2025',
+    turma: 'Turma',
+    momento: 'Momento',
+    mFim: 'até 2025',
+    mPrazo: 'no fim do prazo do curso',
+    mAno1: 'no fim do 1º ano',
+    ambas: '2016 + 2017',
+    resumo: 'Resumo do recorte',
+    trajetoria: 'Trajetória da turma: desistência, conclusão e quem ainda está no curso',
+    porGA: 'Desistência por grande área',
+    eixoPct: '% dos ingressantes',
+    fimAno1: 'Fim do 1º ano',
+    fimPrazo: 'Fim do prazo',
+    ate2025: 'Até 2025',
+    cobertura: 'Cobertura: o MAPA-GR casa pelo código e-MEC os cursos do INEP com os que têm Enade; ficam de fora os que nunca fizeram Enade. Na turma de 2016 entram {a} de {b} cursos ({p} dos ingressantes); na de 2017, {c} de {d} ({q}).',
+    leitura: 'Como ler: taxas sobre os ingressantes da turma, descontados os falecidos (TDA = desistentes / (ingressantes − falecidos), como no INEP). Somando cursos, somam-se as contagens, não as taxas. Quem troca de curso conta como desistente do curso de origem.',
+    grupo: 'Grupo',
+    tituloRec: 'Taxas por {g}',
+    top30: 'O gráfico mostra os 30 grupos com mais ingressantes; a tabela traz todos.',
+    abaixoMin: 'Grupos com menos de {m} ingressantes aparecem com —.',
+    gGA: 'grande área', gAR: 'área de avaliação', gREG: 'região', gUF: 'UF',
+    gCT: 'categoria administrativa', gGRAU: 'grau acadêmico', gMOD: 'modalidade', gIES: 'instituição',
+    cpcTit: 'Desistência por faixa de CPC',
+    cpcFaixa: 'Faixa de CPC',
+    semCPC: 'Sem CPC',
+    rho: 'Correlação de Spearman entre a desistência e o CPC contínuo, curso a curso',
+    rhoN: 'cursos com pelo menos {m} ingressantes e CPC',
+    cpcNota: 'O CPC é o do ciclo mais recente do curso que tem CPC ({a} a {b}), medido durante ou depois da trajetória da turma. Correlação não é causa: área, rede e perfil dos alunos pesam nos dois.',
+    rhoFraca: 'fraca', rhoMod: 'moderada', rhoForte: 'forte',
+    cursosTit: 'Cursos do recorte',
+    cursosNota: '{n} cursos com pelo menos {m} ingressantes. Clique no cabeçalho para ordenar. A tabela mostra os {k} primeiros; o CSV traz todos.',
+    colIES: 'IES', colCurso: 'Curso', colArea: 'Área', colUF: 'UF', colCat: 'Categoria',
+    colGrau: 'Grau', colMod: 'Modalidade', colIng: 'Ingr.', colD1: 'Desist. 1º ano',
+    colDP: 'Desist. prazo', colDF: 'Desist. 2025', colCF: 'Concl. 2025', colCPC: 'CPC',
+    nenhumGrafico: 'Nenhum gráfico nesta aba',
+    pngOk: 'gráficos exportados',
+    csvOk: 'CSV exportado',
+    txtOk: 'Relatório exportado',
+    relTit: 'MAPA-GR — Evasão por curso (INEP, Indicadores de Trajetória)',
+    relGerado: 'Gerado em',
+    relFonte: 'Fonte',
+    relFiltros: 'Filtros',
+    relGeral: 'Visão geral',
+    relTodas: 'todas',
+    relNenhuma: 'nenhuma',
+    relArea: 'Área de avaliação',
+    relSigla: 'Sigla',
+    relMin: 'Mínimo de ingressantes',
+    grandeArea: 'Grande área', grau: 'Grau', modalidade: 'Modalidade', regiao: 'Região', categoria: 'Categoria',
+    csvCab: 'cod_curso_emec;sigla_ies;ies;curso;area_avaliacao;grande_area;uf;regiao;categoria;grau;modalidade;turma;ingressantes;concluintes_2025;desistentes_2025;falecidos_2025;tda_1ano_pct;tda_prazo_pct;tda_2025_pct;tca_2025_pct;cpc_faixa;cpc;cpc_ano'
+};
+const GA_LABEL = {
+    exatas:'Ciências Exatas e da Terra', biologicas:'Ciências Biológicas', engenharias:'Engenharias',
+    saude:'Ciências da Saúde', agrarias:'Ciências Agrárias', sociais:'Ciências Sociais Aplicadas',
+    humanas:'Ciências Humanas', letras:'Linguística, Letras e Artes', tecnologos:'Tecnólogos'
+};
+const GRAU_LABEL = {1:'Bacharelado', 2:'Licenciatura', 3:'Tecnológico', 0:'(sem grau)'};
+const MOD_LABEL = {1:'Presencial', 2:'EAD', 0:'(sem modalidade)'};
+const REGIAO_LABEL = { N:'Norte', NE:'Nordeste', CO:'Centro-Oeste', SE:'Sudeste', S:'Sul' };
+// categoria administrativa: a chave e o DADO do app; so o rotulo se traduz
+const CT_LABEL = {
+    'Pública Federal':'Pública Federal', 'Pública Estadual':'Pública Estadual',
+    'Pública Municipal':'Pública Municipal', 'Privada com fins lucrativos':'Privada com fins lucrativos',
+    'Privada sem fins lucrativos':'Privada sem fins lucrativos', 'Comunitária/Confessional':'Comunitária/Confessional',
+    'Especial':'Especial'
+};
+const CT_ORDEM = ['Pública Federal','Pública Estadual','Pública Municipal','Comunitária/Confessional',
+    'Privada sem fins lucrativos','Privada com fins lucrativos','Especial'];
+const UF_REGIAO = {
+    'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
+    'AL':'NE','BA':'NE','CE':'NE','MA':'NE','PB':'NE','PE':'NE','PI':'NE','RN':'NE','SE':'NE',
+    'DF':'CO','GO':'CO','MT':'CO','MS':'CO',
+    'ES':'SE','MG':'SE','RJ':'SE','SP':'SE',
+    'PR':'S','RS':'S','SC':'S'
+};
+const COR = { des:'#C62828', con:'#2E7D32', per:'#90A4AE' };
+// posicao, no vetor de contagens, de concluintes/desistentes/falecidos acumulados
+const OFF = { ano1:4, prazo:7, fim:1 };
+
+let D = null, SEL = [], _charts = {}, _ord = { col:'df', desc:true };
+
+function setStatus(msg) { document.getElementById('statusLeft').textContent = msg; }
+function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+function fmt(n) { return n == null ? '—' : Number(n).toLocaleString(LOC); }
+function pct(x, d = 1) { return x == null || !isFinite(x) ? '—' : (100 * x).toLocaleString(LOC, {minimumFractionDigits:d, maximumFractionDigits:d}) + '%'; }
+function txt(s, o) { return s.replace(/\{(\w+)\}/g, (_, k) => o[k]); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+async function loadAll() {
+    try {
+        const r = await fetch('dados/evasao.json');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        D = await r.json();
+        buildFilters();
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+        atualizar();
+        setStatus(fmt(D.cursos.length) + ' ' + T.status + ' (INEP, ' + D.coortes.join(', ') + ' → ' + D.ano_ref + ')');
+    } catch (e) {
+        document.getElementById('loadingMsg').innerHTML = '<span style="color:#E74C3C;">' + T.erroCarga + esc(e.message) + '</span>';
+    }
+}
+
+function buildFilters() {
+    document.getElementById('gaFilter').innerHTML = D.ga.map(g =>
+        '<label><input type="checkbox" class="ga-chk" value="' + g + '" checked> ' + GA_LABEL[g] + '</label>').join('');
+    document.getElementById('ctFilter').innerHTML = CT_ORDEM.filter(c => D.ct.includes(c)).map(c =>
+        '<label><input type="checkbox" class="ct-chk" value="' + D.ct.indexOf(c) + '" checked> ' + CT_LABEL[c] + '</label>').join('');
+    const byReg = { N:[], NE:[], CO:[], SE:[], S:[] };
+    Object.keys(UF_REGIAO).sort().forEach(u => byReg[UF_REGIAO[u]].push(u));
+    let h = '';
+    ['N','NE','CO','SE','S'].forEach(r => {
+        h += '<div style="font-size:9px;color:var(--txt2);text-transform:uppercase;margin-top:4px;">' + REGIAO_LABEL[r] + '</div><div style="display:flex;flex-wrap:wrap;gap:4px 8px;">';
+        byReg[r].forEach(u => { h += '<label style="font-size:11px;display:inline-flex;align-items:center;"><input type="checkbox" class="uf-chk" value="' + u + '" checked style="margin-right:2px;">' + u + '</label>'; });
+        h += '</div>';
+    });
+    document.getElementById('ufFilter').innerHTML = h;
+    document.querySelectorAll('.ga-chk').forEach(c => c.addEventListener('change', preencheAreas));
+    preencheAreas();
+    document.getElementById('searchEnabled').addEventListener('change', e => {
+        document.getElementById('searchSigla').disabled = !e.target.checked;
+        if (e.target.checked) document.getElementById('searchSigla').focus();
+    });
+    document.querySelectorAll('.tab-sec').forEach(t => t.addEventListener('click', () => abrirAba(t.dataset.sec)));
+}
+
+// lista de areas de avaliacao: so as das grandes areas marcadas
+function preencheAreas() {
+    const gas = new Set([...document.querySelectorAll('.ga-chk:checked')].map(c => D.ga.indexOf(c.value)));
+    const usadas = new Set(D.cursos.filter(r => gas.has(r[1])).map(r => r[2]));
+    const sel = document.getElementById('selArea'), atual = sel.value;
+    const op = [...usadas].map(i => [i, D.ar[i]]).sort((a, b) => a[1].localeCompare(b[1], LOC));
+    sel.length = 1;
+    op.forEach(([i, n]) => sel.add(new Option(n, String(i))));
+    sel.value = usadas.has(Number(atual)) ? atual : '';
+}
+
+function grupoTodos(cls, v) {
+    document.querySelectorAll(cls).forEach(c => c.checked = v);
+    if (cls === '.ga-chk') preencheAreas();
+}
+function marcarTodos() {
+    document.querySelectorAll('.sidebar input[type=checkbox]:not(#searchEnabled)').forEach(c => c.checked = true);
+    document.getElementById('selArea').value = '';
+    preencheAreas();
+}
+
+function abrirAba(id) {
+    document.querySelectorAll('.tab-sec').forEach(t => t.classList.toggle('active', t.dataset.sec === id));
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.toggle('active', p.id === id));
+    if (id === 'sec-recorte') renderRecorte();
+}
+
+function vals(cls) { return new Set([...document.querySelectorAll(cls + ':checked')].map(c => c.value)); }
+function turma() { return document.querySelector('input[name=turma]:checked').value; }
+function momento() { return document.querySelector('input[name=momento]:checked').value; }
+function minIng() { return Math.max(1, parseInt(document.getElementById('minIng').value, 10) || 1); }
+
+// contagens da turma escolhida (2016, 2017 ou as duas somadas)
+function conts(r, t) {
+    if (t === '2016') return r[13];
+    if (t === '2017') return r[14];
+    if (!r[13]) return r[14];
+    if (!r[14]) return r[13];
+    return r[13].map((v, i) => v + r[14][i]);
+}
+
+function filtrar() {
+    const ga = new Set([...vals('.ga-chk')].map(g => D.ga.indexOf(g)));
+    const grau = vals('.grau-chk'), mod = vals('.mod-chk'), reg = vals('.reg-chk'), uf = vals('.uf-chk');
+    const ct = vals('.ct-chk'), area = document.getElementById('selArea').value, t = turma();
+    const sigOn = document.getElementById('searchEnabled').checked;
+    const sig = document.getElementById('searchSigla').value.trim().toUpperCase().split(/[\s,;]+/).filter(Boolean);
+    const out = [];
+    for (const r of D.cursos) {
+        const k = conts(r, t);
+        if (!k || !k[0]) continue;
+        if (!ga.has(r[1]) || !grau.has(String(r[8])) || !mod.has(String(r[9]))) continue;
+        if (!uf.has(r[6]) || !reg.has(UF_REGIAO[r[6]]) || !ct.has(String(r[5]))) continue;
+        if (area !== '' && r[2] !== Number(area)) continue;
+        if (sigOn && sig.length && !sig.includes(String(r[3]).toUpperCase())) continue;
+        out.push({ r, k });
+    }
+    return out;
+}
+
+// soma de contagens -> taxas, nos tres momentos
+function soma(lista) {
+    const s = { n: lista.length, ing: 0, v: new Array(10).fill(0) };
+    lista.forEach(o => { s.ing += o.k[0]; o.k.forEach((x, i) => s.v[i] += x); });
+    return taxas(s.v, s);
+}
+function taxas(v, s = {}) {
+    for (const m of ['ano1', 'prazo', 'fim']) {
+        const o = OFF[m], den = v[0] - v[o + 2];
+        s[m] = den > 0 ? { des: v[o + 1] / den, con: v[o] / den } : { des: null, con: null };
+        if (s[m].des != null) s[m].per = 1 - s[m].des - s[m].con;
+    }
+    s.ing = v[0];
+    return s;
+}
+
+function chart(id, cfg) {
+    if (_charts[id]) _charts[id].destroy();
+    const cv = document.getElementById(id);
+    if (!cv) return;
+    _charts[id] = new Chart(cv, cfg);
+}
+function pilha(labels, linhas, horizontal) {
+    const ds = [['des', T.desist], ['con', T.concl], ['per', T.perm]].map(([k, nome]) => ({
+        label: nome, backgroundColor: COR[k], data: linhas.map(l => l && l[k] != null ? +(100 * l[k]).toFixed(1) : null)
+    }));
+    const eixo = { stacked: true, min: 0, max: 100, title: { display: true, text: T.eixoPct } };
+    return { type: 'bar', data: { labels, datasets: ds }, options: {
+        indexAxis: horizontal ? 'y' : 'x', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + pct(c.raw / 100) } } },
+        scales: horizontal ? { x: eixo, y: { stacked: true, ticks: { autoSkip: false } } }
+                           : { y: eixo, x: { stacked: true } } } };
+}
+
+function nomeMomento(m) { return { fim: T.mFim, prazo: T.mPrazo, ano1: T.mAno1 }[m]; }
+function nomeTurma(t) { return t === 'ambas' ? T.ambas : t; }
+
+function atualizar() {
+    SEL = filtrar();
+    ['sec-geral', 'sec-cpc', 'sec-cursos'].forEach(id => document.getElementById(id).innerHTML = '');
+    if (!SEL.length) {
+        document.getElementById('sec-geral').innerHTML = '<div class="card"><p>' + T.semCursos + '</p></div>';
+        Object.values(_charts).forEach(c => c.destroy()); _charts = {};
+        document.getElementById('tabRecorte').innerHTML = '';
+        return;
+    }
+    renderGeral(); renderRecorte(); renderCPC(); renderCursos();
+    setStatus(fmt(SEL.length) + ' ' + T.cursos.toLowerCase() + ' · ' + T.turma.toLowerCase() + ' ' + nomeTurma(turma()));
+}
+
+function renderGeral() {
+    const s = soma(SEL), m = momento(), t = turma(), c = D.cobertura;
+    const sm = s[m];
+    const box = (v, l, cls) => '<div class="stat-box' + (cls ? ' ' + cls : '') + '"><div class="value">' + v + '</div><div class="label">' + l + '</div></div>';
+    let h = '<div class="card"><h2>' + T.resumo + ' — ' + T.turma.toLowerCase() + ' ' + nomeTurma(t) + ', ' + nomeMomento(m) + '</h2>';
+    h += '<div class="stats-row">' + box(fmt(s.n), T.cursos) + box(fmt(s.ing), T.ingressantes) +
+        box(pct(sm.des), T.desist, 'alert') + box(pct(sm.con), T.concl, 'positive') + box(pct(sm.per), T.perm) + '</div>';
+    h += '<div class="stats-row">' + box(pct(s.ano1.des), T.desist1) + box(pct(s.prazo.des), T.desistP) +
+        box(pct(s.fim.des), T.desistF, 'highlight') + box(pct(s.fim.con), T.conclF) + '</div>';
+    h += '<p class="nota">' + T.leitura + '</p></div>';
+    h += '<div class="card"><h2>' + T.trajetoria + '</h2><div class="chart-container" style="height:260px;"><canvas id="chTraj"></canvas></div></div>';
+    h += '<div class="card"><h2>' + T.porGA + ' (' + nomeMomento(m) + ')</h2><div class="chart-container"><canvas id="chGA"></canvas></div></div>';
+    const p16 = c['2016'], p17 = c['2017'];
+    h += '<div class="aviso">' + txt(T.cobertura, {
+        a: fmt(p16.cursos_no_app), b: fmt(p16.cursos_inep), p: pct(p16.ingressantes_no_app / p16.ingressantes_inep),
+        c: fmt(p17.cursos_no_app), d: fmt(p17.cursos_inep), q: pct(p17.ingressantes_no_app / p17.ingressantes_inep) }) + '</div>';
+    document.getElementById('sec-geral').innerHTML = h;
+    chart('chTraj', pilha([T.fimAno1, T.fimPrazo, T.ate2025], [s.ano1, s.prazo, s.fim], true));
+    const g = agrupa('ga').filter(x => x.ing >= minIng());
+    chart('chGA', pilha(g.map(x => x.nome), g.map(x => x[m]), true));
+}
+
+function chaveGrupo(tipo, r) {
+    switch (tipo) {
+        case 'ga': return [r[1], GA_LABEL[D.ga[r[1]]]];
+        case 'ar': return [r[2], D.ar[r[2]]];
+        case 'reg': return [UF_REGIAO[r[6]], REGIAO_LABEL[UF_REGIAO[r[6]]]];
+        case 'uf': return [r[6], r[6]];
+        case 'ct': return [r[5], CT_LABEL[D.ct[r[5]]] || D.ct[r[5]]];
+        case 'grau': return [r[8], GRAU_LABEL[r[8]]];
+        case 'mod': return [r[9], MOD_LABEL[r[9]]];
+        case 'ies': return [r[3] + '|' + r[4], (r[3] ? r[3] + ' — ' : '') + D.ie[r[4]]];
+    }
+}
+function agrupa(tipo) {
+    const m = new Map();
+    SEL.forEach(o => {
+        const [k, nome] = chaveGrupo(tipo, o.r);
+        if (!m.has(k)) m.set(k, { nome, lista: [] });
+        m.get(k).lista.push(o);
+    });
+    const mo = momento();
+    return [...m.values()].map(g => Object.assign(soma(g.lista), { nome: g.nome }))
+        .sort((a, b) => (b[mo].des ?? -1) - (a[mo].des ?? -1));
+}
+
+function tabelaGrupos(gs, rotulo) {
+    const mi = minIng(), ok = g => g.ing >= mi;
+    let h = '<div class="tab-wrap"><table class="data-table"><thead><tr><th>' + rotulo + '</th><th class="num">' + T.cursos +
+        '</th><th class="num">' + T.ingressantes + '</th><th class="num">' + T.desist1 + '</th><th class="num">' + T.desistP +
+        '</th><th class="num">' + T.desistF + '</th><th class="num">' + T.conclF + '</th></tr></thead><tbody>';
+    gs.forEach(g => {
+        const v = x => ok(g) ? pct(x) : '—';
+        h += '<tr><td>' + esc(g.nome) + '</td><td class="num">' + fmt(g.n) + '</td><td class="num">' + fmt(g.ing) +
+            '</td><td class="num">' + v(g.ano1.des) + '</td><td class="num">' + v(g.prazo.des) + '</td><td class="num neg">' +
+            v(g.fim.des) + '</td><td class="num pos">' + v(g.fim.con) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+}
+
+function renderRecorte() {
+    if (!D || !SEL.length) return;
+    const tipo = document.getElementById('selGrupo').value, m = momento();
+    const nomes = { ga: T.gGA, ar: T.gAR, reg: T.gREG, uf: T.gUF, ct: T.gCT, grau: T.gGRAU, mod: T.gMOD, ies: T.gIES };
+    document.getElementById('tituloRecorte').textContent = txt(T.tituloRec, { g: nomes[tipo] }) + ' (' + nomeMomento(m) + ')';
+    const gs = agrupa(tipo);
+    let graf = gs.filter(g => g.ing >= minIng());
+    const corta = graf.length > 30;
+    if (corta) {
+        const top = new Set([...graf].sort((a, b) => b.ing - a.ing).slice(0, 30));
+        graf = graf.filter(g => top.has(g));
+    }
+    document.getElementById('boxRecorte').style.height = Math.max(260, 60 + 22 * graf.length) + 'px';
+    if (document.getElementById('sec-recorte').classList.contains('active'))
+        chart('chRecorte', pilha(graf.map(g => g.nome.length > 48 ? g.nome.slice(0, 46) + '…' : g.nome), graf.map(g => g[m]), true));
+    const rot = nomes[tipo].charAt(0).toUpperCase() + nomes[tipo].slice(1);
+    document.getElementById('tabRecorte').innerHTML = '<p class="nota">' + (corta ? T.top30 + ' ' : '') +
+        txt(T.abaixoMin, { m: minIng() }) + '</p>' + tabelaGrupos(gs, rot);
+}
+
+// Spearman com postos medios nos empates
+function postos(a) {
+    const ix = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), p = new Array(a.length);
+    for (let i = 0; i < ix.length;) {
+        let j = i; while (j + 1 < ix.length && ix[j + 1][0] === ix[i][0]) j++;
+        for (let k = i; k <= j; k++) p[ix[k][1]] = (i + j) / 2 + 1;
+        i = j + 1;
+    }
+    return p;
+}
+function spearman(x, y) {
+    const rx = postos(x), ry = postos(y), n = x.length;
+    const mx = rx.reduce((a, b) => a + b, 0) / n, my = ry.reduce((a, b) => a + b, 0) / n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) { const a = rx[i] - mx, b = ry[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+    return sxy / Math.sqrt(sxx * syy);
+}
+
+function renderCPC() {
+    const m = momento(), mi = minIng();
+    const fx = new Map();
+    SEL.forEach(o => {
+        const f = o.r[10] == null ? 0 : o.r[10];
+        if (!fx.has(f)) fx.set(f, []);
+        fx.get(f).push(o);
+    });
+    const gs = [1, 2, 3, 4, 5, 0].filter(f => fx.has(f)).map(f => Object.assign(soma(fx.get(f)), { nome: f ? 'CPC ' + f : T.semCPC }));
+    const xs = [], ys = [], anos = [];
+    SEL.forEach(o => {
+        if (o.r[12] == null || o.k[0] < mi) return;
+        const t = taxas(o.k)[m];
+        if (t.des == null) return;
+        xs.push(o.r[12]); ys.push(t.des); anos.push(o.r[11]);
+    });
+    let h = '<div class="card"><h2>' + T.cpcTit + ' (' + nomeMomento(m) + ')</h2><div class="chart-container" style="height:300px;"><canvas id="chCPC"></canvas></div>';
+    h += tabelaGrupos(gs, T.cpcFaixa);
+    if (xs.length >= 10) {
+        const r = spearman(xs, ys), a = Math.abs(r);
+        const forca = a < 0.3 ? T.rhoFraca : a < 0.6 ? T.rhoMod : T.rhoForte;
+        h += '<div class="stats-row" style="margin-top:10px;"><div class="stat-box highlight"><div class="value">ρ = ' +
+            r.toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</div><div class="label">' + T.rho + ' (' + forca + ')</div></div>' +
+            '<div class="stat-box"><div class="value">' + fmt(xs.length) + '</div><div class="label">' + txt(T.rhoN, { m: mi }) + '</div></div></div>';
+    }
+    if (anos.length) h += '<p class="nota">' + txt(T.cpcNota, { a: Math.min(...anos), b: Math.max(...anos) }) + '</p>';
+    document.getElementById('sec-cpc').innerHTML = h + '</div>';
+    const ok = gs.filter(g => g.ing >= mi);
+    chart('chCPC', pilha(ok.map(g => g.nome), ok.map(g => g[m]), false));
+}
+
+const COLS = [
+    ['sg', T.colIES], ['nome', T.colCurso], ['area', T.colArea], ['uf', T.colUF], ['cat', T.colCat], ['grau', T.colGrau],
+    ['mod', T.colMod], ['ing', T.colIng], ['d1', T.colD1], ['dp', T.colDP], ['df', T.colDF], ['cf', T.colCF], ['cpc', T.colCPC]
+];
+function linhaCurso(o) {
+    const r = o.r, t = taxas(o.k);
+    return { cc: r[0], sg: r[3] || D.ie[r[4]], ie: D.ie[r[4]], nome: D.nome[r[7]], area: D.ar[r[2]], ga: GA_LABEL[D.ga[r[1]]],
+        uf: r[6], reg: REGIAO_LABEL[UF_REGIAO[r[6]]], cat: CT_LABEL[D.ct[r[5]]] || D.ct[r[5]], grau: GRAU_LABEL[r[8]], mod: MOD_LABEL[r[9]],
+        ing: o.k[0], k: o.k, d1: t.ano1.des, dp: t.prazo.des, df: t.fim.des, cf: t.fim.con,
+        cpc: r[12], cpcf: r[10], cpcano: r[11] };
+}
+function ordenar(col) {
+    _ord = { col, desc: _ord.col === col ? !_ord.desc : !['sg', 'nome', 'area', 'uf', 'cat', 'grau', 'mod'].includes(col) };
+    renderCursos();
+}
+function renderCursos() {
+    const mi = minIng(), K = 500;
+    const ls = SEL.filter(o => o.k[0] >= mi).map(linhaCurso);
+    const { col, desc } = _ord, sg = desc ? -1 : 1;
+    ls.sort((a, b) => {
+        const x = a[col], y = b[col];
+        if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === 'string' ? x.localeCompare(y, LOC) : x - y) * sg;
+    });
+    let h = '<div class="card"><h2>' + T.cursosTit + '</h2><p class="nota">' + txt(T.cursosNota, { n: fmt(ls.length), m: mi, k: fmt(Math.min(K, ls.length)) }) + '</p>';
+    h += '<div class="tab-wrap"><table class="data-table"><thead><tr><th class="num">#</th>' + COLS.map(([k, n]) =>
+        '<th class="ord' + (['ing', 'd1', 'dp', 'df', 'cf', 'cpc'].includes(k) ? ' num' : '') + '" onclick="ordenar(\'' + k + '\')">' + n +
+        (k === col ? (desc ? ' ▼' : ' ▲') : '') + '</th>').join('') + '</tr></thead><tbody>';
+    ls.slice(0, K).forEach((c, i) => {
+        h += '<tr><td class="num">' + (i + 1) + '</td><td title="' + esc(c.ie) + '">' + esc(c.sg.length > 28 ? c.sg.slice(0, 26) + '…' : c.sg) + '</td><td>' + esc(c.nome) + '</td><td>' + esc(c.area) +
+            '</td><td>' + c.uf + '</td><td>' + esc(c.cat) + '</td><td>' + c.grau + '</td><td>' + c.mod + '</td><td class="num">' + fmt(c.ing) +
+            '</td><td class="num">' + pct(c.d1) + '</td><td class="num">' + pct(c.dp) + '</td><td class="num neg">' + pct(c.df) +
+            '</td><td class="num pos">' + pct(c.cf) + '</td><td class="num">' + (c.cpc == null ? '—' : c.cpc.toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + '</td></tr>';
+    });
+    document.getElementById('sec-cursos').innerHTML = h + '</tbody></table></div></div>';
+}
+
+function baixar(nome, conteudo, tipo) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+    a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function carimbo() {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+}
+function exportCSV() {
+    if (!SEL.length) return;
+    const n = x => x == null ? '' : String(+(100 * x).toFixed(2)).replace('.', ',');
+    const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+    const linhas = [T.csvCab];
+    SEL.map(linhaCurso).forEach(c => linhas.push([c.cc, q(c.sg), q(c.ie), q(c.nome), q(c.area), q(c.ga), c.uf, q(c.reg), q(c.cat), q(c.grau), q(c.mod),
+        nomeTurma(turma()), c.ing, c.k[1], c.k[2], c.k[3], n(c.d1), n(c.dp), n(c.df), n(c.cf), c.cpcf ?? '',
+        c.cpc == null ? '' : String(c.cpc).replace('.', ','), c.cpcano ?? ''].join(';')));
+    baixar('mapa-gr-evasao-' + carimbo() + '.csv', '﻿' + linhas.join('\n'), 'text/csv;charset=utf-8');
+    toast(T.csvOk);
+}
+function exportReport() {
+    if (!SEL.length) return;
+    const s = soma(SEL), lst = cls => [...document.querySelectorAll(cls + ':checked')].map(c => c.parentElement.textContent.trim());
+    const todas = (cls) => { const a = lst(cls); return a.length === document.querySelectorAll(cls).length ? T.relTodas : (a.join(', ') || T.relNenhuma); };
+    const sa = document.getElementById('selArea');
+    const L = [T.relTit, '='.repeat(70), T.relGerado + ': ' + new Date().toLocaleString(LOC) + ' (v' + VERSION + ')',
+        T.relFonte + ': ' + D.fonte + ' — ' + D.fonte_url, '',
+        T.relFiltros + ':', '  ' + T.turma + ': ' + nomeTurma(turma()), '  ' + T.momento + ': ' + nomeMomento(momento()),
+        '  ' + T.grandeArea + ': ' + todas('.ga-chk'), '  ' + T.relArea + ': ' + (sa.value === '' ? T.relTodas : sa.options[sa.selectedIndex].text),
+        '  ' + T.grau + ': ' + todas('.grau-chk'), '  ' + T.modalidade + ': ' + todas('.mod-chk'), '  ' + T.regiao + ': ' + todas('.reg-chk'),
+        '  UF: ' + todas('.uf-chk'), '  ' + T.categoria + ': ' + todas('.ct-chk'),
+        '  ' + T.relSigla + ': ' + (document.getElementById('searchEnabled').checked ? document.getElementById('searchSigla').value.toUpperCase() : T.relTodas),
+        '  ' + T.relMin + ': ' + minIng(), '',
+        T.relGeral + ':', '  ' + T.cursos + ': ' + fmt(s.n) + '   ' + T.ingressantes + ': ' + fmt(s.ing),
+        '  ' + T.desist1 + ': ' + pct(s.ano1.des), '  ' + T.desistP + ': ' + pct(s.prazo.des),
+        '  ' + T.desistF + ': ' + pct(s.fim.des), '  ' + T.conclF + ': ' + pct(s.fim.con), '  ' + T.perm + ': ' + pct(s.fim.per), ''];
+    const tipo = document.getElementById('selGrupo'), mi = minIng();
+    const bloco = (tit, gs) => {
+        L.push(tit + ':');
+        L.push('  ' + T.grupo.padEnd(46) + T.ingressantes.padStart(13) + [T.colD1, T.colDP, T.colDF, T.colCF].map(c => c.padStart(19)).join(''));
+        gs.forEach(g => { const v = x => (g.ing >= mi ? pct(x) : '—').padStart(19);
+            L.push('  ' + g.nome.slice(0, 45).padEnd(46) + fmt(g.ing).padStart(13) + v(g.ano1.des) + v(g.prazo.des) + v(g.fim.des) + v(g.fim.con)); });
+        L.push('');
+    };
+    bloco(T.porGA, agrupa('ga'));
+    bloco(txt(T.tituloRec, { g: tipo.options[tipo.selectedIndex].text.toLowerCase() }), agrupa(tipo.value));
+    L.push(T.leitura);
+    baixar('mapa-gr-evasao-' + carimbo() + '.txt', L.join('\n'), 'text/plain;charset=utf-8');
+    toast(T.txtOk);
+}
+function exportPNGs() {
+    const aba = document.querySelector('.section-panel.active');
+    const cvs = aba ? [...aba.querySelectorAll('canvas')].filter(c => _charts[c.id]) : [];
+    if (!cvs.length) { toast(T.nenhumGrafico); return; }
+    cvs.forEach((cv, i) => {
+        const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height;
+        const g = tmp.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, tmp.width, tmp.height); g.drawImage(cv, 0, 0);
+        setTimeout(() => { const a = document.createElement('a'); a.href = tmp.toDataURL('image/png');
+            a.download = 'mapa-gr-evasao-' + String(i + 1).padStart(2, '0') + '-' + cv.id + '.png'; a.click(); }, 300 * i);
+    });
+    toast(cvs.length + ' ' + T.pngOk);
+}
+
+// Mobile sidebar toggle (mesmo comportamento do Censo, v2.11.4)
+(function() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const toggle = document.getElementById('menuToggle');
+    if (!toggle) return;
+    const open = () => { sidebar.classList.add('open'); overlay.classList.add('show'); };
+    const close = () => { sidebar.classList.remove('open'); overlay.classList.remove('show'); };
+    toggle.addEventListener('click', () => { sidebar.classList.contains('open') ? close() : open(); });
+    overlay.addEventListener('click', close);
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth > 768) return;
+        const b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (b && /atualizar\(\)/.test(b.getAttribute('onclick') || '')) close();
+    });
+})();
+
+document.getElementById('headerDate').textContent = new Date().toLocaleDateString('pt-BR');
+loadAll();
+</script>
+</body>
+</html>

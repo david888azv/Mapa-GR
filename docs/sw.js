@@ -1,4 +1,4 @@
-const CACHE = 'mapa-gr-v2.11.8';
+const CACHE = 'mapa-gr-v2.12.0';
 
 // Essential assets cached on install
 const CORE_ASSETS = [
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './help-doc.html',
   './estatisticas.html',
   './censo.html',
+  './evasao.html',  // v2.12.0 (dados/evasao.json vem na primeira abertura)
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -22,6 +23,7 @@ const CORE_ASSETS = [
   './en/comparador.html',
   './en/estatisticas.html',
   './en/censo.html',
+  './en/evasao.html',
   './en/help-doc.html'
 ];
 

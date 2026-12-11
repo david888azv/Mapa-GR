@@ -246,7 +246,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.8</div>
+        <div id="headerVersion">v2.12.0</div>
     </div>
 </div>
 
@@ -371,6 +371,7 @@ tr:hover { background: #EEF2F7; }
         <button class="btn" onclick="window.open('comparador.html?mode=top10','_blank')" style="background:#D4AF37;color:#fff;margin-top:4px;">🏆 TOP 10 / 27 — Cursos mais e menos bem avaliados</button>
         <button class="btn" onclick="window.open('estatisticas.html','_blank')" style="background:#FF5722;color:#fff;margin-top:16px;">📊 Estatísticas ENADE</button>
         <button class="btn" onclick="window.open('censo.html','_blank')" style="background:#1565C0;color:#fff;margin-top:4px;">📈 Censo Ed. Superior 2017-2025</button>
+        <button class="btn" onclick="window.open('evasao.html','_blank')" style="background:#B71C4A;color:#fff;margin-top:4px;" title="Desistência e conclusão por curso, turmas de 2016 e 2017 acompanhadas até 2025 (INEP)">🚪 Evasão por curso (INEP)</button>
         <button class="btn" onclick="abrirHelp()" style="background:#607D8B;color:#fff;margin-top:4px;">? Ajuda / Documentação</button>
         <button class="btn" onclick="showLicenseModal(true)" style="background:#78909C;color:#fff;margin-top:4px;" title="Rever os termos de uso, a fonte dos dados e como citar o MAPA-GR">📜 Termos de uso</button>
         <button class="btn" onclick="sugerir()" style="background:#00897B;color:#fff;margin-top:16px;" title="Pedir um ajuste, apontar um dado errado ou sugerir uma melhoria">💡 Sugerir melhoria</button>
@@ -387,7 +388,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.8 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.12.0 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -401,7 +402,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.11.8';
+const VERSION = '2.12.0';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
