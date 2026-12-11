@@ -193,6 +193,9 @@ INDEX = [
      'margin-top:16px;">📊 ENADE statistics</button>'),
     ('margin-top:4px;">📈 Censo Ed. Superior 2017-2025</button>',
      'margin-top:4px;">📈 Higher Education Census 2017-2025</button>'),
+    # botao da pagina de evasao (v2.12.0)
+    ('title="Desistência e conclusão por curso, turmas de 2016 e 2017 acompanhadas até 2025 (INEP)">🚪 Evasão por curso (INEP)</button>',
+     'title="Dropout and completion by programme, 2016 and 2017 entering classes followed up to 2025 (INEP)">🚪 Dropout by programme (INEP)</button>'),
     # ======================================================================
     # Strings do JAVASCRIPT. Aqui mora o cuidado principal desta tabela: ao
     # lado de rotulo de interface ha nome de instituicao, sigla e chave de
@@ -1389,17 +1392,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.11.6 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.11.6 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.12.0 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.12.0 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.11.6</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.11.6</h1>"),
-    ("<div>v2.11.6 — Dezembro 2026</div>", "<div>v2.11.6 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.12.0</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.12.0</h1>"),
+    ("<div>v2.12.0 — Dezembro 2026</div>", "<div>v2.12.0 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1409,4 +1412,227 @@ HELP_DOC = [
     ('id="nav-fontes">Fontes de Dados</a>', 'id="nav-fontes">Data sources</a>'),
     ('id="nav-stats">Estatísticas</a>', 'id="nav-stats">Statistics</a>'),
     ('id="nav-versoes">Versões</a>', 'id="nav-versoes">Versions</a>'),
+
+    # historico: as linhas mais recentes vao em ingles (antes eram coladas a mao em en/)
+    ('        <tr><td><strong>v2.11.4</strong></td><td>2026-12-03</td><td><strong>Censo no celular.</strong> O menu de filtros passa a fechar sozinho ao tocar em “Atualizar Estatísticas” (antes cobria o botão ☰ e os resultados). O botão “Gráficos PNG” agora salva os gráficos de <strong>todas</strong> as abas (antes, os das abas fechadas falhavam e só os da aba aberta eram salvos); cada arquivo leva o nome do gráfico.</td></tr>',
+     '        <tr><td><strong>v2.11.4</strong></td><td>2026-12-03</td><td><strong>Census on mobile.</strong> The filter menu now closes by itself on “Update statistics” (it used to cover the ☰ button and the results). The “Charts as PNG” button now saves the charts of <strong>all</strong> tabs (charts in closed tabs used to fail, so only the open tab was saved); each file carries the chart name.</td></tr>'),
+    ('        <tr><td><strong>v2.11.5</strong></td><td>2026-12-04</td><td><strong>Rótulos das UFs.</strong> Os gráficos de barras por UF (Painel, Estatísticas e Censo) passam a mostrar a sigla de <strong>todos</strong> os estados; antes o Chart.js pulava rótulos quando o espaço era curto (no Nordeste, só PE, BA, RN, PI e AL apareciam). Com muitas UFs, as siglas giram em vez de sumir.</td></tr>',
+     '        <tr><td><strong>v2.11.5</strong></td><td>2026-12-04</td><td><strong>State labels.</strong> The bar charts by state (Dashboard, Statistics and Census) now show the abbreviation of <strong>every</strong> state; Chart.js used to skip labels when space was short (in the Northeast only PE, BA, RN, PI and AL appeared). With many states, the labels rotate instead of disappearing.</td></tr>'),
+    ('        <tr><td><strong>v2.11.6</strong></td><td>2026-12-04</td><td><strong>Siglas maiores.</strong> As siglas das UFs nos gráficos de barras por UF voltam ao tamanho padrão (12 px); só giram quando falta espaço.</td></tr>',
+     '        <tr><td><strong>v2.11.6</strong></td><td>2026-12-04</td><td><strong>Larger labels.</strong> The state abbreviations in the bar charts by state return to the default size (12 px); they rotate only when space is short.</td></tr>'),
+    ('        <tr><td><strong>v2.11.7</strong></td><td>2026-12-07</td><td><strong>Escolha dos gráficos PNG no Censo.</strong> O botão Gráficos PNG abre um menu com o nome de cada gráfico, agrupado pela aba e todos marcados; desmarque os que não quer (ou use Marcar todos / Desmarcar todos) e o contador mostra quantos serão gerados. O número no nome do arquivo é o mesmo do menu.</td></tr>',
+     '        <tr><td><strong>v2.11.7</strong></td><td>2026-12-07</td><td><strong>Choosing the PNG charts in the Census.</strong> The PNG charts button opens a menu with the name of every chart, grouped by tab and all ticked; untick the ones you do not want (or use Select all / Clear all) and the counter shows how many will be generated. The number in the file name matches the menu.</td></tr>'),
+    ('        <tr><td><strong>v2.11.8</strong></td><td>2026-12-10</td><td><strong>Arredondamento único dos indicadores.</strong> Os dados guardavam CPC, Enade, IDD e insumos já arredondados em 3 casas, e as telas arredondavam de novo para 2; um valor como 2,1747 (Enade de 2017) virava 2,175 e aparecia como 2,18. Agora os arquivos guardam o valor exato publicado pelo INEP e cada número é arredondado uma única vez, meio para cima, na hora de exibir (o arredondamento binário do navegador também mostrava 2,175, com 3 casas no CPC 2021, como 2,17). Ranking, tabelas, gráficos e relatório TXT do painel e do comparador. Rankings com empate em 3 casas passam a ser desempatados pelo valor exato.</td></tr>',
+     "        <tr><td><strong>v2.11.8</strong></td><td>2026-12-10</td><td><strong>Single rounding of the indicators.</strong> The data stored CPC, Enade, IDD and input scores already rounded to 3 decimals, and the screens rounded them again to 2; a value such as 2.1747 (Enade 2017) became 2.175 and was shown as 2.18. The files now keep the exact value published by INEP and each number is rounded only once, half up, when displayed (the browser's binary rounding also showed 2.175, with 3 decimals in CPC 2021, as 2.17). Ranking, tables, charts and TXT report of the dashboard and the comparator. Rankings tied at 3 decimals are now broken by the exact value.</td></tr>"),
+    ('        <tr><td><strong>v2.12.0</strong></td><td>2026-12-11</td><td><strong>Evasão por curso.</strong> Nova página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a>, aberta pelo botão 🚪 do painel: taxas de desistência, conclusão e permanência das turmas de 2016 e 2017 acompanhadas pelo INEP até 2025 (Indicadores de Trajetória da Educação Superior), em 26.619 cursos. Três momentos (fim do 1º ano, fim do prazo do curso e 2025), filtros por área, grau, modalidade, região, UF, rede e sigla, e quatro abas: visão geral, por recorte (área, UF, rede, instituição…), evasão × CPC e lista de cursos ordenável. Exporta CSV, relatório TXT e PNG. As taxas somadas são recalculadas das contagens, como faz o INEP.</td></tr>',
+     '        <tr><td><strong>v2.12.0</strong></td><td>2026-12-11</td><td><strong>Dropout by programme.</strong> New page <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a>, opened by the 🚪 button of the dashboard: dropout, completion and retention rates of the 2016 and 2017 entering classes followed by INEP up to 2025 (Higher Education Trajectory Indicators), in 26,619 programmes. Three points of measurement (end of the 1st year, end of the standard duration and 2025), filters by field, degree type, delivery mode, region, state, sector and acronym, and four tabs: overview, by breakdown (field, state, sector, institution…), dropout × CPC and a sortable list of programmes. Exports CSV, TXT report and PNG. Aggregated rates are recomputed from the counts, as INEP does.</td></tr>'),
+]
+
+
+# ==========================================================================
+# evasao.html — Evasao por curso (Indicadores de Trajetoria do INEP), v2.12.0.
+# Os textos do JS ficam todos no objeto T, um por linha; no HTML, entidades.
+# Nenhuma traducao que vai para string JS usa apostrofe (ver I18N.md).
+# ==========================================================================
+_EVASAO_META_PT = ("Taxas de desistência, conclusão e permanência dos cursos de graduação brasileiros, "
+                   "pelos Indicadores de Trajetória do INEP (ingressantes de 2016 e 2017 acompanhados até 2025).")
+_EVASAO_META_EN = ("Dropout, completion and retention rates of Brazilian undergraduate programmes, from "
+                   "INEP Trajectory Indicators (2016 and 2017 entrants followed up to 2025).")
+EVASAO = [
+    # ------------------------------------------------------------------ <head>
+    ("<title>MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)</title>",
+     "<title>MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)</title>"),
+    ('content="MAPA-GR — Evasão por curso (INEP, turmas 2016 e 2017)">',
+     'content="MAPA-GR — Dropout by programme (INEP, 2016 and 2017 entering classes)">', 2),
+    (_EVASAO_META_PT, _EVASAO_META_EN, 3),
+    # --------------------------------------------------------------- cabecalho
+    ('aria-label="Abrir filtros">&#9776;</button>', 'aria-label="Open filters">&#9776;</button>'),
+    ("<h1><span>MAPA-GR</span> &#8212; Evas&#227;o por curso (INEP)</h1>",
+     "<h1><span>MAPA-GR</span> &#8212; Dropout by programme (INEP)</h1>"),
+    ("            &#8592; Voltar\n", "            &#8592; Back\n"),
+    # ------------------------------------------------------------ barra lateral
+    ("<h3>&#128682; Evas&#227;o INEP</h3>", "<h3>&#128682; INEP dropout</h3>"),
+    ("Fonte: <strong>INEP &#8212; Indicadores de Trajet&#243;ria da Educa&#231;&#227;o Superior</strong>. "
+     "Cada turma de ingressantes &#233; acompanhada, curso a curso, at&#233; 2025.</p>",
+     "Source: <strong>INEP &#8212; Higher Education Trajectory Indicators</strong>. "
+     "Each entering class is followed, programme by programme, up to 2025.</p>"),
+    ("No recorte por curso, quem <strong>troca de curso</strong>, mesmo na mesma institui&#231;&#227;o, "
+     "conta como desistente: a taxa mede a sa&#237;da do curso, n&#227;o necessariamente do ensino superior.</p>",
+     "At programme level, a student who <strong>switches programme</strong>, even within the same institution, "
+     "counts as a dropout: the rate measures leaving the programme, not necessarily leaving higher education.</p>"),
+    ("<h3>Turma de ingresso</h3>", "<h3>Entering class</h3>"),
+    ('value="2016" checked> 2016 (10 anos de acompanhamento)</label>', 'value="2016" checked> 2016 (10 years of follow-up)</label>'),
+    ('value="2017"> 2017 (9 anos de acompanhamento)</label>', 'value="2017"> 2017 (9 years of follow-up)</label>'),
+    ('value="ambas"> 2016 + 2017 somadas</label>', 'value="ambas"> 2016 + 2017 combined</label>'),
+    ("<h3>Momento da medida</h3>", "<h3>Point of measurement</h3>"),
+    ('value="fim" checked> At&#233; 2025 (taxa final)</label>', 'value="fim" checked> Up to 2025 (final rate)</label>'),
+    ('value="prazo"> Fim do prazo do curso</label>', 'value="prazo"> End of standard duration</label>'),
+    ('value="ano1"> Fim do 1&#186; ano</label>', 'value="ano1"> End of 1st year</label>'),
+    ("<h3>Grande &#193;rea</h3>", "<h3>Broad field</h3>"),
+    ('cursor:pointer;">Todos</button>', 'cursor:pointer;">All</button>', 2),
+    ('cursor:pointer;">Nenhum</button>', 'cursor:pointer;">None</button>', 2),
+    ("<h3>&#193;rea de avalia&#231;&#227;o (Enade)</h3>", "<h3>Assessment area (Enade)</h3>"),
+    ('<option value="">Todas as &#225;reas</option>', '<option value="">All areas</option>'),
+    ("<h3>Grau Acad&#234;mico</h3>", "<h3>Degree type</h3>"),
+    ('class="grau-chk" value="1" checked> Bacharelado</label>', 'class="grau-chk" value="1" checked> Bachelor</label>'),
+    ('class="grau-chk" value="2" checked> Licenciatura</label>', 'class="grau-chk" value="2" checked> Teaching degree</label>'),
+    ('class="grau-chk" value="3" checked> Tecnol&#243;gico</label>', 'class="grau-chk" value="3" checked> Technologist</label>'),
+    ("<h3>Modalidade</h3>", "<h3>Delivery mode</h3>"),
+    ('class="mod-chk" value="1" checked> Presencial</label>', 'class="mod-chk" value="1" checked> On campus</label>'),
+    ('class="mod-chk" value="2" checked> A dist&#226;ncia (EAD)</label>', 'class="mod-chk" value="2" checked> Distance learning</label>'),
+    ("<h3>Regi&#227;o</h3>", "<h3>Region</h3>"),
+    ('value="N" checked> Norte</label>', 'value="N" checked> North</label>'),
+    ('value="NE" checked> Nordeste</label>', 'value="NE" checked> Northeast</label>'),
+    ('value="CO" checked> Centro-Oeste</label>', 'value="CO" checked> Central-West</label>'),
+    ('value="SE" checked> Sudeste</label>', 'value="SE" checked> Southeast</label>'),
+    ('value="S" checked> Sul</label>', 'value="S" checked> South</label>'),
+    ("<h3>UF</h3>", "<h3>State</h3>"),
+    ("<h3>Categoria Administrativa</h3>", "<h3>Institution type</h3>"),
+    ("<h3>&#128269; Buscar por sigla da IES</h3>", "<h3>&#128269; Search by institution acronym</h3>"),
+    ('id="searchEnabled"> Filtrar por sigla</label>', 'id="searchEnabled"> Filter by acronym</label>'),
+    ('placeholder="ex: USP, UFRJ, UNB"', 'placeholder="e.g. USP, UFRJ, UNB"'),
+    ("<h3>M&#237;nimo de ingressantes</h3>", "<h3>Minimum entrants</h3>"),
+    ("Vale para a lista de cursos, para a correla&#231;&#227;o com o CPC e para os grupos das tabelas: "
+     "turma pequena d&#225; taxa inst&#225;vel (aparece &#8212;).</p>",
+     "Applies to the programme list, the correlation with the CPC and the groups in the tables: "
+     "a small class gives an unstable rate (shown as &#8212;).</p>"),
+    ('onclick="atualizar()">Atualizar Estat&#237;sticas</button>', 'onclick="atualizar()">Update statistics</button>'),
+    ('onclick="marcarTodos()">Marcar todos</button>', 'onclick="marcarTodos()">Select all</button>'),
+    ("<h3>&#128230; Exportar</h3>", "<h3>&#128230; Export</h3>"),
+    ('onclick="exportCSV()">Exportar CSV (cursos)</button>', 'onclick="exportCSV()">Export CSV (programmes)</button>'),
+    ('onclick="exportReport()">Relat&#243;rio TXT</button>', 'onclick="exportReport()">TXT report</button>'),
+    ('background:#FF9800;">Gr&#225;ficos PNG (aba aberta)</button>', 'background:#FF9800;">PNG charts (open tab)</button>'),
+    ("margin-top:16px;\">&#128200; Painel Principal</button>", "margin-top:16px;\">&#128200; Main dashboard</button>"),
+    ("margin-top:4px;\">? Ajuda / Documenta&#231;&#227;o</button>", "margin-top:4px;\">? Help / Documentation</button>"),
+    ('title="Pedir um ajuste, apontar um dado errado ou sugerir uma melhoria">&#128161; Sugerir melhoria</button>',
+     'title="Request a fix, report wrong data or suggest an improvement">&#128161; Suggest an improvement</button>'),
+    # ---------------------------------------------------------------- corpo
+    ('<p id="loadingMsg">Carregando os Indicadores de Trajet&#243;ria do INEP...</p>',
+     '<p id="loadingMsg">Loading INEP Trajectory Indicators...</p>'),
+    ('data-sec="sec-geral">Vis&#227;o geral</div>', 'data-sec="sec-geral">Overview</div>'),
+    ('data-sec="sec-recorte">Por recorte</div>', 'data-sec="sec-recorte">By breakdown</div>'),
+    ('data-sec="sec-cpc">Evas&#227;o &#215; CPC</div>', 'data-sec="sec-cpc">Dropout &#215; CPC</div>'),
+    ('data-sec="sec-cursos">Cursos</div>', 'data-sec="sec-cursos">Programmes</div>'),
+    ('<h2 id="tituloRecorte">Taxas por recorte</h2>', '<h2 id="tituloRecorte">Rates by breakdown</h2>'),
+    ('<label style="font-size:12px;">Agrupar por:', '<label style="font-size:12px;">Group by:'),
+    ('<option value="ga">Grande &#225;rea</option>', '<option value="ga">Broad field</option>'),
+    ('<option value="ar">&#193;rea de avalia&#231;&#227;o</option>', '<option value="ar">Assessment area</option>'),
+    ('<option value="reg">Regi&#227;o</option>', '<option value="reg">Region</option>'),
+    ('<option value="uf">UF</option>', '<option value="uf">State</option>'),
+    ('<option value="ct">Categoria administrativa</option>', '<option value="ct">Institution type</option>'),
+    ('<option value="grau">Grau acad&#234;mico</option>', '<option value="grau">Degree type</option>'),
+    ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
+    ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
+    ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
+    ("MAPA-GR v2.12.0 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.12.0 &#8212; INEP dropout | Prof."),
+    # ------------------------------------------------------------------- JS
+    ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
+    ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),
+    ("    status: 'cursos com trajetória carregados',", "    status: 'programmes with trajectory data loaded',"),
+    ("    semCursos: 'Nenhum curso no recorte. Marque mais filtros e clique em Atualizar.',",
+     "    semCursos: 'No programme in this selection. Tick more filters and click Update.',"),
+    ("    cursos: 'Cursos',", "    cursos: 'Programmes',"),
+    ("    ingressantes: 'Ingressantes',", "    ingressantes: 'Entrants',"),
+    ("    desist: 'Desistência',", "    desist: 'Dropout',"),
+    ("    concl: 'Conclusão',", "    concl: 'Completion',"),
+    ("    perm: 'Ainda matriculados',", "    perm: 'Still enrolled',"),
+    ("    desist1: 'Desistência no 1º ano',", "    desist1: 'Dropout in 1st year',"),
+    ("    desistP: 'Desistência no prazo',", "    desistP: 'Dropout by standard duration',"),
+    ("    desistF: 'Desistência até 2025',", "    desistF: 'Dropout up to 2025',"),
+    ("    conclF: 'Conclusão até 2025',", "    conclF: 'Completion up to 2025',"),
+    ("    turma: 'Turma',", "    turma: 'Entering class',"),
+    ("    momento: 'Momento',", "    momento: 'Point of measurement',"),
+    ("    mFim: 'até 2025',", "    mFim: 'up to 2025',"),
+    ("    mPrazo: 'no fim do prazo do curso',", "    mPrazo: 'at the end of standard duration',"),
+    ("    mAno1: 'no fim do 1º ano',", "    mAno1: 'at the end of the 1st year',"),
+    ("    resumo: 'Resumo do recorte',", "    resumo: 'Summary of the selection',"),
+    ("    trajetoria: 'Trajetória da turma: desistência, conclusão e quem ainda está no curso',",
+     "    trajetoria: 'Class trajectory: dropout, completion and those still enrolled',"),
+    ("    porGA: 'Desistência por grande área',", "    porGA: 'Dropout by broad field',"),
+    ("    eixoPct: '% dos ingressantes',", "    eixoPct: '% of entrants',"),
+    ("    fimAno1: 'Fim do 1º ano',", "    fimAno1: 'End of 1st year',"),
+    ("    fimPrazo: 'Fim do prazo',", "    fimPrazo: 'End of standard duration',"),
+    ("    ate2025: 'Até 2025',", "    ate2025: 'Up to 2025',"),
+    ("    cobertura: 'Cobertura: o MAPA-GR casa pelo código e-MEC os cursos do INEP com os que têm Enade; "
+     "ficam de fora os que nunca fizeram Enade. Na turma de 2016 entram {a} de {b} cursos ({p} dos ingressantes); "
+     "na de 2017, {c} de {d} ({q}).',",
+     "    cobertura: 'Coverage: MAPA-GR matches the INEP programmes to those with an Enade by their e-MEC code; "
+     "programmes that never took the Enade are left out. The 2016 class includes {a} of {b} programmes ({p} of entrants); "
+     "the 2017 class, {c} of {d} ({q}).',"),
+    ("    leitura: 'Como ler: taxas sobre os ingressantes da turma, descontados os falecidos (TDA = desistentes / "
+     "(ingressantes − falecidos), como no INEP). Somando cursos, somam-se as contagens, não as taxas. "
+     "Quem troca de curso conta como desistente do curso de origem.',",
+     "    leitura: 'How to read: rates over the entrants of the class, excluding the deceased (TDA = dropouts / "
+     "(entrants − deceased), as INEP does). When programmes are added up, the counts are summed, not the rates. "
+     "A student who switches programme counts as a dropout of the original programme.',"),
+    ("    grupo: 'Grupo',", "    grupo: 'Group',"),
+    ("    tituloRec: 'Taxas por {g}',", "    tituloRec: 'Rates by {g}',"),
+    ("    top30: 'O gráfico mostra os 30 grupos com mais ingressantes; a tabela traz todos.',",
+     "    top30: 'The chart shows the 30 groups with the most entrants; the table lists them all.',"),
+    ("    abaixoMin: 'Grupos com menos de {m} ingressantes aparecem com —.',",
+     "    abaixoMin: 'Groups with fewer than {m} entrants are shown as —.',"),
+    ("    gGA: 'grande área', gAR: 'área de avaliação', gREG: 'região', gUF: 'UF',",
+     "    gGA: 'broad field', gAR: 'assessment area', gREG: 'region', gUF: 'state',"),
+    ("    gCT: 'categoria administrativa', gGRAU: 'grau acadêmico', gMOD: 'modalidade', gIES: 'instituição',",
+     "    gCT: 'institution type', gGRAU: 'degree type', gMOD: 'delivery mode', gIES: 'institution',"),
+    ("    cpcTit: 'Desistência por faixa de CPC',", "    cpcTit: 'Dropout by CPC band',"),
+    ("    cpcFaixa: 'Faixa de CPC',", "    cpcFaixa: 'CPC band',"),
+    ("    semCPC: 'Sem CPC',", "    semCPC: 'No CPC',"),
+    ("    rho: 'Correlação de Spearman entre a desistência e o CPC contínuo, curso a curso',",
+     "    rho: 'Spearman correlation between dropout and the continuous CPC, programme by programme',"),
+    ("    rhoN: 'cursos com pelo menos {m} ingressantes e CPC',", "    rhoN: 'programmes with at least {m} entrants and a CPC',"),
+    ("    cpcNota: 'O CPC é o do ciclo mais recente do curso que tem CPC ({a} a {b}), medido durante ou depois da "
+     "trajetória da turma. Correlação não é causa: área, rede e perfil dos alunos pesam nos dois.',",
+     "    cpcNota: 'The CPC is that of the most recent cycle of the programme with a CPC ({a} to {b}), measured during or "
+     "after the class trajectory. Correlation is not cause: field, sector and student profile weigh on both.',"),
+    ("    rhoFraca: 'fraca', rhoMod: 'moderada', rhoForte: 'forte',", "    rhoFraca: 'weak', rhoMod: 'moderate', rhoForte: 'strong',"),
+    ("    cursosTit: 'Cursos do recorte',", "    cursosTit: 'Programmes in the selection',"),
+    ("    cursosNota: '{n} cursos com pelo menos {m} ingressantes. Clique no cabeçalho para ordenar. "
+     "A tabela mostra os {k} primeiros; o CSV traz todos.',",
+     "    cursosNota: '{n} programmes with at least {m} entrants. Click a header to sort. "
+     "The table shows the first {k}; the CSV has them all.',"),
+    ("    colIES: 'IES', colCurso: 'Curso', colArea: 'Área', colUF: 'UF', colCat: 'Categoria',",
+     "    colIES: 'Inst.', colCurso: 'Programme', colArea: 'Area', colUF: 'State', colCat: 'Type',"),
+    ("    colGrau: 'Grau', colMod: 'Modalidade', colIng: 'Ingr.', colD1: 'Desist. 1º ano',",
+     "    colGrau: 'Degree', colMod: 'Mode', colIng: 'Entr.', colD1: 'Dropout 1st yr',"),
+    ("    colDP: 'Desist. prazo', colDF: 'Desist. 2025', colCF: 'Concl. 2025', colCPC: 'CPC',",
+     "    colDP: 'Dropout std. dur.', colDF: 'Dropout 2025', colCF: 'Compl. 2025', colCPC: 'CPC',"),
+    ("    nenhumGrafico: 'Nenhum gráfico nesta aba',", "    nenhumGrafico: 'No chart in this tab',"),
+    ("    pngOk: 'gráficos exportados',", "    pngOk: 'charts exported',"),
+    ("    csvOk: 'CSV exportado',", "    csvOk: 'CSV exported',"),
+    ("    txtOk: 'Relatório exportado',", "    txtOk: 'Report exported',"),
+    ("    relTit: 'MAPA-GR — Evasão por curso (INEP, Indicadores de Trajetória)',",
+     "    relTit: 'MAPA-GR — Dropout by programme (INEP Trajectory Indicators)',"),
+    ("    relGerado: 'Gerado em',", "    relGerado: 'Generated on',"),
+    ("    relFonte: 'Fonte',", "    relFonte: 'Source',"),
+    ("    relFiltros: 'Filtros',", "    relFiltros: 'Filters',"),
+    ("    relGeral: 'Visão geral',", "    relGeral: 'Overview',"),
+    ("    relTodas: 'todas',", "    relTodas: 'all',"),
+    ("    relNenhuma: 'nenhuma',", "    relNenhuma: 'none',"),
+    ("    relArea: 'Área de avaliação',", "    relArea: 'Assessment area',"),
+    ("    relSigla: 'Sigla',", "    relSigla: 'Acronym',"),
+    ("    relMin: 'Mínimo de ingressantes',", "    relMin: 'Minimum entrants',"),
+    ("    grandeArea: 'Grande área', grau: 'Grau', modalidade: 'Modalidade', regiao: 'Região', categoria: 'Categoria',",
+     "    grandeArea: 'Broad field', grau: 'Degree type', modalidade: 'Delivery mode', regiao: 'Region', categoria: 'Institution type',"),
+    ("""    exatas:'Ciências Exatas e da Terra', biologicas:'Ciências Biológicas', engenharias:'Engenharias',
+    saude:'Ciências da Saúde', agrarias:'Ciências Agrárias', sociais:'Ciências Sociais Aplicadas',
+    humanas:'Ciências Humanas', letras:'Linguística, Letras e Artes', tecnologos:'Tecnólogos'""",
+     """    exatas:'Exact and Earth Sciences', biologicas:'Biological Sciences', engenharias:'Engineering',
+    saude:'Health Sciences', agrarias:'Agricultural Sciences', sociais:'Applied Social Sciences',
+    humanas:'Humanities', letras:'Linguistics, Literature and Arts', tecnologos:'Technologist Programmes'"""),
+    ("const GRAU_LABEL = {1:'Bacharelado', 2:'Licenciatura', 3:'Tecnológico', 0:'(sem grau)'};",
+     "const GRAU_LABEL = {1:'Bachelor', 2:'Teaching degree', 3:'Technologist', 0:'(no degree type)'};"),
+    ("const MOD_LABEL = {1:'Presencial', 2:'EAD', 0:'(sem modalidade)'};",
+     "const MOD_LABEL = {1:'On campus', 2:'Distance learning', 0:'(no mode)'};"),
+    ("const REGIAO_LABEL = { N:'Norte', NE:'Nordeste', CO:'Centro-Oeste', SE:'Sudeste', S:'Sul' };",
+     "const REGIAO_LABEL = { N:'North', NE:'Northeast', CO:'Central-West', SE:'Southeast', S:'South' };"),
+    # so os ROTULOS (lado direito); as chaves sao o dado do app
+    ("""    'Pública Federal':'Pública Federal', 'Pública Estadual':'Pública Estadual',
+    'Pública Municipal':'Pública Municipal', 'Privada com fins lucrativos':'Privada com fins lucrativos',
+    'Privada sem fins lucrativos':'Privada sem fins lucrativos', 'Comunitária/Confessional':'Comunitária/Confessional',
+    'Especial':'Especial'""",
+     """    'Pública Federal':'Federal public', 'Pública Estadual':'State public',
+    'Pública Municipal':'Municipal public', 'Privada com fins lucrativos':'Private for-profit',
+    'Privada sem fins lucrativos':'Private non-profit', 'Comunitária/Confessional':'Community/denominational',
+    'Especial':'Special'"""),
 ]

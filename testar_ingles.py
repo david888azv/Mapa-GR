@@ -31,7 +31,7 @@ import functools
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(BASE, "docs")
-PAGINAS = ["index", "comparador", "estatisticas", "censo", "help-doc"]
+PAGINAS = ["index", "comparador", "estatisticas", "censo", "evasao", "help-doc"]
 PORTA = 0          # 0 = o sistema escolhe uma porta livre
 
 

@@ -250,7 +250,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.11.8</div>
+        <div id="headerVersion">v2.12.0</div>
     </div>
 </div>
 
@@ -375,6 +375,7 @@ tr:hover { background: #EEF2F7; }
         <button class="btn" onclick="window.open('en/comparador.html?mode=top10','_blank')" style="background:#D4AF37;color:#fff;margin-top:4px;">🏆 TOP 10 / 27 — Best and worst rated programmes</button>
         <button class="btn" onclick="window.open('en/estatisticas.html','_blank')" style="background:#FF5722;color:#fff;margin-top:16px;">📊 ENADE statistics</button>
         <button class="btn" onclick="window.open('en/censo.html','_blank')" style="background:#1565C0;color:#fff;margin-top:4px;">📈 Higher Education Census 2017-2025</button>
+        <button class="btn" onclick="window.open('en/evasao.html','_blank')" style="background:#B71C4A;color:#fff;margin-top:4px;" title="Dropout and completion by programme, 2016 and 2017 entering classes followed up to 2025 (INEP)">🚪 Dropout by programme (INEP)</button>
         <button class="btn" onclick="abrirHelp()" style="background:#607D8B;color:#fff;margin-top:4px;">? Help / Documentation</button>
         <button class="btn" onclick="showLicenseModal(true)" style="background:#78909C;color:#fff;margin-top:4px;" title="Review the terms of use, the data source and how to cite MAPA-GR">📜 Terms of use</button>
         <button class="btn" onclick="sugerir()" style="background:#00897B;color:#fff;margin-top:16px;" title="Ask for a change, report wrong data or suggest an improvement">💡 Suggest an improvement</button>
@@ -391,7 +392,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.11.8 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.12.0 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -405,7 +406,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.11.8';
+const VERSION = '2.12.0';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas

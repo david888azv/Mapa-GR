@@ -46,7 +46,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(BASE, "docs")
 SAIDA = os.path.join(DOCS, "en")
 
-PAGINAS = ["index", "comparador", "estatisticas", "censo", "help-doc"]
+PAGINAS = ["index", "comparador", "estatisticas", "censo", "evasao", "help-doc"]
 # paginas que sao TEXTO, nao interface: traduzidas por secao (ver secoes_de_documento)
 PAGINAS_DOCUMENTO = ["help-doc"]
 URL = "https://david888azv.github.io/Mapa-GR/"

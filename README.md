@@ -14,6 +14,7 @@ indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **52.390 cursos*
 | 📈 **Estatísticas** | https://david888azv.github.io/Mapa-GR/estatisticas.html |
 | ⚖️ **Comparador de cursos** | https://david888azv.github.io/Mapa-GR/comparador.html |
 | 🎓 **Censo da Educação Superior** | https://david888azv.github.io/Mapa-GR/censo.html |
+| 🚪 **Evasão por curso** | https://david888azv.github.io/Mapa-GR/evasao.html |
 | 📖 **Documentação e fontes** | https://david888azv.github.io/Mapa-GR/help-doc.html |
 
 Parte do projeto de divulgação científica **DA ciência** — https://daciencia.org
@@ -26,6 +27,11 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
   (licenciaturas e Medicina) segue o modelo novo do INEP: só o Conceito Enade, calculado pelo
   percentual de concluintes acima do padrão de proficiência, sem CPC nem IDD
 - **Censo da Educação Superior**: matrículas, ingressantes e concluintes, 2017–2024
+- **Evasão por curso** (v2.12): taxas de desistência, conclusão e permanência das turmas de
+  2016 e 2017, acompanhadas até 2025 pelos *Indicadores de Trajetória da Educação Superior* do
+  INEP, em 26.619 cursos (92 % dos ingressantes). Três momentos (1º ano, prazo do curso, 2025),
+  recortes por área, UF, rede e IES, evasão × CPC e lista de cursos. Gerado por
+  `build/gerar_evasao.py`. No recorte por curso, quem troca de curso conta como desistente
 - **Indicadores**: CPC, ENADE, IDD, IGC, % Doutores, Infraestrutura, Organização
   Didático-Pedagógica, Regime de Trabalho
 - **Instituição de referência** (v2.10): ao abrir, escolhe-se uma entre as **2.461
