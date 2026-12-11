@@ -226,6 +226,16 @@ tr:hover { background: #EEF2F7; }
 .langsel a { color:#BFD4F5; }
 .langsel a:hover { color:#fff; background:rgba(255,255,255,.18); }
 .langsel .cur { color:#fff; background:var(--accent, #E8145F); }
+/* v2.12.1: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
+@keyframes piscaAviso { 0%,100% { opacity:1; } 50% { opacity:.12; } }
+.aviso-evasao-txt { color:#D50000; font-weight:900; font-size:30px; line-height:1.3; margin:0 0 22px;
+    animation:piscaAviso 1s ease-in-out 5; }
+.aviso-evasao-txt .urg { font-size:46px; letter-spacing:2px; display:block; margin-bottom:6px; }
+@media (max-width:480px) { .aviso-evasao-txt { font-size:22px; } .aviso-evasao-txt .urg { font-size:34px; } }
+@media (prefers-reduced-motion: reduce) { .aviso-evasao-txt { animation:none; } }
+.metodo-evasao h3 { color:#4A0F24; font-size:14px; margin:14px 0 4px; }
+.metodo-evasao p, .metodo-evasao li { font-size:13px; line-height:1.6; color:#2C3E50; text-align:justify; }
+.metodo-evasao ol { padding-left:20px; margin:4px 0; }
 </style>
 <!-- cf-web-analytics -->
 <!-- Contagem de acessos sem cookie e sem identificar pessoas (Cloudflare Web
@@ -246,7 +256,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.12.0</div>
+        <div id="headerVersion">v2.12.1</div>
     </div>
 </div>
 
@@ -371,7 +381,7 @@ tr:hover { background: #EEF2F7; }
         <button class="btn" onclick="window.open('comparador.html?mode=top10','_blank')" style="background:#D4AF37;color:#fff;margin-top:4px;">🏆 TOP 10 / 27 — Cursos mais e menos bem avaliados</button>
         <button class="btn" onclick="window.open('estatisticas.html','_blank')" style="background:#FF5722;color:#fff;margin-top:16px;">📊 Estatísticas ENADE</button>
         <button class="btn" onclick="window.open('censo.html','_blank')" style="background:#1565C0;color:#fff;margin-top:4px;">📈 Censo Ed. Superior 2017-2025</button>
-        <button class="btn" onclick="window.open('evasao.html','_blank')" style="background:#B71C4A;color:#fff;margin-top:4px;" title="Desistência e conclusão por curso, turmas de 2016 e 2017 acompanhadas até 2025 (INEP)">🚪 Evasão por curso (INEP)</button>
+        <button class="btn" onclick="mostrarMetodoEvasao()" style="background:#B71C4A;color:#fff;margin-top:4px;" title="Desistência e conclusão por curso, turmas de 2016 e 2017 acompanhadas até 2025 (INEP)">🚪 Evasão por curso (INEP)</button>
         <button class="btn" onclick="abrirHelp()" style="background:#607D8B;color:#fff;margin-top:4px;">? Ajuda / Documentação</button>
         <button class="btn" onclick="showLicenseModal(true)" style="background:#78909C;color:#fff;margin-top:4px;" title="Rever os termos de uso, a fonte dos dados e como citar o MAPA-GR">📜 Termos de uso</button>
         <button class="btn" onclick="sugerir()" style="background:#00897B;color:#fff;margin-top:16px;" title="Pedir um ajuste, apontar um dado errado ou sugerir uma melhoria">💡 Sugerir melhoria</button>
@@ -388,7 +398,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.12.0 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.12.1 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -402,7 +412,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.12.0';
+const VERSION = '2.12.1';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1276,8 +1286,10 @@ function showQuickHelp(depois) {
 }
 
 // License / disclaimer modal. Chave v2 desde a v2.11.3: quem concordou na v1
-// volta a ver os termos uma vez e, depois deles, a ajuda rápida.
-const LICENSE_KEY = 'mapa-gr-license-accepted-v2';
+// volta a ver os termos uma vez e, depois deles, a ajuda rápida. Chave v3 desde a
+// v2.12.1: quem já tinha concordado volta a ver os termos uma vez, para receber o
+// aviso do módulo de Evasão.
+const LICENSE_KEY = 'mapa-gr-license-accepted-v3';
 // reabrir = true: chamado pelo botão "Termos de uso" da barra lateral. A janela
 // aparece mesmo para quem já concordou e, ao fechar, não reinicia o seletor de
 // instituição (v2.11.2). Na primeira visita o fluxo segue o de antes.
@@ -1333,7 +1345,81 @@ function acceptLicense() {
     ov.remove();
     document.removeEventListener('keydown', _escLicenca);
     if (_licencaReaberta) { _licencaReaberta = false; return; }
-    showQuickHelp(startRefPicker);
+    mostrarAvisoEvasao(() => showQuickHelp(startRefPicker));
+}
+
+// ── Aviso do módulo de Evasão (v2.12.1) ───────────────────────────────
+// Logo após o "Concordo": texto vermelho, em negrito e piscando, por 5 s. Fecha
+// pelo OK antes disso ou sozinho aos 5 s; depois segue o fluxo (`depois`).
+function mostrarAvisoEvasao(depois) {
+    if (document.getElementById('avisoEvasaoOverlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'avisoEvasaoOverlay';
+    ov.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
+    ov.innerHTML = `<div role="alertdialog" aria-modal="true" aria-labelledby="avisoEvasaoTxt" style="background:#fff;border:4px solid #D50000;border-radius:12px;padding:30px 26px;max-width:560px;width:92%;box-shadow:0 8px 32px rgba(0,0,0,.5);text-align:center;">
+        <p id="avisoEvasaoTxt" class="aviso-evasao-txt"><span class="urg">URGENTE!</span>Módulo de Evasão adicionado<br>Procure no menu lateral</p>
+        <button type="button" id="avisoEvasaoOk" style="background:#D50000;color:#fff;border:none;padding:12px 48px;border-radius:8px;font-size:17px;font-weight:800;cursor:pointer;">OK</button>
+    </div>`;
+    let feito = false;
+    const fechar = () => {
+        if (feito) return;
+        feito = true;
+        clearTimeout(t);
+        ov.remove();
+        if (typeof depois === 'function') depois();
+    };
+    const t = setTimeout(fechar, 5000);
+    document.body.appendChild(ov);
+    const ok = document.getElementById('avisoEvasaoOk');
+    ok.addEventListener('click', fechar);
+    ok.focus();
+}
+
+// ── Metodologia da evasão (v2.12.1) ───────────────────────────────────
+// Botão 🚪 da barra lateral: explica a conta do INEP e as opções da página; o
+// único botão, OK, fica no fim do texto e abre o painel de Evasão com o menu de
+// filtros aberto (?filtros=1). Esc ou clique fora fecham sem abrir.
+function _escMetodo(e) { if (e.key === 'Escape') fecharMetodoEvasao(false); }
+function fecharMetodoEvasao(abrir) {
+    const ov = document.getElementById('metodoEvasaoOverlay');
+    if (!ov) return;
+    ov.remove();
+    document.removeEventListener('keydown', _escMetodo);
+    if (abrir) window.open('evasao.html?filtros=1', '_blank');
+}
+function mostrarMetodoEvasao() {
+    if (document.getElementById('metodoEvasaoOverlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'metodoEvasaoOverlay';
+    ov.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:9998;display:flex;align-items:center;justify-content:center;';
+    ov.innerHTML = `<div class="metodo-evasao" role="dialog" aria-modal="true" aria-labelledby="metodoEvasaoTit" style="background:#fff;border-radius:12px;padding:26px 28px;max-width:660px;width:92%;box-shadow:0 8px 32px rgba(0,0,0,.4);max-height:90vh;overflow-y:auto;">
+        <h2 id="metodoEvasaoTit" style="color:#4A0F24;font-size:19px;margin-bottom:4px;text-align:center;">🚪 Evasão por curso: como o INEP calcula</h2>
+        <p style="color:#666;font-size:12px;margin-bottom:6px;text-align:center;">Indicadores de Trajetória da Educação Superior (INEP)</p>
+        <h3>De onde vêm os dados</h3>
+        <p>O INEP acompanha cada turma de ingressantes, curso a curso e ano a ano, pelo Censo da Educação Superior. O MAPA-GR usa as turmas de <b>2016</b> (10 anos de acompanhamento) e de <b>2017</b> (9 anos), seguidas até <b>2025</b>.</p>
+        <h3>A situação de cada aluno</h3>
+        <p>A cada ano, o aluno da turma <b>concluiu</b>, <b>desistiu</b>, <b>faleceu</b> ou <b>permanece</b> no curso (matriculado ou com a matrícula trancada). As contagens se acumulam ano após ano.</p>
+        <h3>A taxa de desistência</h3>
+        <p><b>Desistência acumulada = desistentes ÷ (ingressantes − falecidos)</b>, contados até o ano da medida. A taxa de conclusão usa a mesma conta, com os concluintes, e o que sobra é a permanência.</p>
+        <h3>Os três momentos da medida</h3>
+        <p><b>Fim do 1º ano</b>, o próprio ano de ingresso. <b>Fim do prazo do curso</b>, o ano previsto para a turma se formar: ano de ingresso + prazo mínimo de integralização − 1, com o prazo que o INEP registra para cada curso. <b>Até 2025</b>, a taxa final.</p>
+        <h3>Ao juntar cursos</h3>
+        <p>Num recorte (área, estado, rede…), o painel soma desistentes, ingressantes e falecidos de todos os cursos e só então divide: cada curso pesa pelo número de ingressantes, como faz o INEP. Curso a curso, a conta reproduz a taxa publicada pelo INEP.</p>
+        <h3>Cuidado de leitura</h3>
+        <p>Quem <b>troca de curso</b>, mesmo dentro da mesma instituição, conta como desistente: a taxa mede a saída do curso, não necessariamente do ensino superior. Turmas pequenas dão taxas instáveis.</p>
+        <h3>Como analisar no painel de Evasão</h3>
+        <ol>
+            <li>Escolha a <b>Turma de ingresso</b>: 2016, 2017 ou as duas somadas.</li>
+            <li>Escolha o <b>Momento da medida</b>: fim do 1º ano, fim do prazo do curso ou até 2025.</li>
+            <li>Defina o recorte: <b>Grande Área</b> ou <b>Área de avaliação</b>, <b>Grau</b>, <b>Modalidade</b>, <b>Região</b>, <b>UF</b>, <b>Categoria Administrativa</b> e, se quiser, a <b>sigla da IES</b>.</li>
+            <li>Ajuste o <b>Mínimo de ingressantes</b> (padrão: 20) e clique em <b>Atualizar Estatísticas</b>.</li>
+            <li>Leia o resultado nas abas <b>Visão geral</b>, <b>Por recorte</b>, <b>Evasão × CPC</b> e <b>Cursos</b>, e exporte em CSV, TXT ou PNG.</li>
+        </ol>
+        <div style="text-align:center;margin-top:18px;"><button type="button" onclick="fecharMetodoEvasao(true)" style="background:#B71C4A;color:#fff;border:none;padding:11px 40px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">OK, abrir o painel de Evasão</button></div>
+    </div>`;
+    ov.addEventListener('click', e => { if (e.target === ov) fecharMetodoEvasao(false); });
+    document.addEventListener('keydown', _escMetodo);
+    document.body.appendChild(ov);
 }
 
 // ── Seletor de instituição de referência (pós-consentimento) ──────────
