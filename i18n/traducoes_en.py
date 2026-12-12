@@ -1439,17 +1439,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.13.3 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.13.3 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.13.4 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.13.4 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.13.3</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.13.3</h1>"),
-    ("<div>v2.13.3 — Dezembro 2026</div>", "<div>v2.13.3 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.13.4</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.13.4</h1>"),
+    ("<div>v2.13.4 — Dezembro 2026</div>", "<div>v2.13.4 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1485,6 +1485,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.13.2</strong></td><td>2026-12-11</td><td><strong>Fix: error when opening Dropout after the update.</strong> Users who had opened the page in v2.12 could see “Error loading dados/evasao.json”: the browser served the stored data file of the previous version, in another format. The page now requests the data with the version in the address (each new version downloads its own) and, if an old file still arrives, downloads it again without cache.</td></tr>'),
     ('        <tr><td><strong>v2.13.3</strong></td><td>2026-12-11</td><td><strong>Créditos nas exportações da Evasão.</strong> O relatório TXT, o CSV e os gráficos PNG da página de Evasão passam a levar a autoria e a fonte, como os do painel, das Estatísticas e do Censo: rodapé “Prof. David L. Azevedo | MAPA-GR v…”, fonte do INEP e portal no TXT; duas linhas de cabeçalho (#) no CSV; e uma faixa de rodapé com autor, versão e fonte em cada PNG.</td></tr>',
      '        <tr><td><strong>v2.13.3</strong></td><td>2026-12-11</td><td><strong>Credits in the Dropout exports.</strong> The TXT report, the CSV and the PNG charts of the Dropout page now carry the authorship and the source, like those of the dashboard, Statistics and Census: a “Prof. David L. Azevedo | MAPA-GR v…” footer, INEP source and portal in the TXT; two header lines (#) in the CSV; and a footer strip with author, version and source in each PNG.</td></tr>'),
+    ('        <tr><td><strong>v2.13.4</strong></td><td>2026-12-11</td><td><strong>Créditos nos gráficos do Censo.</strong> Os PNG exportados pela página Censo Ed. Superior ganham a mesma faixa de rodapé dos da Evasão, com autor, versão e fonte (“Prof. David L. Azevedo | MAPA-GR Censo v… | Fonte: INEP — Portal de Dados Abertos”).</td></tr>',
+     '        <tr><td><strong>v2.13.4</strong></td><td>2026-12-11</td><td><strong>Credits on the Census charts.</strong> The PNGs exported by the Higher Education Census page get the same footer strip as the Dropout ones, with author, version and source (“Prof. David L. Azevedo | MAPA-GR Censo v… | Source: INEP — Open Data Portal”).</td></tr>'),
 ]
 
 
@@ -1586,7 +1588,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.13.3 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.3 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.13.4 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.4 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),

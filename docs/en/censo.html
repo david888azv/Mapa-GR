@@ -361,7 +361,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.13.3';
+const VERSION = '2.13.4';
 
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
@@ -1575,7 +1575,7 @@ function exportReport() {
 
     p('─'.repeat(66));
     p('Prof. David L. Azevedo | MAPA-GR Censo v' + VERSION);
-    p('Source: INEP — Open Data Portal');
+    p(CRED_FONTE);
     p('URL: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos');
     p('─'.repeat(66));
 
@@ -1656,6 +1656,9 @@ function exportPNGs() {
     conta(); bGerar.focus();
 }
 
+// fonte nos créditos do relatório TXT e da faixa dos PNG (v2.13.4)
+const CRED_FONTE = 'Source: INEP — Open Data Portal';
+
 async function gerarPNGs(selecionados) {
     // v2.11.4: gráficos de abas ocultas (display:none) têm tamanho 0 e toBlob devolve null
     // ("createObjectURL ... Overload resolution failed"). Cada aba é mostrada por um instante para o
@@ -1686,8 +1689,14 @@ async function gerarPNGs(selecionados) {
         }
         let blob = null;
         if (cv.width && cv.height) {
-            const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height;   // fundo branco
+            // fundo branco e, embaixo, faixa com autoria e fonte (v2.13.4, a mesma da Evasão),
+            // na escala do canvas (que já inclui o devicePixelRatio)
+            const k = cv.width / (cv.clientWidth || cv.width), faixa = Math.round(22 * k);
+            const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height + faixa;
             const cx = tmp.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, tmp.width, tmp.height); cx.drawImage(cv, 0, 0);
+            cx.fillStyle = '#E0E4E8'; cx.fillRect(0, cv.height, tmp.width, Math.max(1, Math.round(k)));
+            cx.fillStyle = '#555'; cx.font = Math.round(11 * k) + 'px "Segoe UI", Arial, sans-serif'; cx.textBaseline = 'middle';
+            cx.fillText('Prof. David L. Azevedo | MAPA-GR Censo v' + VERSION + ' | ' + CRED_FONTE, Math.round(8 * k), cv.height + faixa / 2, tmp.width - Math.round(16 * k));
             blob = await blobDe(tmp);
         }
         if (ch) ch.options.animation = anim;
