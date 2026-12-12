@@ -1439,17 +1439,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.13.2 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.13.2 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.13.3 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.13.3 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.13.2</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.13.2</h1>"),
-    ("<div>v2.13.2 — Dezembro 2026</div>", "<div>v2.13.2 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.13.3</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.13.3</h1>"),
+    ("<div>v2.13.3 — Dezembro 2026</div>", "<div>v2.13.3 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1483,6 +1483,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.13.1</strong></td><td>2026-12-11</td><td><strong>Note on standard duration.</strong> The dropout methodology window (sidebar 🚪 button) explains that the duration INEP records is usually one year longer than the programme’s usual length (Physics: 5 years; Law and Civil Engineering: 6; Medicine: 7), which gives the class one extra year in the measurement at the end of standard duration. Example: Physics, 2016 class: expected graduation at the end of 2019, INEP’s end of standard duration in 2020.</td></tr>'),
     ('        <tr><td><strong>v2.13.2</strong></td><td>2026-12-11</td><td><strong>Correção: erro ao abrir a Evasão depois da atualização.</strong> Quem já tinha aberto a página na v2.12 podia ver “Erro ao carregar dados/evasao.json”: o navegador entregava o arquivo de dados guardado da versão anterior, em outro formato. Agora a página pede os dados com a versão no endereço (cada versão nova baixa os seus) e, se mesmo assim chegar um arquivo antigo, baixa de novo sem cache.</td></tr>',
      '        <tr><td><strong>v2.13.2</strong></td><td>2026-12-11</td><td><strong>Fix: error when opening Dropout after the update.</strong> Users who had opened the page in v2.12 could see “Error loading dados/evasao.json”: the browser served the stored data file of the previous version, in another format. The page now requests the data with the version in the address (each new version downloads its own) and, if an old file still arrives, downloads it again without cache.</td></tr>'),
+    ('        <tr><td><strong>v2.13.3</strong></td><td>2026-12-11</td><td><strong>Créditos nas exportações da Evasão.</strong> O relatório TXT, o CSV e os gráficos PNG da página de Evasão passam a levar a autoria e a fonte, como os do painel, das Estatísticas e do Censo: rodapé “Prof. David L. Azevedo | MAPA-GR v…”, fonte do INEP e portal no TXT; duas linhas de cabeçalho (#) no CSV; e uma faixa de rodapé com autor, versão e fonte em cada PNG.</td></tr>',
+     '        <tr><td><strong>v2.13.3</strong></td><td>2026-12-11</td><td><strong>Credits in the Dropout exports.</strong> The TXT report, the CSV and the PNG charts of the Dropout page now carry the authorship and the source, like those of the dashboard, Statistics and Census: a “Prof. David L. Azevedo | MAPA-GR v…” footer, INEP source and portal in the TXT; two header lines (#) in the CSV; and a footer strip with author, version and source in each PNG.</td></tr>'),
 ]
 
 
@@ -1584,7 +1586,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.13.2 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.2 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.13.3 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.3 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),
@@ -1616,6 +1618,8 @@ EVASAO = [
     ("    ressPrazo: '<b>Fim do prazo parcial:</b> {p} dos ingressantes estão em cursos cujo prazo termina depois de {r}; eles ficam de fora dessa taxa, que passa a refletir sobretudo os cursos mais curtos.',", "    ressPrazo: '<b>Partial end of standard duration:</b> {p} of the entrants are in programmes whose standard duration ends after {r}; they are left out of that rate, which then mostly reflects the shorter programmes.',"),
     ("    ressPand: '<b>Pandemia:</b> a trajetória atravessou 2020 e 2021 (ensino remoto emergencial); compare com cuidado com as turmas anteriores.',", "    ressPand: '<b>Pandemic:</b> the trajectory went through 2020 and 2021 (emergency remote teaching); compare with earlier classes with care.',"),
     ("    entendi: 'Entendi',", "    entendi: 'Got it',"),
+    ("    credFonte: 'Fonte: INEP — Indicadores de Trajetória da Educação Superior',", "    credFonte: 'Source: INEP — Higher Education Trajectory Indicators',"),
+    ("    credCsv: 'Evasão por curso',", "    credCsv: 'Dropout by programme',"),
     ("    mPrazo: 'no fim do prazo do curso',", "    mPrazo: 'at the end of standard duration',"),
     ("    mAno1: 'no fim do 1º ano',", "    mAno1: 'at the end of the 1st year',"),
     ("    resumo: 'Resumo do recorte',", "    resumo: 'Summary of the selection',"),

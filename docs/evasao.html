@@ -361,13 +361,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Carregando...</span>
-    <span id="statusRight">MAPA-GR v2.13.2 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.13.3 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.13.2';
+const VERSION = '2.13.3';
 const LOC = 'pt-BR';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -403,6 +403,8 @@ const T = {
     ressPrazo: '<b>Fim do prazo parcial:</b> {p} dos ingressantes estão em cursos cujo prazo termina depois de {r}; eles ficam de fora dessa taxa, que passa a refletir sobretudo os cursos mais curtos.',
     ressPand: '<b>Pandemia:</b> a trajetória atravessou 2020 e 2021 (ensino remoto emergencial); compare com cuidado com as turmas anteriores.',
     entendi: 'Entendi',
+    credFonte: 'Fonte: INEP — Indicadores de Trajetória da Educação Superior',
+    credCsv: 'Evasão por curso',
     resumo: 'Resumo do recorte',
     trajetoria: 'Trajetória da turma: desistência, conclusão e quem ainda está no curso',
     porGA: 'Desistência por grande área',
@@ -889,7 +891,9 @@ function exportCSV() {
     if (!SEL.length) return;
     const n = x => x == null ? '' : String(+(100 * x).toFixed(2)).replace('.', ',');
     const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-    const linhas = [T.csvCab];
+    // autoria e fonte no topo, como o CSV do painel e o das Estatísticas (v2.13.3)
+    const linhas = ['# MAPA-GR v' + VERSION + ' — ' + T.credCsv + ' — ' + new Date().toLocaleString(LOC),
+        '# Prof. David L. Azevedo | ' + T.credFonte, T.csvCab];
     SEL.map(linhaCurso).forEach(c => linhas.push([c.cc, q(c.sg), q(c.ie), q(c.nome), q(c.area), q(c.ga), c.uf, q(c.reg), q(c.cat), q(c.grau), q(c.mod),
         nomeTurma(), c.ing, c.k[1], c.k[2], c.k[3], n(c.d1), n(c.dp), n(c.df), n(c.cf), c.cpcf ?? '',
         c.cpc == null ? '' : String(c.cpc).replace('.', ','), c.cpcano ?? ''].join(';')));
@@ -923,6 +927,9 @@ function exportReport() {
     bloco(T.porGA, agrupa('ga'));
     bloco(txt(T.tituloRec, { g: tipo.options[tipo.selectedIndex].text.toLowerCase() }), agrupa(tipo.value));
     L.push(T.leitura);
+    // rodapé de autoria e fonte, o mesmo dos relatórios do painel, das Estatísticas e do Censo (v2.13.3)
+    L.push('', '─'.repeat(70), 'Prof. David L. Azevedo | MAPA-GR v' + VERSION, T.credFonte,
+        'Portal: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos', '─'.repeat(70));
     baixar('mapa-gr-evasao-' + carimbo() + '.txt', L.join('\n'), 'text/plain;charset=utf-8');
     toast(T.txtOk);
 }
@@ -931,8 +938,13 @@ function exportPNGs() {
     const cvs = aba ? [...aba.querySelectorAll('canvas')].filter(c => _charts[c.id]) : [];
     if (!cvs.length) { toast(T.nenhumGrafico); return; }
     cvs.forEach((cv, i) => {
-        const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height;
+        // faixa de rodapé com autoria e fonte (v2.13.3), na escala do canvas (que já inclui o devicePixelRatio)
+        const k = cv.width / (cv.clientWidth || cv.width), faixa = Math.round(22 * k);
+        const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height + faixa;
         const g = tmp.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, tmp.width, tmp.height); g.drawImage(cv, 0, 0);
+        g.fillStyle = '#E0E4E8'; g.fillRect(0, cv.height, tmp.width, Math.max(1, Math.round(k)));
+        g.fillStyle = '#555'; g.font = Math.round(11 * k) + 'px "Segoe UI", Arial, sans-serif'; g.textBaseline = 'middle';
+        g.fillText('Prof. David L. Azevedo | MAPA-GR v' + VERSION + ' | ' + T.credFonte, Math.round(8 * k), cv.height + faixa / 2, tmp.width - Math.round(16 * k));
         setTimeout(() => { const a = document.createElement('a'); a.href = tmp.toDataURL('image/png');
             a.download = 'mapa-gr-evasao-' + String(i + 1).padStart(2, '0') + '-' + cv.id + '.png'; a.click(); }, 300 * i);
     });
