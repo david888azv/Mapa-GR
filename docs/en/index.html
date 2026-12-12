@@ -260,7 +260,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.13.5</div>
+        <div id="headerVersion">v2.14.0</div>
     </div>
 </div>
 
@@ -402,7 +402,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.13.5 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.14.0 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -416,7 +416,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.13.5';
+const VERSION = '2.14.0';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1429,7 +1429,7 @@ function mostrarMetodoEvasao() {
             <li>Choose the <b>Point of measurement</b>: end of 1st year, end of standard duration or end of follow-up.</li>
             <li>Set the subset: <b>Broad field</b> or <b>Assessment area</b>, <b>Degree type</b>, <b>Delivery mode</b>, <b>Region</b>, <b>State</b>, <b>Institution type</b> and, if you wish, the <b>institution acronym</b>.</li>
             <li>Adjust the <b>Minimum entrants</b> (default: 20) and click <b>Update statistics</b>.</li>
-            <li>Read the results in the <b>Overview</b>, <b>By breakdown</b>, <b>Dropout × CPC</b> and <b>Programmes</b> tabs, and export as CSV, TXT or PNG.</li>
+            <li>Read the results in the <b>Overview</b>, <b>By breakdown</b>, <b>Dropout × CPC</b>, <b>Programmes</b> and <b>Lowest dropout</b> tabs, and export as CSV, TXT or PNG.</li>
         </ol>
         <div style="text-align:center;margin-top:18px;"><button type="button" onclick="fecharMetodoEvasao(true)" style="background:#B71C4A;color:#fff;border:none;padding:11px 40px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">OK, open the Dropout panel</button></div>
     </div>`;

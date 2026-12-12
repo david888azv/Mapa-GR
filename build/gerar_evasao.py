@@ -53,7 +53,7 @@ TRAJ_PADRAO = os.path.join(BASE, '..', 'indicadores_fluxo_inep', 'trajetoria')
 # turma de ingresso -> último ano de acompanhamento da edição do INEP
 COORTES = {2010: 2019, 2011: 2020, 2012: 2021, 2013: 2022, 2014: 2023, 2015: 2024,
            2016: 2025, 2017: 2025, 2018: 2025, 2019: 2025, 2020: 2025, 2021: 2025}
-VERSAO = '2.13.0'
+VERSAO = '2.14.0'
 ORDEM_GA = ['exatas', 'biologicas', 'engenharias', 'saude', 'agrarias',
             'sociais', 'humanas', 'letras', 'tecnologos']
 FONTE_URL = ('https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/'
@@ -116,6 +116,11 @@ def le_coorte(pasta, coorte, ano_ref):
           % (len(fim), fim.QT_INGRESSANTE.sum(), max(difs)))
     fim = fim.join(ano1[['CONCLUINTE_AC', 'DESISTENCIA_AC', 'FALECIDO_AC']], rsuffix='_1')
     fim = fim.join(prazo[['CONCLUINTE_AC', 'DESISTENCIA_AC', 'FALECIDO_AC']], rsuffix='_P')
+    # concluintes que se formaram até a METADE do prazo (só cursos com prazo de 5 anos
+    # ou mais), para a marca de formatura precoce da aba Menor evasão (v2.14.0)
+    cedo = df[(df.NU_PRAZO_INTEGRALIZACAO >= 5) &
+              (2 * (df.NU_ANO_REFERENCIA - df.NU_ANO_INGRESSO + 1) <= df.NU_PRAZO_INTEGRALIZACAO)]
+    fim['CONC_CEDO'] = cedo.groupby('CO_CURSO').QT_CONCLUINTE.sum().reindex(fim.index).fillna(0)
     return fim
 
 
@@ -185,6 +190,17 @@ def main():
         t['perm_fim'] = round((v[0] - v[1] - v[2] - v[3]) / v[0], 4)
         t['fora_prazo'] = round(1 - v[10] / v[0], 4)
 
+    # formatura precoce (v2.14.0): nas turmas de 2010 a 2017 somadas, mais da metade dos
+    # concluintes (30 ou mais) se formou até a metade do prazo. É o padrão dos cursos de
+    # segundo ciclo, em que o aluno entra já com um bacharelado interdisciplinar
+    cedo = []
+    for cc in todos:
+        rs = [tab[co].loc[cc] for co in range(2010, 2018) if cc in tab[co].index]
+        conc = sum(r.CONCLUINTE_AC for r in rs)
+        if conc >= 30 and 2 * sum(r.CONC_CEDO for r in rs) > conc:
+            cedo.append(cc)
+    print('  formatura precoce: %d cursos' % len(cedo))
+
     gerado = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     saida = {
         'versao': VERSAO,
@@ -207,6 +223,7 @@ def main():
         'mod': {'1': 'Presencial', '2': 'A distância'},
         'ga': ORDEM_GA,
         'ar': tabelas['ar'], 'ie': tabelas['ie'], 'ct': tabelas['ct'], 'nome': tabelas['nome'],
+        'cedo': cedo,        # códigos e-MEC com formatura precoce (aba Menor evasão)
         'cursos': linhas,
     }
     destino = os.path.join(DADOS, 'evasao.json')

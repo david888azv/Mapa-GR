@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAPA-GR v2.13.5 — Documentação e Fontes de Dados</title>
+<title>MAPA-GR v2.14.0 — Documentação e Fontes de Dados</title>
 <meta name="description" content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES (CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
@@ -86,13 +86,13 @@ a{color:#2563EB;}
 <div class="header">
     <div class="left">
         <a class="brand" href="https://daciencia.org" target="_blank" rel="noopener" title="DA ciência — daciencia.org"><img src="mark-da-ciencia.png" alt="DA ciência" width="232" height="233"></a>
-        <h1><em>MAPA-GR</em> — Documentação v2.13.5</h1>
+        <h1><em>MAPA-GR</em> — Documentação v2.14.0</h1>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
         <div class="meta">
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/help-doc.html" hreflang="en" lang="en">EN</a></div>
             <div>Prof. David L. Azevedo</div>
-            <div>v2.13.5 — Dezembro 2026</div>
+            <div>v2.14.0 — Dezembro 2026</div>
         </div>
         <button onclick="window.close(); if(!window.closed) window.location.href='index.html';"
             style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3);"
@@ -503,7 +503,7 @@ a{color:#2563EB;}
         <tr><td><strong>2021</strong></td><td>2025 (5)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2021-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2021-2025.zip</a></td><td>33.862</td><td>25.785</td><td>82,7 %</td></tr>
     </table>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Taxas.</strong> Taxa de desistência acumulada (TDA) = desistentes / (ingressantes − falecidos); a de conclusão (TCA) é a mesma conta com os concluintes; o que sobra são os que ainda estão matriculados. A página mostra três momentos: o fim do 1º ano, o fim do prazo de integralização do curso e o fim do acompanhamento da turma. Quando o prazo do curso termina depois do fim do acompanhamento (comum nas turmas recentes), o curso fica de fora da taxa no prazo. Ao somar cursos (por área, UF, rede etc.), somam-se as contagens e a taxa é recalculada, como o INEP faz; conferido na geração: a conta reproduz, curso a curso, a TDA e a TCA publicadas.</p>
-    <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Cuidados de leitura.</strong> (1) No recorte por curso, quem <strong>troca de curso</strong>, mesmo dentro da mesma instituição, conta como desistente (metodologia do INEP): a taxa mede a saída do curso, não do ensino superior. (2) Ficam de fora os cursos que nunca fizeram Enade, porque não estão no MAPA-GR (de 8 % a 17 % dos ingressantes, conforme a turma). (3) Turmas pequenas dão taxas instáveis: por padrão a lista de cursos e a correlação com o CPC só usam cursos com pelo menos 20 ingressantes. (4) O CPC é o do ciclo mais recente do curso que tem CPC, medido durante ou depois da trajetória da turma: a relação com a evasão é correlação, não causa. Gerado por <code>build/gerar_evasao.py</code>.</p>
+    <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Cuidados de leitura.</strong> (1) No recorte por curso, quem <strong>troca de curso</strong>, mesmo dentro da mesma instituição, conta como desistente (metodologia do INEP): a taxa mede a saída do curso, não do ensino superior. (2) Ficam de fora os cursos que nunca fizeram Enade, porque não estão no MAPA-GR (de 8 % a 17 % dos ingressantes, conforme a turma). (3) Turmas pequenas dão taxas instáveis: por padrão a lista de cursos e a correlação com o CPC só usam cursos com pelo menos 20 ingressantes. (4) O CPC é o do ciclo mais recente do curso que tem CPC, medido durante ou depois da trajetória da turma: a relação com a evasão é correlação, não causa. (5) Na aba <strong>Menor evasão</strong> (v2.14.0), evasão baixa não prova qualidade: seleção na entrada, perfil dos alunos e forma de ingresso pesam. A marca ‡ indica os cursos com prazo de 5 anos ou mais em que, nas turmas de 2010 a 2017 somadas, mais da metade dos concluintes (30 ou mais) se formou até a metade do prazo. Gerado por <code>build/gerar_evasao.py</code>.</p>
 </div>
 </div>
 
@@ -597,6 +597,7 @@ a{color:#2563EB;}
         <tr><td><strong>v2.13.3</strong></td><td>2026-12-11</td><td><strong>Créditos nas exportações da Evasão.</strong> O relatório TXT, o CSV e os gráficos PNG da página de Evasão passam a levar a autoria e a fonte, como os do painel, das Estatísticas e do Censo: rodapé “Prof. David L. Azevedo | MAPA-GR v…”, fonte do INEP e portal no TXT; duas linhas de cabeçalho (#) no CSV; e uma faixa de rodapé com autor, versão e fonte em cada PNG.</td></tr>
         <tr><td><strong>v2.13.4</strong></td><td>2026-12-11</td><td><strong>Créditos nos gráficos do Censo.</strong> Os PNG exportados pela página Censo Ed. Superior ganham a mesma faixa de rodapé dos da Evasão, com autor, versão e fonte (“Prof. David L. Azevedo | MAPA-GR Censo v… | Fonte: INEP — Portal de Dados Abertos”).</td></tr>
         <tr><td><strong>v2.13.5</strong></td><td>2026-12-11</td><td><strong>Números dos eixos do Censo no formato brasileiro.</strong> Os eixos e rótulos dos gráficos da página Censo Ed. Superior seguiam o idioma do navegador e podiam mostrar 9,000,000 na página em português; agora mostram 9.000.000 (na página em inglês, 9,000,000).</td></tr>
+        <tr><td><strong>v2.14.0</strong></td><td>2026-12-12</td><td><strong>Evasão: aba “Menor evasão”.</strong> A página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a> ganha uma aba com as áreas e os cursos em que menos alunos desistem: ranking por área de avaliação ou por nome do curso, os 3 primeiros cursos de cada grande área e a lista de cursos, com CSV próprio. Por padrão soma as turmas de 2013 a 2017, porque a taxa de uma turma só oscila muito, e só lista cursos com pelo menos 100 ingressantes e no máximo 10 % deles ainda matriculados. Duas marcas pedem cuidado na leitura: ‡ formatura precoce (mais da metade dos concluintes até a metade do prazo, sinal de aluno que entra com estudos já feitos) e † turma com 30 ou mais ingressantes e nenhum desistente.</td></tr>
         <tr><td><strong>v2.11.6</strong></td><td>2026-12-04</td><td><strong>Siglas maiores.</strong> As siglas das UFs nos gráficos de barras por UF voltam ao tamanho padrão (12 px); só giram quando falta espaço.</td></tr>
         <tr><td><strong>v2.11.5</strong></td><td>2026-12-04</td><td><strong>Rótulos das UFs.</strong> Os gráficos de barras por UF (Painel, Estatísticas e Censo) passam a mostrar a sigla de <strong>todos</strong> os estados; antes o Chart.js pulava rótulos quando o espaço era curto (no Nordeste, só PE, BA, RN, PI e AL apareciam). Com muitas UFs, as siglas giram em vez de sumir.</td></tr>
         <tr><td><strong>v2.11.4</strong></td><td>2026-12-03</td><td><strong>Censo no celular.</strong> O menu de filtros passa a fechar sozinho ao tocar em “Atualizar Estatísticas” (antes cobria o botão ☰ e os resultados). O botão “Gráficos PNG” agora salva os gráficos de <strong>todas</strong> as abas (antes, os das abas fechadas falhavam e só os da aba aberta eram salvos); cada arquivo leva o nome do gráfico.</td></tr>
@@ -726,7 +727,7 @@ a{color:#2563EB;}
 </div>
 
 <div class="contact">
-    <strong>MAPA-GR</strong> v2.13.5 | Prof. David L. Azevedo |
+    <strong>MAPA-GR</strong> v2.14.0 | Prof. David L. Azevedo |
     <a href="mailto:contato@daciencia.org">contato@daciencia.org</a> |
     <a href="https://daciencia.org" target="_blank" rel="noopener">daciencia.org</a>
 </div>
