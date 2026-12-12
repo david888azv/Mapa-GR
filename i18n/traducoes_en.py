@@ -1440,17 +1440,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.14.0 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.14.0 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.14.1 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.14.1 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.14.0</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.14.0</h1>"),
-    ("<div>v2.14.0 — Dezembro 2026</div>", "<div>v2.14.0 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.14.1</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.14.1</h1>"),
+    ("<div>v2.14.1 — Dezembro 2026</div>", "<div>v2.14.1 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1492,6 +1492,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.13.5</strong></td><td>2026-12-11</td><td><strong>Census axis numbers in the page language.</strong> The axes and labels of the Higher Education Census charts followed the browser language and could show 9.000.000 on the English page; they now show 9,000,000 (on the Portuguese page, 9.000.000).</td></tr>'),
     ('        <tr><td><strong>v2.14.0</strong></td><td>2026-12-12</td><td><strong>Evasão: aba “Menor evasão”.</strong> A página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a> ganha uma aba com as áreas e os cursos em que menos alunos desistem: ranking por área de avaliação ou por nome do curso, os 3 primeiros cursos de cada grande área e a lista de cursos, com CSV próprio. Por padrão soma as turmas de 2013 a 2017, porque a taxa de uma turma só oscila muito, e só lista cursos com pelo menos 100 ingressantes e no máximo 10 % deles ainda matriculados. Duas marcas pedem cuidado na leitura: ‡ formatura precoce (mais da metade dos concluintes até a metade do prazo, sinal de aluno que entra com estudos já feitos) e † turma com 30 ou mais ingressantes e nenhum desistente.</td></tr>',
      '        <tr><td><strong>v2.14.0</strong></td><td>2026-12-12</td><td><strong>Dropout: “Lowest dropout” tab.</strong> The <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a> page gets a tab with the areas and programmes where the fewest students drop out: ranking by assessment area or by programme name, the top 3 programmes of each broad field and the list of programmes, with its own CSV. By default it adds up the 2013 to 2017 entering classes, because the rate of a single class fluctuates a lot, and only lists programmes with at least 100 entrants and at most 10% of them still enrolled. Two marks call for careful reading: ‡ early graduation (more than half of the graduates by the midpoint of the standard duration, a sign of students who enter with previous studies) and † a class with 30 or more entrants and no dropouts.</td></tr>'),
+    ('        <tr><td><strong>v2.14.1</strong></td><td>2026-12-12</td><td><strong>Menor evasão: marca § de entrada indireta.</strong> Na aba “Menor evasão”, a marca § mostra os cursos em que metade ou mais dos ingressantes da turma não consta como ingressante do curso no Censo do ano de entrada: em geral chegaram depois de um ciclo comum (Área Básica de Ingresso) ou por outro código. Quem saiu antes disso não é contado pelo INEP, e a evasão parece menor do que é. Uma caixa permite ocultar esses cursos, e o CSV ganha a coluna <code>entrada_indireta</code>. As taxas não mudam.</td></tr>',
+     '        <tr><td><strong>v2.14.1</strong></td><td>2026-12-12</td><td><strong>Lowest dropout: § mark for indirect entry.</strong> In the “Lowest dropout” tab, the § mark shows the programmes in which half or more of the entrants in the class are not recorded as entrants of the programme in the Census of their entry year: most arrived after a common first cycle (Área Básica de Ingresso) or under another code. INEP does not count those who left before that, so dropout looks lower than it is. A checkbox hides these programmes, and the CSV gets the <code>entrada_indireta</code> column. The rates do not change.</td></tr>'),
 ]
 
 
@@ -1593,7 +1595,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.14.0 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.14.0 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.14.1 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.14.1 &#8212; INEP dropout | Prof."),
     # ------------------------------------------- aba Menor evasao (v2.14.0)
     ("    mnGrupos: 'Menor desistência por {g}',",
      "    mnGrupos: 'Lowest dropout by {g}',"),
@@ -1623,6 +1625,8 @@ EVASAO = [
      "    mnCedoT: 'Early graduation: more than half of the graduates finished by the midpoint of the standard duration',"),
     ("    mnZeroT: 'Turma com 30 ou mais ingressantes e nenhum desistente',",
      "    mnZeroT: 'Class with 30 or more entrants and no dropouts',"),
+    ("    mnIndT: 'Entrada indireta: metade ou mais dos ingressantes não entrou diretamente no curso; a evasão parece menor do que é',",
+     "    mnIndT: 'Indirect entry: half or more of the entrants did not enter the programme directly; dropout looks lower than it is',"),
     ("    mnCsv: 'Menor evasão',",
      "    mnCsv: 'Lowest dropout',"),
     ('data-sec="sec-menor">Menor evas&#227;o</div>',
@@ -1649,10 +1653,12 @@ EVASAO = [
      'Hide Medicine from the programme lists</label>'),
     ('Ocultar cursos com formatura precoce (&#8225;)</label>',
      'Hide programmes with early graduation (&#8225;)</label>'),
+    ('Ocultar cursos com entrada indireta (&#167;)</label>',
+     'Hide programmes with indirect entry (&#167;)</label>'),
     ('Esta aba tem turmas e m&#237;nimos pr&#243;prios e mede sempre no fim do acompanhamento. Os demais filtros do menu (&#225;rea, grau, modalidade, regi&#227;o, UF, categoria e sigla) valem aqui. As turmas de 2018 a 2021 ficam de fora: parte dos alunos ainda est&#225; matriculada, e a evas&#227;o parece menor do que ser&#225;.</p>',
      'This tab has its own classes and minimums and always measures at the end of follow-up. The other filters in the menu (field, area, degree, mode, region, state, institution type and acronym) apply here. The 2018 to 2021 classes are left out: some of their students are still enrolled, so dropout looks lower than it will be.</p>'),
-    ('<strong>Evas&#227;o baixa n&#227;o &#233; prova de qualidade.</strong> Sele&#231;&#227;o na entrada, perfil dos alunos e forma de ingresso pesam muito. <strong>&#8225;</strong> Formatura precoce: mais da metade dos concluintes se formou at&#233; a metade do prazo do curso, sinal de que muitos entram com estudos j&#225; feitos (segundo ciclo depois de um bacharelado interdisciplinar, segunda habilita&#231;&#227;o, aproveitamento de cr&#233;ditos). <strong>&#8224;</strong> Ao menos uma das turmas, com 30 ou mais ingressantes, n&#227;o registra nenhum desistente: &#233; raro, e vale conferir o registro com a institui&#231;&#227;o.</div>',
-     '<strong>Low dropout is no proof of quality.</strong> Entrance selection, student profile and form of admission weigh heavily. <strong>&#8225;</strong> Early graduation: more than half of the graduates finished by the midpoint of the standard duration, a sign that many enter with previous studies (second cycle after an interdisciplinary bachelor, second qualification, credit transfer). <strong>&#8224;</strong> At least one of the classes, with 30 or more entrants, records no dropouts: this is rare, and the record is worth checking with the institution.</div>'),
+    ('<strong>Evas&#227;o baixa n&#227;o &#233; prova de qualidade.</strong> Sele&#231;&#227;o na entrada, perfil dos alunos e forma de ingresso pesam muito. <strong>&#8225;</strong> Formatura precoce: mais da metade dos concluintes se formou at&#233; a metade do prazo do curso, sinal de que muitos entram com estudos j&#225; feitos (segundo ciclo depois de um bacharelado interdisciplinar, segunda habilita&#231;&#227;o, aproveitamento de cr&#233;ditos). <strong>&#8224;</strong> Ao menos uma das turmas, com 30 ou mais ingressantes, n&#227;o registra nenhum desistente: &#233; raro, e vale conferir o registro com a institui&#231;&#227;o. <strong>&#167;</strong> Entrada indireta: metade ou mais dos ingressantes da turma n&#227;o consta como ingressante do curso no Censo do ano de entrada. Em geral chegaram depois de um ciclo comum (&#193;rea B&#225;sica de Ingresso) ou por outro c&#243;digo de curso. Quem saiu antes disso n&#227;o &#233; contado, e a evas&#227;o do curso parece menor do que &#233;.</div>',
+     '<strong>Low dropout is no proof of quality.</strong> Entrance selection, student profile and form of admission weigh heavily. <strong>&#8225;</strong> Early graduation: more than half of the graduates finished by the midpoint of the standard duration, a sign that many enter with previous studies (second cycle after an interdisciplinary bachelor, second qualification, credit transfer). <strong>&#8224;</strong> At least one of the classes, with 30 or more entrants, records no dropouts: this is rare, and the record is worth checking with the institution. <strong>&#167;</strong> Indirect entry: half or more of the entrants in the class are not recorded as entrants of the programme in the Census of their entry year. Most arrived after a common first cycle (&#193;rea B&#225;sica de Ingresso) or under another programme code. Those who left before that are not counted, so dropout looks lower than it is.</div>'),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),

@@ -377,9 +377,10 @@ table.data-table th.ord:hover{background:var(--censo2);}
                         <label>M&#225;x. ainda matriculados (%): <input type="number" id="mnPerm" value="10" min="0" max="100" step="1" onchange="renderMenor()"></label>
                         <label><input type="checkbox" id="mnMed" checked onchange="renderMenor()"> Ocultar Medicina nas listas de cursos</label>
                         <label><input type="checkbox" id="mnCedo" onchange="renderMenor()"> Ocultar cursos com formatura precoce (&#8225;)</label>
+                        <label><input type="checkbox" id="mnInd" onchange="renderMenor()"> Ocultar cursos com entrada indireta (&#167;)</label>
                     </div>
                     <p class="nota">Esta aba tem turmas e m&#237;nimos pr&#243;prios e mede sempre no fim do acompanhamento. Os demais filtros do menu (&#225;rea, grau, modalidade, regi&#227;o, UF, categoria e sigla) valem aqui. As turmas de 2018 a 2021 ficam de fora: parte dos alunos ainda est&#225; matriculada, e a evas&#227;o parece menor do que ser&#225;.</p>
-                    <div class="aviso" style="margin-top:8px;"><strong>Evas&#227;o baixa n&#227;o &#233; prova de qualidade.</strong> Sele&#231;&#227;o na entrada, perfil dos alunos e forma de ingresso pesam muito. <strong>&#8225;</strong> Formatura precoce: mais da metade dos concluintes se formou at&#233; a metade do prazo do curso, sinal de que muitos entram com estudos j&#225; feitos (segundo ciclo depois de um bacharelado interdisciplinar, segunda habilita&#231;&#227;o, aproveitamento de cr&#233;ditos). <strong>&#8224;</strong> Ao menos uma das turmas, com 30 ou mais ingressantes, n&#227;o registra nenhum desistente: &#233; raro, e vale conferir o registro com a institui&#231;&#227;o.</div>
+                    <div class="aviso" style="margin-top:8px;"><strong>Evas&#227;o baixa n&#227;o &#233; prova de qualidade.</strong> Sele&#231;&#227;o na entrada, perfil dos alunos e forma de ingresso pesam muito. <strong>&#8225;</strong> Formatura precoce: mais da metade dos concluintes se formou at&#233; a metade do prazo do curso, sinal de que muitos entram com estudos j&#225; feitos (segundo ciclo depois de um bacharelado interdisciplinar, segunda habilita&#231;&#227;o, aproveitamento de cr&#233;ditos). <strong>&#8224;</strong> Ao menos uma das turmas, com 30 ou mais ingressantes, n&#227;o registra nenhum desistente: &#233; raro, e vale conferir o registro com a institui&#231;&#227;o. <strong>&#167;</strong> Entrada indireta: metade ou mais dos ingressantes da turma n&#227;o consta como ingressante do curso no Censo do ano de entrada. Em geral chegaram depois de um ciclo comum (&#193;rea B&#225;sica de Ingresso) ou por outro c&#243;digo de curso. Quem saiu antes disso n&#227;o &#233; contado, e a evas&#227;o do curso parece menor do que &#233;.</div>
                 </div>
                 <div id="menorCorpo"></div>
             </div>
@@ -389,13 +390,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Carregando...</span>
-    <span id="statusRight">MAPA-GR v2.14.0 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.14.1 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.14.0';
+const VERSION = '2.14.1';
 const LOC = 'pt-BR';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -474,8 +475,9 @@ const T = {
     mnMarcas: 'Marcas',
     mnCedoT: 'Formatura precoce: mais da metade dos concluintes se formou até a metade do prazo',
     mnZeroT: 'Turma com 30 ou mais ingressantes e nenhum desistente',
+    mnIndT: 'Entrada indireta: metade ou mais dos ingressantes não entrou diretamente no curso; a evasão parece menor do que é',
     mnCsv: 'Menor evasão',
-    mnCsvCab: 'posicao;cod_curso_emec;sigla_ies;ies;curso;area_avaliacao;grande_area;uf;regiao;categoria;grau;modalidade;turmas;ingressantes;concluintes_final;desistentes_final;falecidos_final;tda_final_pct;tca_final_pct;ainda_matriculados_pct;formatura_precoce;turma_sem_desistente',
+    mnCsvCab: 'posicao;cod_curso_emec;sigla_ies;ies;curso;area_avaliacao;grande_area;uf;regiao;categoria;grau;modalidade;turmas;ingressantes;concluintes_final;desistentes_final;falecidos_final;tda_final_pct;tca_final_pct;ainda_matriculados_pct;formatura_precoce;turma_sem_desistente;entrada_indireta',
     nenhumGrafico: 'Nenhum gráfico nesta aba',
     pngOk: 'gráficos exportados',
     csvOk: 'CSV exportado',
@@ -938,7 +940,8 @@ function menorNum(id, pad, min) {
     return isFinite(v) ? Math.max(min, v) : pad;
 }
 function menorMarcas(c) {
-    return (c.cedo ? '<span title="' + T.mnCedoT + '">‡</span>' : '') + (c.zero ? '<span title="' + T.mnZeroT + '">†</span>' : '');
+    return (c.cedo ? '<span title="' + T.mnCedoT + '">‡</span>' : '') + (c.zero ? '<span title="' + T.mnZeroT + '">†</span>' : '') +
+        (c.ind ? '<span title="' + T.mnIndT + '">§</span>' : '');
 }
 function menorTabela(ls, comGA) {
     let h = '<div class="tab-wrap"><table class="data-table"><thead><tr>' + (comGA ? '<th>' + T.grandeArea + '</th>' : '') + '<th class="num">#</th>' +
@@ -966,6 +969,8 @@ async function renderMenor() {
     const sel = filtrar(ts);
     if (!sel.length) { corpo.innerHTML = '<div class="card"><p>' + T.semCursos + '</p></div>'; return; }
     if (!CEDO) CEDO = new Set(D.cedo);
+    // entrada indireta (v2.14.1): a lista depende das turmas somadas
+    const IND = new Set((D.indireta || {})[document.getElementById('mnTurmas').value] || []);
 
     // grupos: área de avaliação ou nome do curso
     const porNome = _menorGrupo === 'nome', m = new Map();
@@ -977,7 +982,8 @@ async function renderMenor() {
 
     // cursos: mínimo de ingressantes e trajetória praticamente encerrada
     const mc = menorNum('mnCurso', 100, 1), mp = menorNum('mnPerm', 10, 0) / 100;
-    const semMed = document.getElementById('mnMed').checked, semCedo = document.getElementById('mnCedo').checked;
+    const semMed = document.getElementById('mnMed').checked, semCedo = document.getElementById('mnCedo').checked,
+        semInd = document.getElementById('mnInd').checked;
     sel.forEach(o => {
         if (o.k[0] < mc) return;
         const t = taxas(o.k).fim;
@@ -985,7 +991,9 @@ async function renderMenor() {
         if (semMed && D.ar[o.r[2]] === 'MEDICINA') return;
         const cedo = CEDO.has(o.r[0]);
         if (semCedo && cedo) return;
-        MENOR.push(Object.assign(linhaCurso(o), { per: Math.max(0, t.per), cedo, gi: o.r[1],
+        const ind = IND.has(o.r[0]);
+        if (semInd && ind) return;
+        MENOR.push(Object.assign(linhaCurso(o), { per: Math.max(0, t.per), cedo, ind, gi: o.r[1],
             zero: ts.some(a => { const k = K[a][o.i]; return k && k[0] >= 30 && k[2] === 0; }) }));
     });
     MENOR.sort((a, b) => a.df - b.df || b.ing - a.ing);
@@ -1028,7 +1036,7 @@ function exportMenorCSV() {
         '# Prof. David L. Azevedo | ' + T.credFonte, T.mnCsvCab];
     const ts = document.getElementById('mnTurmas').value;
     MENOR.forEach(c => linhas.push([c.pos, c.cc, q(c.sg), q(c.ie), q(c.nome), q(c.area), q(c.ga), c.uf, q(c.reg), q(c.cat), q(c.grau), q(c.mod),
-        ts, c.ing, c.k[1], c.k[2], c.k[3], n(c.df), n(c.cf), n(c.per), c.cedo ? 1 : 0, c.zero ? 1 : 0].join(';')));
+        ts, c.ing, c.k[1], c.k[2], c.k[3], n(c.df), n(c.cf), n(c.per), c.cedo ? 1 : 0, c.zero ? 1 : 0, c.ind ? 1 : 0].join(';')));
     baixar('mapa-gr-menor-evasao-' + carimbo() + '.csv', '\ufeff' + linhas.join('\n'), 'text/csv;charset=utf-8');
     toast(T.csvOk);
 }

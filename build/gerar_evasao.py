@@ -50,10 +50,14 @@ import pandas as pd
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(BASE, 'docs', 'dados')
 TRAJ_PADRAO = os.path.join(BASE, '..', 'indicadores_fluxo_inep', 'trajetoria')
+# microdados do Censo (cadastro de cursos) das turmas usadas na aba Menor evasão
+CENSO_PADRAO = os.path.join(BASE, '..', 'censo_sup', 'cache')
+# opções de turmas da aba Menor evasão (o <select id="mnTurmas"> de evasao.html)
+RECORTES_MENOR = ((2013, 2017), (2010, 2017), (2010, 2012), (2016, 2017))
 # turma de ingresso -> último ano de acompanhamento da edição do INEP
 COORTES = {2010: 2019, 2011: 2020, 2012: 2021, 2013: 2022, 2014: 2023, 2015: 2024,
            2016: 2025, 2017: 2025, 2018: 2025, 2019: 2025, 2020: 2025, 2021: 2025}
-VERSAO = '2.14.0'
+VERSAO = '2.14.1'
 ORDEM_GA = ['exatas', 'biologicas', 'engenharias', 'saude', 'agrarias',
             'sociais', 'humanas', 'letras', 'tecnologos']
 FONTE_URL = ('https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/'
@@ -124,9 +128,41 @@ def le_coorte(pasta, coorte, ano_ref):
     return fim
 
 
+def le_censo(pasta, ano):
+    """CO_CURSO -> ingressantes do curso no Censo daquele ano (QT_ING, soma dos polos)."""
+    nome = 'MICRODADOS_CADASTRO_CURSOS_%d.CSV' % ano
+    achados = glob.glob(os.path.join(pasta, '**', nome), recursive=True)
+    if not achados:
+        raise SystemExit('falta ' + nome + ' em ' + pasta + ' (zip em download.inep.gov.br/microdados/'
+                         'microdados_censo_da_educacao_superior_%d.zip)' % ano)
+    c = pd.read_csv(achados[0], sep=';', encoding='latin1', usecols=['CO_CURSO', 'QT_ING'], low_memory=False)
+    return c.groupby('CO_CURSO').QT_ING.sum()
+
+
+def entrada_indireta(tab, censo, ini, fim):
+    """Cursos em que metade ou mais dos ingressantes das turmas ini..fim não consta como
+    ingressante do curso no Censo do ano de entrada (v2.14.1).
+
+    O INEP tira da trajetória os vínculos em Área Básica de Ingresso (ABI) e põe o aluno
+    no curso de destino com a data de entrada original: quem saiu no ciclo comum não é
+    contado em curso nenhum, e a TDA do destino fica subestimada. O mesmo vale para quem
+    chegou por outro código. O excedente da turma sobre o QT_ING do Censo mede isso.
+    Turma sem o curso no Censo não entra na conta; o curso só é marcado se as turmas
+    comparáveis reunirem ao menos metade dos seus ingressantes."""
+    p = []
+    for a in range(ini, fim + 1):
+        x = pd.DataFrame({'i': tab[a].QT_INGRESSANTE, 'c': censo[a].reindex(tab[a].index)})
+        x['com'] = x.i.where(x.c.notna(), 0)
+        x['exc'] = (x.i - x.c).clip(lower=0).fillna(0)
+        p.append(x)
+    s = pd.concat(p).groupby(level=0)[['i', 'com', 'exc']].sum()
+    return set(s.index[(s.com > 0) & (2 * s.exc >= s.com) & (2 * s.com >= s.i)])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--trajetoria', default=TRAJ_PADRAO)
+    ap.add_argument('--censo', default=CENSO_PADRAO)
     a = ap.parse_args()
 
     print('MAPA-GR — evasão (Indicadores de Trajetória do INEP)')
@@ -201,6 +237,14 @@ def main():
             cedo.append(cc)
     print('  formatura precoce: %d cursos' % len(cedo))
 
+    censo = {a_: le_censo(a.censo, a_) for a_ in range(min(r[0] for r in RECORTES_MENOR),
+                                                       max(r[1] for r in RECORTES_MENOR) + 1)}
+    indireta = {}
+    for ini, fim in RECORTES_MENOR:
+        s = entrada_indireta(tab, censo, ini, fim)
+        indireta['%d-%d' % (ini, fim)] = [cc for cc in todos if cc in s]
+        print('  entrada indireta %d-%d: %d cursos' % (ini, fim, len(indireta['%d-%d' % (ini, fim)])))
+
     gerado = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     saida = {
         'versao': VERSAO,
@@ -224,6 +268,7 @@ def main():
         'ga': ORDEM_GA,
         'ar': tabelas['ar'], 'ie': tabelas['ie'], 'ct': tabelas['ct'], 'nome': tabelas['nome'],
         'cedo': cedo,        # códigos e-MEC com formatura precoce (aba Menor evasão)
+        'indireta': indireta,   # por opção de turmas da aba: cursos com entrada indireta
         'cursos': linhas,
     }
     destino = os.path.join(DADOS, 'evasao.json')
