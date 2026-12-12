@@ -256,7 +256,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.13.5</div>
+        <div id="headerVersion">v2.14.0</div>
     </div>
 </div>
 
@@ -398,7 +398,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.13.5 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.14.0 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -412,7 +412,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.13.5';
+const VERSION = '2.14.0';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1414,7 +1414,7 @@ function mostrarMetodoEvasao() {
             <li>Escolha o <b>Momento da medida</b>: fim do 1º ano, fim do prazo do curso ou fim do acompanhamento.</li>
             <li>Defina o recorte: <b>Grande Área</b> ou <b>Área de avaliação</b>, <b>Grau</b>, <b>Modalidade</b>, <b>Região</b>, <b>UF</b>, <b>Categoria Administrativa</b> e, se quiser, a <b>sigla da IES</b>.</li>
             <li>Ajuste o <b>Mínimo de ingressantes</b> (padrão: 20) e clique em <b>Atualizar Estatísticas</b>.</li>
-            <li>Leia o resultado nas abas <b>Visão geral</b>, <b>Por recorte</b>, <b>Evasão × CPC</b> e <b>Cursos</b>, e exporte em CSV, TXT ou PNG.</li>
+            <li>Leia o resultado nas abas <b>Visão geral</b>, <b>Por recorte</b>, <b>Evasão × CPC</b>, <b>Cursos</b> e <b>Menor evasão</b>, e exporte em CSV, TXT ou PNG.</li>
         </ol>
         <div style="text-align:center;margin-top:18px;"><button type="button" onclick="fecharMetodoEvasao(true)" style="background:#B71C4A;color:#fff;border:none;padding:11px 40px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">OK, abrir o painel de Evasão</button></div>
     </div>`;

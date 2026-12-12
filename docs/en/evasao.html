@@ -190,6 +190,11 @@ table.data-table th.ord{cursor:pointer;user-select:none;}
 table.data-table th.ord:hover{background:var(--censo2);}
 .tab-wrap{max-height:560px;overflow:auto;}
 .filter-group input[type="number"]{width:80px;padding:4px;border:1px solid var(--borda);border-radius:4px;font-size:12px;}
+/* v2.14.0: aba Menor evasao */
+.menor-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;}
+.menor-ctl select,.menor-ctl input[type="number"]{padding:4px;border:1px solid var(--borda);border-radius:4px;font-size:12px;}
+.menor-ctl input[type="number"]{width:72px;}
+.menor-ctl input[type="checkbox"]{accent-color:var(--censo2);}
 </style>
 <!-- cf-web-analytics -->
 <!-- Contagem de acessos sem cookie e sem identificar pessoas (Cloudflare Web
@@ -336,6 +341,7 @@ table.data-table th.ord:hover{background:var(--censo2);}
                 <div class="tab-sec" data-sec="sec-recorte">By breakdown</div>
                 <div class="tab-sec" data-sec="sec-cpc">Dropout &#215; CPC</div>
                 <div class="tab-sec" data-sec="sec-cursos">Programmes</div>
+                <div class="tab-sec" data-sec="sec-menor">Lowest dropout</div>
             </div>
             <div class="section-panel active" id="sec-geral"></div>
             <div class="section-panel" id="sec-recorte">
@@ -359,19 +365,41 @@ table.data-table th.ord:hover{background:var(--censo2);}
             </div>
             <div class="section-panel" id="sec-cpc"></div>
             <div class="section-panel" id="sec-cursos"></div>
+            <div class="section-panel" id="sec-menor">
+                <div class="card">
+                    <h2>Where dropout is lowest</h2>
+                    <div class="menor-ctl">
+                        <label>Classes added up:
+                            <select id="mnTurmas" onchange="renderMenor()">
+                                <option value="2013-2017" selected>2013 to 2017 (recommended)</option>
+                                <option value="2010-2017">2010 to 2017</option>
+                                <option value="2010-2012">2010 to 2012</option>
+                                <option value="2016-2017">2016 and 2017</option>
+                            </select></label>
+                        <label>Min. entrants per group: <input type="number" id="mnGrupo" placeholder="auto" min="1" step="100" onchange="renderMenor()"></label>
+                        <label>Min. per programme: <input type="number" id="mnCurso" value="100" min="1" step="10" onchange="renderMenor()"></label>
+                        <label>Max. still enrolled (%): <input type="number" id="mnPerm" value="10" min="0" max="100" step="1" onchange="renderMenor()"></label>
+                        <label><input type="checkbox" id="mnMed" checked onchange="renderMenor()"> Hide Medicine from the programme lists</label>
+                        <label><input type="checkbox" id="mnCedo" onchange="renderMenor()"> Hide programmes with early graduation (&#8225;)</label>
+                    </div>
+                    <p class="nota">This tab has its own classes and minimums and always measures at the end of follow-up. The other filters in the menu (field, area, degree, mode, region, state, institution type and acronym) apply here. The 2018 to 2021 classes are left out: some of their students are still enrolled, so dropout looks lower than it will be.</p>
+                    <div class="aviso" style="margin-top:8px;"><strong>Low dropout is no proof of quality.</strong> Entrance selection, student profile and form of admission weigh heavily. <strong>&#8225;</strong> Early graduation: more than half of the graduates finished by the midpoint of the standard duration, a sign that many enter with previous studies (second cycle after an interdisciplinary bachelor, second qualification, credit transfer). <strong>&#8224;</strong> At least one of the classes, with 30 or more entrants, records no dropouts: this is rare, and the record is worth checking with the institution.</div>
+                </div>
+                <div id="menorCorpo"></div>
+            </div>
         </div>
     </div>
 </div>
 
 <div class="status-bar">
     <span id="statusLeft">Loading...</span>
-    <span id="statusRight">MAPA-GR v2.13.5 &#8212; INEP dropout | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.14.0 &#8212; INEP dropout | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.13.5';
+const VERSION = '2.14.0';
 const LOC = 'en-US';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -436,6 +464,22 @@ const T = {
     colIES: 'Inst.', colCurso: 'Programme', colArea: 'Area', colUF: 'State', colCat: 'Type',
     colGrau: 'Degree', colMod: 'Mode', colIng: 'Entr.', colD1: 'Dropout 1st yr',
     colDP: 'Dropout std. dur.', colDF: 'Dropout final', colCF: 'Compl. final', colCPC: 'CPC',
+    mnGrupos: 'Lowest dropout by {g}',
+    mnNome: 'programme name',
+    mnTop15: 'The chart shows the 15 groups with the lowest dropout; the table lists the {n} groups with at least {m} entrants.',
+    mnSemGrupo: 'No group with at least {m} entrants in this selection. Lower the minimum per group.',
+    mnBase: 'Over the whole selection, dropout is {d} ({n} entrants).',
+    mnTop3: 'The 3 programmes with the lowest dropout in each broad field',
+    mnLista: 'Programmes with the lowest dropout',
+    mnListaNota: '{n} programmes meet the criteria: at least {m} entrants over the classes added up and at most {p} still enrolled. The table shows the first {k}; the CSV has them all.',
+    mnSemMed: 'Medicine is hidden from the programme lists.',
+    mnSemCurso: 'No programme meets the criteria in this selection.',
+    mnBotao: 'Export CSV (lowest dropout)',
+    mnMarcas: 'Marks',
+    mnCedoT: 'Early graduation: more than half of the graduates finished by the midpoint of the standard duration',
+    mnZeroT: 'Class with 30 or more entrants and no dropouts',
+    mnCsv: 'Lowest dropout',
+    mnCsvCab: 'posicao;cod_curso_emec;sigla_ies;ies;curso;area_avaliacao;grande_area;uf;regiao;categoria;grau;modalidade;turmas;ingressantes;concluintes_final;desistentes_final;falecidos_final;tda_final_pct;tca_final_pct;ainda_matriculados_pct;formatura_precoce;turma_sem_desistente',
     nenhumGrafico: 'No chart in this tab',
     pngOk: 'charts exported',
     csvOk: 'CSV exported',
@@ -585,6 +629,7 @@ function abrirAba(id) {
     document.querySelectorAll('.tab-sec').forEach(t => t.classList.toggle('active', t.dataset.sec === id));
     document.querySelectorAll('.section-panel').forEach(p => p.classList.toggle('active', p.id === id));
     if (id === 'sec-recorte') renderRecorte();
+    if (id === 'sec-menor') renderMenor();
 }
 
 function vals(cls) { return new Set([...document.querySelectorAll(cls + ':checked')].map(c => c.value)); }
@@ -603,10 +648,10 @@ function conts(i, ts) {
     return s;
 }
 
-function filtrar() {
+function filtrar(ts = turmas()) {
     const ga = new Set([...vals('.ga-chk')].map(g => D.ga.indexOf(g)));
     const grau = vals('.grau-chk'), mod = vals('.mod-chk'), reg = vals('.reg-chk'), uf = vals('.uf-chk');
-    const ct = vals('.ct-chk'), area = document.getElementById('selArea').value, ts = turmas();
+    const ct = vals('.ct-chk'), area = document.getElementById('selArea').value;
     const sigOn = document.getElementById('searchEnabled').checked;
     const sig = document.getElementById('searchSigla').value.trim().toUpperCase().split(/[\s,;]+/).filter(Boolean);
     const out = [];
@@ -617,7 +662,7 @@ function filtrar() {
         if (!uf.has(r[6]) || !reg.has(UF_REGIAO[r[6]]) || !ct.has(String(r[5]))) continue;
         if (area !== '' && r[2] !== Number(area)) continue;
         if (sigOn && sig.length && !sig.includes(String(r[3]).toUpperCase())) continue;
-        out.push({ r, k });
+        out.push({ r, k, i });
     }
     return out;
 }
@@ -708,9 +753,10 @@ async function atualizar() {
         document.getElementById('sec-geral').innerHTML = '<div class="card"><p>' + (ts.length ? T.semCursos : T.semTurma) + '</p></div>';
         Object.values(_charts).forEach(c => c.destroy()); _charts = {};
         document.getElementById('tabRecorte').innerHTML = '';
+        menorSeAberta();
         return;
     }
-    renderGeral(); renderRecorte(); renderCPC(); renderCursos();
+    renderGeral(); renderRecorte(); renderCPC(); renderCursos(); menorSeAberta();
     setStatus(fmt(SEL.length) + ' ' + T.cursos.toLowerCase() + ' · ' + rotTurma().toLowerCase() + ' ' + nomeTurma());
 }
 
@@ -879,6 +925,116 @@ function renderCursos() {
             '</td><td class="num pos">' + pct(c.cf) + '</td><td class="num">' + (c.cpc == null ? '—' : c.cpc.toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + '</td></tr>';
     });
     document.getElementById('sec-cursos').innerHTML = h + '</tbody></table></div></div>';
+}
+
+// ── Menor evasão (v2.14.0) ────────────────────────────────────────────
+// Turmas e mínimos próprios, sempre no fim do acompanhamento; os outros filtros do
+// menu valem. Só turmas até 2017, quase sem alunos ainda matriculados (~1 %).
+let MENOR = [], _menorVez = 0, _menorGrupo = 'ar', CEDO = null;
+
+function menorSeAberta() { if (document.getElementById('sec-menor').classList.contains('active')) renderMenor(); }
+function menorTurmas() {
+    const [a, b] = document.getElementById('mnTurmas').value.split('-').map(Number);
+    return Array.from({ length: b - a + 1 }, (_, j) => a + j);
+}
+function menorNum(id, pad, min) {
+    const v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? Math.max(min, v) : pad;
+}
+function menorMarcas(c) {
+    return (c.cedo ? '<span title="' + T.mnCedoT + '">‡</span>' : '') + (c.zero ? '<span title="' + T.mnZeroT + '">†</span>' : '');
+}
+function menorTabela(ls, comGA) {
+    let h = '<div class="tab-wrap"><table class="data-table"><thead><tr>' + (comGA ? '<th>' + T.grandeArea + '</th>' : '') + '<th class="num">#</th>' +
+        [T.colIES, T.colCurso, T.colUF, T.colCat, T.colGrau, T.colMod].map(x => '<th>' + x + '</th>').join('') +
+        [T.colIng, T.colDF, T.colCF, T.perm].map(x => '<th class="num">' + x + '</th>').join('') + '<th>' + T.mnMarcas + '</th></tr></thead><tbody>';
+    ls.forEach(c => {
+        h += '<tr>' + (comGA ? '<td>' + (c.pos === 1 ? '<strong>' + c.ga + '</strong>' : '') + '</td>' : '') + '<td class="num">' + c.pos + '</td><td title="' + esc(c.ie) + '">' +
+            esc(c.sg.length > 28 ? c.sg.slice(0, 26) + '…' : c.sg) + '</td><td>' + esc(c.nome) + '</td><td>' + c.uf + '</td><td>' + esc(c.cat) + '</td><td>' + c.grau +
+            '</td><td>' + c.mod + '</td><td class="num">' + fmt(c.ing) + '</td><td class="num neg">' + pct(c.df) + '</td><td class="num pos">' + pct(c.cf) +
+            '</td><td class="num">' + pct(c.per) + '</td><td>' + menorMarcas(c) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+}
+async function renderMenor() {
+    const vez = ++_menorVez, ts = menorTurmas(), corpo = document.getElementById('menorCorpo');
+    if (ts.some(a => !K[a])) {
+        const antes = document.getElementById('statusLeft').textContent;
+        corpo.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+        try { await carregaTurmas(ts); }
+        catch (e) { if (vez === _menorVez) corpo.innerHTML = '<div class="card"><p>' + T.erroCarga + esc(e.message) + '</p></div>'; return; }
+        setStatus(antes);
+    }
+    if (vez !== _menorVez) return;       // outro pedido chegou durante a carga
+    MENOR = [];
+    const sel = filtrar(ts);
+    if (!sel.length) { corpo.innerHTML = '<div class="card"><p>' + T.semCursos + '</p></div>'; return; }
+    if (!CEDO) CEDO = new Set(D.cedo);
+
+    // grupos: área de avaliação ou nome do curso
+    const porNome = _menorGrupo === 'nome', m = new Map();
+    // mínimo por grupo: em branco, 0,2 % dos ingressantes do recorte, entre 100 e 3.000
+    const s = soma(sel), mg = menorNum('mnGrupo', Math.min(3000, Math.max(100, Math.round(s.ing * 0.002))), 1);
+    sel.forEach(o => { const k = porNome ? o.r[7] : o.r[2]; if (!m.has(k)) m.set(k, []); m.get(k).push(o); });
+    const gs = [...m].map(([k, l]) => Object.assign(soma(l), { nome: porNome ? D.nome[k] : D.ar[k] }))
+        .filter(g => g.ing >= mg && g.fim.des != null).sort((a, b) => a.fim.des - b.fim.des);
+
+    // cursos: mínimo de ingressantes e trajetória praticamente encerrada
+    const mc = menorNum('mnCurso', 100, 1), mp = menorNum('mnPerm', 10, 0) / 100;
+    const semMed = document.getElementById('mnMed').checked, semCedo = document.getElementById('mnCedo').checked;
+    sel.forEach(o => {
+        if (o.k[0] < mc) return;
+        const t = taxas(o.k).fim;
+        if (t.des == null || t.per > mp + 1e-9) return;
+        if (semMed && D.ar[o.r[2]] === 'MEDICINA') return;
+        const cedo = CEDO.has(o.r[0]);
+        if (semCedo && cedo) return;
+        MENOR.push(Object.assign(linhaCurso(o), { per: Math.max(0, t.per), cedo, gi: o.r[1],
+            zero: ts.some(a => { const k = K[a][o.i]; return k && k[0] >= 30 && k[2] === 0; }) }));
+    });
+    MENOR.sort((a, b) => a.df - b.df || b.ing - a.ing);
+    MENOR.forEach((c, j) => c.pos = j + 1);
+
+    const rot = document.getElementById('mnTurmas').selectedOptions[0].text.replace(/ \(.*/, '');
+    let h = '<div class="card"><h2>' + txt(T.mnGrupos, { g: porNome ? T.mnNome : T.gAR }) + ' (' + T.turmasPl.toLowerCase() + ' ' + rot + ')</h2>' +
+        '<div class="chip-toggle">' + [['ar', T.gAR], ['nome', T.mnNome]].map(([k, n]) =>
+            '<button type="button"' + (k === _menorGrupo ? ' class="active"' : '') + ' onclick="_menorGrupo=\'' + k + '\';renderMenor()">' + n.charAt(0).toUpperCase() + n.slice(1) + '</button>').join('') + '</div>' +
+        '<p class="nota">' + txt(T.mnBase, { d: pct(s.fim.des), n: fmt(s.ing) }) + ' ' + txt(gs.length ? T.mnTop15 : T.mnSemGrupo, { n: fmt(gs.length), m: fmt(mg) }) + '</p>';
+    const top = gs.slice(0, 15);
+    if (gs.length) {
+        h += '<div class="chart-container" style="height:' + (90 + 24 * top.length) + 'px;"><canvas id="chMenor"></canvas></div>' +
+            '<div class="tab-wrap" style="max-height:320px;"><table class="data-table"><thead><tr><th class="num">#</th><th>' + T.grupo + '</th>' +
+            [T.cursos, T.ingressantes, T.colDF, T.colCF, T.perm].map(x => '<th class="num">' + x + '</th>').join('') + '</tr></thead><tbody>' +
+            gs.map((g, j) => '<tr><td class="num">' + (j + 1) + '</td><td>' + esc(g.nome) + '</td><td class="num">' + fmt(g.n) + '</td><td class="num">' + fmt(g.ing) +
+                '</td><td class="num neg">' + pct(g.fim.des) + '</td><td class="num pos">' + pct(g.fim.con) + '</td><td class="num">' + pct(Math.max(0, g.fim.per)) + '</td></tr>').join('') +
+            '</tbody></table></div>';
+    }
+    h += '</div>';
+    const med = semMed ? ' ' + T.mnSemMed : '';
+    if (!MENOR.length) h += '<div class="card"><h2>' + T.mnLista + '</h2><p>' + T.mnSemCurso + '</p></div>';
+    else {
+        const t3 = [];
+        D.ga.forEach((_, g) => MENOR.filter(c => c.gi === g).slice(0, 3).forEach((c, j) => t3.push(Object.assign({}, c, { pos: j + 1 }))));
+        const KM = 500;
+        h += '<div class="card"><h2>' + T.mnTop3 + '</h2><p class="nota">' + med + '</p>' + menorTabela(t3, true) + '</div>';
+        h += '<div class="card"><h2>' + T.mnLista + '</h2><p class="nota">' + txt(T.mnListaNota, { n: fmt(MENOR.length), m: fmt(mc), p: pct(mp, 0), k: fmt(Math.min(KM, MENOR.length)) }) + med + '</p>' +
+            '<button type="button" class="btn btn-export" style="width:auto;padding:7px 16px;margin-bottom:8px;" onclick="exportMenorCSV()">' + T.mnBotao + '</button>' +
+            menorTabela(MENOR.slice(0, KM), false) + '</div>';
+    }
+    corpo.innerHTML = h;
+    if (top.length) chart('chMenor', pilha(top.map(g => g.nome.length > 48 ? g.nome.slice(0, 46) + '…' : g.nome), top.map(g => g.fim), true));
+}
+function exportMenorCSV() {
+    if (!MENOR.length) return;
+    const n = x => x == null ? '' : String(+(100 * x).toFixed(2)).replace('.', ',');
+    const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+    const linhas = ['# MAPA-GR v' + VERSION + ' — ' + T.mnCsv + ' — ' + new Date().toLocaleString(LOC),
+        '# Prof. David L. Azevedo | ' + T.credFonte, T.mnCsvCab];
+    const ts = document.getElementById('mnTurmas').value;
+    MENOR.forEach(c => linhas.push([c.pos, c.cc, q(c.sg), q(c.ie), q(c.nome), q(c.area), q(c.ga), c.uf, q(c.reg), q(c.cat), q(c.grau), q(c.mod),
+        ts, c.ing, c.k[1], c.k[2], c.k[3], n(c.df), n(c.cf), n(c.per), c.cedo ? 1 : 0, c.zero ? 1 : 0].join(';')));
+    baixar('mapa-gr-menor-evasao-' + carimbo() + '.csv', '\ufeff' + linhas.join('\n'), 'text/csv;charset=utf-8');
+    toast(T.csvOk);
 }
 
 function baixar(nome, conteudo, tipo) {
