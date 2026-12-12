@@ -230,7 +230,7 @@ tr:hover { background: #EEF2F7; }
 .langsel a { color:#BFD4F5; }
 .langsel a:hover { color:#fff; background:rgba(255,255,255,.18); }
 .langsel .cur { color:#fff; background:var(--accent, #E8145F); }
-/* v2.13.4: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
+/* v2.13.5: aviso do módulo de Evasão (pisca 5 s; sem piscar se o leitor pediu menos movimento) */
 @keyframes piscaAviso { 0%,100% { opacity:1; } 50% { opacity:.12; } }
 .aviso-evasao-txt { color:#D50000; font-weight:900; font-size:30px; line-height:1.3; margin:0 0 22px;
     animation:piscaAviso 1s ease-in-out 5; }
@@ -260,7 +260,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.13.4</div>
+        <div id="headerVersion">v2.13.5</div>
     </div>
 </div>
 
@@ -402,7 +402,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.13.4 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.13.5 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -416,7 +416,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.13.4';
+const VERSION = '2.13.5';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -1302,7 +1302,7 @@ function showQuickHelp(depois) {
 
 // License / disclaimer modal. Chave v2 desde a v2.11.3: quem concordou na v1
 // volta a ver os termos uma vez e, depois deles, a ajuda rápida. Chave v3 desde a
-// v2.13.4: quem já tinha concordado volta a ver os termos uma vez, para receber o
+// v2.13.5: quem já tinha concordado volta a ver os termos uma vez, para receber o
 // aviso do módulo de Evasão.
 const LICENSE_KEY = 'mapa-gr-license-accepted-v3';
 // reabrir = true: chamado pelo botão "Termos de uso" da barra lateral. A janela
@@ -1363,7 +1363,7 @@ function acceptLicense() {
     mostrarAvisoEvasao(() => showQuickHelp(startRefPicker));
 }
 
-// ── Aviso do módulo de Evasão (v2.13.4) ───────────────────────────────
+// ── Aviso do módulo de Evasão (v2.13.5) ───────────────────────────────
 // Logo após o "Concordo": texto vermelho, em negrito e piscando, por 5 s. Fecha
 // pelo OK antes disso ou sozinho aos 5 s; depois segue o fluxo (`depois`).
 function mostrarAvisoEvasao(depois) {
@@ -1390,7 +1390,7 @@ function mostrarAvisoEvasao(depois) {
     ok.focus();
 }
 
-// ── Metodologia da evasão (v2.13.4) ───────────────────────────────────
+// ── Metodologia da evasão (v2.13.5) ───────────────────────────────────
 // Botão 🚪 da barra lateral: explica a conta do INEP e as opções da página; o
 // único botão, OK, fica no fim do texto e abre o painel de Evasão com o menu de
 // filtros aberto (?filtros=1). Esc ou clique fora fecham sem abrir.

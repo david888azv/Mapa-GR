@@ -1128,6 +1128,7 @@ ESTATISTICAS += [
 # arquivo uma a uma pela contagem.
 # ==========================================================================
 CENSO = [
+    ("Chart.defaults.locale = 'pt-BR';", "Chart.defaults.locale = 'en-US';"),
     # nomes das regioes nos graficos, tabelas e relatorios (v2.10.4)
     ("const REGIAO_LABEL = { N:'Norte', NE:'Nordeste', CO:'Centro-Oeste', SE:'Sudeste', S:'Sul' };",
      "const REGIAO_LABEL = { N:'North', NE:'Northeast', CO:'Central-West', SE:'Southeast', S:'South' };"),
@@ -1439,17 +1440,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.13.4 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.13.4 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.13.5 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.13.5 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.13.4</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.13.4</h1>"),
-    ("<div>v2.13.4 — Dezembro 2026</div>", "<div>v2.13.4 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.13.5</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.13.5</h1>"),
+    ("<div>v2.13.5 — Dezembro 2026</div>", "<div>v2.13.5 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1487,6 +1488,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.13.3</strong></td><td>2026-12-11</td><td><strong>Credits in the Dropout exports.</strong> The TXT report, the CSV and the PNG charts of the Dropout page now carry the authorship and the source, like those of the dashboard, Statistics and Census: a “Prof. David L. Azevedo | MAPA-GR v…” footer, INEP source and portal in the TXT; two header lines (#) in the CSV; and a footer strip with author, version and source in each PNG.</td></tr>'),
     ('        <tr><td><strong>v2.13.4</strong></td><td>2026-12-11</td><td><strong>Créditos nos gráficos do Censo.</strong> Os PNG exportados pela página Censo Ed. Superior ganham a mesma faixa de rodapé dos da Evasão, com autor, versão e fonte (“Prof. David L. Azevedo | MAPA-GR Censo v… | Fonte: INEP — Portal de Dados Abertos”).</td></tr>',
      '        <tr><td><strong>v2.13.4</strong></td><td>2026-12-11</td><td><strong>Credits on the Census charts.</strong> The PNGs exported by the Higher Education Census page get the same footer strip as the Dropout ones, with author, version and source (“Prof. David L. Azevedo | MAPA-GR Censo v… | Source: INEP — Open Data Portal”).</td></tr>'),
+    ('        <tr><td><strong>v2.13.5</strong></td><td>2026-12-11</td><td><strong>Números dos eixos do Censo no formato brasileiro.</strong> Os eixos e rótulos dos gráficos da página Censo Ed. Superior seguiam o idioma do navegador e podiam mostrar 9,000,000 na página em português; agora mostram 9.000.000 (na página em inglês, 9,000,000).</td></tr>',
+     '        <tr><td><strong>v2.13.5</strong></td><td>2026-12-11</td><td><strong>Census axis numbers in the page language.</strong> The axes and labels of the Higher Education Census charts followed the browser language and could show 9.000.000 on the English page; they now show 9,000,000 (on the Portuguese page, 9.000.000).</td></tr>'),
 ]
 
 
@@ -1588,7 +1591,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.13.4 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.4 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.13.5 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.13.5 &#8212; INEP dropout | Prof."),
     # ------------------------------------------------------------------- JS
     ("const LOC = 'pt-BR';", "const LOC = 'en-US';"),
     ("    erroCarga: 'Erro ao carregar dados/evasao.json: ',", "    erroCarga: 'Error loading dados/evasao.json: ',"),

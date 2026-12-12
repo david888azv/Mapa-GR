@@ -357,7 +357,7 @@ table.data-table .neg{color:#C62828;font-weight:600;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.13.4';
+const VERSION = '2.13.5';
 
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
@@ -408,6 +408,9 @@ function toast(msg) {
     t.textContent = msg; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2500);
 }
+// Eixos e rótulos do Chart.js no formato do idioma da página (sem isto ele
+// segue o idioma do navegador e mostra 9,000,000 na página em português).
+Chart.defaults.locale = 'pt-BR';
 function fmt(n) { if (n==null) return '\u2014'; return Number(n).toLocaleString('pt-BR'); }
 function fmtPct(n, digits=1) { if (n==null) return '\u2014'; return (n>=0?'+':'') + n.toFixed(digits) + '%'; }
 
@@ -1652,7 +1655,7 @@ function exportPNGs() {
     conta(); bGerar.focus();
 }
 
-// fonte nos créditos do relatório TXT e da faixa dos PNG (v2.13.4)
+// fonte nos créditos do relatório TXT e da faixa dos PNG (v2.13.5)
 const CRED_FONTE = 'Fonte: INEP — Portal de Dados Abertos';
 
 async function gerarPNGs(selecionados) {
@@ -1685,7 +1688,7 @@ async function gerarPNGs(selecionados) {
         }
         let blob = null;
         if (cv.width && cv.height) {
-            // fundo branco e, embaixo, faixa com autoria e fonte (v2.13.4, a mesma da Evasão),
+            // fundo branco e, embaixo, faixa com autoria e fonte (v2.13.5, a mesma da Evasão),
             // na escala do canvas (que já inclui o devicePixelRatio)
             const k = cv.width / (cv.clientWidth || cv.width), faixa = Math.round(22 * k);
             const tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height + faixa;
