@@ -3,7 +3,7 @@
 **Monitoramento e Análise da Formação Acadêmica na Graduação**
 
 Sistema interativo e gratuito para explorar a qualidade da graduação brasileira pelos
-indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **34.844 cursos** (61.453 avaliações) de todas as
+indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **35.449 cursos** (69.821 avaliações) de todas as
 9 grandes áreas do conhecimento.
 
 ### 🔗 Abrir o aplicativo: **https://david888azv.github.io/Mapa-GR/**
@@ -21,9 +21,9 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
 
 ## Escopo
 
-- **Cobertura**: 34.844 cursos de graduação (61.453 avaliações, uma por curso e ciclo), em 9 grandes áreas (Exatas, Biológicas,
+- **Cobertura**: 35.449 cursos de graduação (69.821 avaliações, uma por curso e ciclo), em 9 grandes áreas (Exatas, Biológicas,
   Engenharias, Agrárias, Saúde, Sociais Aplicadas, Humanas, Letras e Tecnólogos)
-- **Ciclos ENADE**: 2017, 2018, 2021, 2022, 2023, 2025 e 2026 (conforme a área); o ciclo 2019 ainda não está na base. Os de
+- **Ciclos ENADE**: 2017, 2018, 2019, 2021, 2022, 2023, 2025 e 2026 (conforme a área). Os de
   2025 e 2026 ainda não têm CPC nem IDD. Bacharelados e tecnólogos de 2025 trazem nota contínua;
   licenciaturas (2025) e Medicina (2025 e Enamed 2026) seguem o modelo novo do INEP: só o Conceito Enade, calculado pelo
   percentual de concluintes acima do padrão de proficiência, sem CPC nem IDD
@@ -31,17 +31,17 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
 - **Evasão por curso** (v2.12; 12 turmas desde a v2.13): taxas de desistência, conclusão e
   permanência das turmas de ingresso de 2010 a 2021, cada uma acompanhada por até 10 anos (até
   2019–2025, conforme a turma) pelos *Indicadores de Trajetória da Educação Superior* do INEP, em
-  33.752 cursos (83–92 % dos ingressantes, conforme a turma); turmas marcadas são somadas e cada
+  34.353 cursos (84–93 % dos ingressantes, conforme a turma); turmas marcadas são somadas e cada
   uma vem de `docs/dados/evasao_<turma>.json`. Três momentos (1º ano, prazo do curso, fim do acompanhamento),
   recortes por área, UF, rede e IES, evasão × CPC e lista de cursos. Gerado por
   `build/gerar_evasao.py`. No recorte por curso, quem troca de curso conta como desistente
 - **Indicadores**: CPC, ENADE, IDD, IGC, % Doutores, Infraestrutura, Organização
   Didático-Pedagógica, Regime de Trabalho
-- **Instituição de referência** (v2.10): ao abrir, escolhe-se uma entre as **2.593
-  instituições** da base — 260 públicas, 2.190 privadas, 109 comunitárias ou confessionais e
+- **Instituição de referência** (v2.10): ao abrir, escolhe-se uma entre as **2.604
+  instituições** da base — 260 públicas, 2.201 privadas, 109 comunitárias ou confessionais e
   34 especiais —, que passa a ser destacada (★) na comparação. Busca por sigla, nome, UF ou
   categoria; link direto por sigla (`?ies=UFMG`, `?ies=UNIEURO`) ou pelo código da IES do
-  INEP (`?ies=1113`), obrigatório nas 176 siglas usadas por mais de uma instituição. O
+  INEP (`?ies=1113`), obrigatório nas 181 siglas usadas por mais de uma instituição. O
   seletor define só o destaque: os cursos de **todas** as instituições sempre entram na
   análise. Até a v2.9 só as públicas eram selecionáveis.
 - **Códigos e-MEC** (v2.6): cada linha do ranking traz os códigos e-MEC da **IES** e do
@@ -87,7 +87,7 @@ mapa-gr/
 ├── help-doc.html            # documentação
 ├── gerar_mapa_gr.py         # script de extração dos XLSX do INEP
 ├── build/
-│   └── gerar_ies.py         # índice das 2.593 IES, públicas e privadas (seletor de referência)
+│   └── gerar_ies.py         # índice das 2.604 IES, públicas e privadas (seletor de referência)
 ├── docs/                    # PWA servida pelo GitHub Pages
 │   ├── index.html
 │   ├── manifest.json

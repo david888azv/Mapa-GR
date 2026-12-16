@@ -12,6 +12,7 @@ Fontes:
   - CPC_2023.xlsx (Saúde/Eng/Agro)
   - conceito_enade_2018.xlsx + IDD_2018.xlsx + CPC_2018.xlsx (Sociais Aplicadas 2018;
     no INEP, o último se chama portal_CPC_edicao2018.xlsx)
+  - CPC_2019.xlsx (Engenharias, Saúde, Agrárias e tecnólogos, 2019)
   - conceito_enade_licenciaturas_2025.xlsx, conceito_enade_medicina_2025.xlsx e
     conceito_enamed_2026.xlsx (parciais, modelo novo: % de concluintes >= padrão)
   - conceito_enade_bacharelados_e_tecnologos_2025.xlsx (parcial, nota contínua)
@@ -357,6 +358,33 @@ def extract_cpc_2017(path):
     return out
 
 
+def extract_cpc_2019(path):
+    """CPC 2019: Engenharias, Saúde, Agrárias e parte dos tecnólogos (desde a v2.16.0)."""
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    ws = wb['CPC2019']
+    out = []
+    for i, r in enumerate(ws.iter_rows(values_only=True)):
+        if i == 0:
+            if (s(r[8]), s(r[36]), s(r[37])) != ('Código do Curso', 'CPC (Contínuo)', 'CPC (Faixa)'):
+                raise SystemExit(f'{path}: leiaute inesperado')
+            continue
+        if not r or not r[0]:
+            continue
+        if iint(r[0]) != 2019:
+            raise SystemExit(f'{path}: linha {i + 1} é do ano {r[0]}, não de 2019')
+        d = {
+            'y': 2019, 'ar': s(r[2]), 'ci': iint(r[3]), 'ie': s(r[4]), 'sg': s(r[5]),
+            'o': s(r[6]), 'ct': s(r[7]), 'cc': iint(r[8]), 'm': s(r[9]), 'mu': s(r[11]), 'u': s(r[12]),
+            'ni': iint(r[13]), 'np': iint(r[14]), 'fg': fnum(r[15]), 'ce': fnum(r[17]),
+            'e': fnum(r[19]), 'ib': fnum(r[22]), 'ip': fnum(r[23]), 'op': fnum(r[25]),
+            'nf': fnum(r[27]), 'of': fnum(r[29]),
+            'ms': fnum(r[31]), 'dr': fnum(r[33]), 'rg': fnum(r[35]),
+            'pc': fnum(r[36]), 'pf': iint(r[37]),
+        }
+        out.append(clean(d))
+    return out
+
+
 def extract_cpc_2021(path):
     """CPC 2021: Licenciaturas pós-COVID."""
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
@@ -575,6 +603,8 @@ def main():
               f'fonte — acrescente a MUNICIPIOS_SO_EM_2018:')
         for r in residuais:
             print(f'      {r}')
+    d19 = extract_cpc_2019(os.path.join(IN_DIR, 'CPC_2019.xlsx'))
+    print(f'  CPC 2019: {len(d19)} cursos')
     d21 = extract_cpc_2021(os.path.join(IN_DIR, 'CPC_2021.xlsx'))
     print(f'  CPC 2021: {len(d21)} cursos')
     d22 = extract_cpc_2022(os.path.join(IN_DIR, 'CPC_2022.xlsx'))
@@ -592,7 +622,7 @@ def main():
     d26 = extract_enade_2025(os.path.join(IN_DIR, 'conceito_enamed_2026.xlsx'))
     print(f'  Enamed 2026 (Medicina): {len(d26)} cursos (parcial, modelo novo)')
 
-    all_courses = d17 + d18 + d21 + d22 + d23 + d25 + d25b + d26
+    all_courses = d17 + d18 + d19 + d21 + d22 + d23 + d25 + d25b + d26
     print(f'\nTotal cursos consolidados: {len(all_courses)}')
 
     # Nome real do curso (Censo) -> campo `nc`, só onde a área ENADE (`ar`) esconde

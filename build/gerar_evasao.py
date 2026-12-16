@@ -57,7 +57,7 @@ RECORTES_MENOR = ((2013, 2017), (2010, 2017), (2010, 2012), (2016, 2017))
 # turma de ingresso -> último ano de acompanhamento da edição do INEP
 COORTES = {2010: 2019, 2011: 2020, 2012: 2021, 2013: 2022, 2014: 2023, 2015: 2024,
            2016: 2025, 2017: 2025, 2018: 2025, 2019: 2025, 2020: 2025, 2021: 2025}
-VERSAO = '2.15.1'
+VERSAO = '2.16.0'
 ORDEM_GA = ['exatas', 'biologicas', 'engenharias', 'saude', 'agrarias',
             'sociais', 'humanas', 'letras', 'tecnologos']
 FONTE_URL = ('https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/'

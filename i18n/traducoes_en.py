@@ -32,9 +32,9 @@ INDEX = [
      "<title>MAPA-GR — Analysis of Brazilian Undergraduate Education (INEP/SINAES)</title>"),
 
     ('content="MAPA-GR — Análise da graduação brasileira a partir dos indicadores '
-     'SINAES/INEP (CPC, ENADE, IDD, IGC). Dados de 34.844 cursos (61.453 avaliações) em 9 grandes áreas.">',
+     'SINAES/INEP (CPC, ENADE, IDD, IGC). Dados de 35.449 cursos (69.821 avaliações) em 9 grandes áreas.">',
      'content="MAPA-GR — Analysis of Brazilian undergraduate education through the official '
-     'SINAES/INEP indicators (CPC, ENADE, IDD, IGC). Data on 34,844 programmes (61,453 assessments) across 9 '
+     'SINAES/INEP indicators (CPC, ENADE, IDD, IGC). Data on 35,449 programmes (69,821 assessments) across 9 '
      'broad fields.">'),
 
     ('<meta property="og:title" content="MAPA-GR — Análise da Graduação Brasileira (INEP/SINAES)">',
@@ -42,20 +42,20 @@ INDEX = [
      'Education (INEP/SINAES)">'),
 
     ('<meta property="og:description" content="Sistema interativo e gratuito para explorar os '
-     'indicadores da graduação brasileira (CPC, ENADE, IDD, IGC): 34.844 cursos, 61.453 avaliações, 9 grandes '
+     'indicadores da graduação brasileira (CPC, ENADE, IDD, IGC): 35.449 cursos, 69.821 avaliações, 9 grandes '
      'áreas, dados públicos do INEP/SINAES.">',
      '<meta property="og:description" content="A free, interactive system for exploring the '
-     'indicators of Brazilian undergraduate education (CPC, ENADE, IDD, IGC): 34,844 '
-     'programmes, 61,453 assessments, 9 broad fields, public data from INEP/SINAES.">'),
+     'indicators of Brazilian undergraduate education (CPC, ENADE, IDD, IGC): 35,449 '
+     'programmes, 69,821 assessments, 9 broad fields, public data from INEP/SINAES.">'),
 
     ('<meta name="twitter:title" content="MAPA-GR — Análise da Graduação Brasileira (INEP/SINAES)">',
      '<meta name="twitter:title" content="MAPA-GR — Analysis of Brazilian Undergraduate '
      'Education (INEP/SINAES)">'),
 
     ('<meta name="twitter:description" content="Indicadores da graduação brasileira (CPC, '
-     'ENADE, IDD, IGC) de 34.844 cursos, em 9 grandes áreas. Dados públicos do INEP/SINAES.">',
+     'ENADE, IDD, IGC) de 35.449 cursos, em 9 grandes áreas. Dados públicos do INEP/SINAES.">',
      '<meta name="twitter:description" content="Indicators of Brazilian undergraduate '
-     'education (CPC, ENADE, IDD, IGC) for 34,844 programmes across 9 broad fields. Public '
+     'education (CPC, ENADE, IDD, IGC) for 35,449 programmes across 9 broad fields. Public '
      'data from INEP/SINAES.">'),
 
     ('<meta property="og:image:alt" content="DA ciência — Ciência com dados. Educação com evidência.">',
@@ -423,13 +423,13 @@ INDEX = [
 
     # o `.replace(/Ciências /,'')` encurtava o rotulo portugues; em ingles nao ha
     # o que encurtar, e o replace vira inofensivo — fica, para nao mexer no PT.
-    ("${m.icon} ${m.label.replace(/Ciências /,'')} <span class=\"count\">"
+    ("${m.icon} ${m.label.replace(/Ciências /,'')} <span class=\"count\" title=\"avaliações (curso × ciclo)\">"
      "(${m.n_cursos.toLocaleString('pt-BR')})</span>",
-     "${m.icon} ${m.label.replace(/Ciências /,'')} <span class=\"count\">"
+     "${m.icon} ${m.label.replace(/Ciências /,'')} <span class=\"count\" title=\"assessments (programme × cycle)\">"
      "(${m.n_cursos.toLocaleString('en-US')})</span>"),
 
-    ("★ ${REF_NOME} (${unbCursos.length} curso${unbCursos.length>1?'s':''})",
-     "★ ${REF_NOME} (${unbCursos.length} programme${unbCursos.length>1?'s':''})"),
+    ("★ ${REF_NOME} (${nRefCursos} curso${nRefCursos>1?'s':''}${nRefCursos < unbCursos.length ? `, ${unbCursos.length} avaliações` : ''})",
+     "★ ${REF_NOME} (${nRefCursos} programme${nRefCursos>1?'s':''}${nRefCursos < unbCursos.length ? `, ${unbCursos.length} assessments` : ''})"),
 
     ('<div class="label">IES</div>', '<div class="label">Institutions</div>'),
 
@@ -1433,17 +1433,17 @@ CENSO = [
 # gerador). Fatiar prosa em centenas de pares seria ilegivel e quebradico.
 # ==========================================================================
 HELP_DOC = [
-    ("<title>MAPA-GR v2.15.1 — Documentação e Fontes de Dados</title>",
-     "<title>MAPA-GR v2.15.1 — Documentation and Data Sources</title>"),
+    ("<title>MAPA-GR v2.16.0 — Documentação e Fontes de Dados</title>",
+     "<title>MAPA-GR v2.16.0 — Documentation and Data Sources</title>"),
     ('content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES '
      '(CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">',
      'content="MAPA-GR documentation: methodology, a glossary of the SINAES indicators '
      '(CPC, ENADE, IDD, IGC) and INEP public data sources.">', 3),
     ('<meta property="og:title" content="MAPA-GR — Documentação e Fontes de Dados">',
      '<meta property="og:title" content="MAPA-GR — Documentation and Data Sources">'),
-    ("<h1><em>MAPA-GR</em> — Documentação v2.15.1</h1>",
-     "<h1><em>MAPA-GR</em> — Documentation v2.15.1</h1>"),
-    ("<div>v2.15.1 — Dezembro 2026</div>", "<div>v2.15.1 — December 2026</div>"),
+    ("<h1><em>MAPA-GR</em> — Documentação v2.16.0</h1>",
+     "<h1><em>MAPA-GR</em> — Documentation v2.16.0</h1>"),
+    ("<div>v2.16.0 — Dezembro 2026</div>", "<div>v2.16.0 — December 2026</div>"),
     ("            ← Voltar\n", "            ← Back\n"),
     ('id="nav-sobre">Sobre</a>', 'id="nav-sobre">About</a>'),
     ('id="nav-areas">Grandes Áreas</a>', 'id="nav-areas">Broad fields</a>'),
@@ -1485,6 +1485,8 @@ HELP_DOC = [
      '        <tr><td><strong>v2.13.5</strong></td><td>2026-12-11</td><td><strong>Census axis numbers in the page language.</strong> The axes and labels of the Higher Education Census charts followed the browser language and could show 9.000.000 on the English page; they now show 9,000,000 (on the Portuguese page, 9.000.000).</td></tr>'),
     ('        <tr><td><strong>v2.14.0</strong></td><td>2026-12-12</td><td><strong>Evasão: aba “Menor evasão”.</strong> A página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a> ganha uma aba com as áreas e os cursos em que menos alunos desistem: ranking por área de avaliação ou por nome do curso, os 3 primeiros cursos de cada grande área e a lista de cursos, com CSV próprio. Por padrão soma as turmas de 2013 a 2017, porque a taxa de uma turma só oscila muito, e só lista cursos com pelo menos 100 ingressantes e no máximo 10 % deles ainda matriculados. Duas marcas pedem cuidado na leitura: ‡ formatura precoce (mais da metade dos concluintes até a metade do prazo, sinal de aluno que entra com estudos já feitos) e † turma com 30 ou mais ingressantes e nenhum desistente.</td></tr>',
      '        <tr><td><strong>v2.14.0</strong></td><td>2026-12-12</td><td><strong>Dropout: “Lowest dropout” tab.</strong> The <a href="evasao.html" style="color:var(--accent);font-weight:700;">Dropout by programme (INEP)</a> page gets a tab with the areas and programmes where the fewest students drop out: ranking by assessment area or by programme name, the top 3 programmes of each broad field and the list of programmes, with its own CSV. By default it adds up the 2013 to 2017 entering classes, because the rate of a single class fluctuates a lot, and only lists programmes with at least 100 entrants and at most 10% of them still enrolled. Two marks call for careful reading: ‡ early graduation (more than half of the graduates by the midpoint of the standard duration, a sign of students who enter with previous studies) and † a class with 30 or more entrants and no dropouts.</td></tr>'),
+    ('        <tr><td><strong>v2.16.0</strong></td><td>2026-12-16</td><td><strong>Ciclo 2019.</strong> Entram os <strong>8.368 cursos</strong> do CPC 2019 do INEP (Engenharias, Arquitetura, Saúde, Agrárias, Biomedicina e 6 áreas de tecnólogo), com Enade, IDD, componentes e CPC; 179 saíram sem conceito. As Agrárias passam a ter dois ciclos, e as Engenharias, três (2017, 2019 e 2023). São <strong>605 cursos</strong> que não apareciam em nenhum outro ciclo e 11 instituições novas: a base passa a <strong>35.449 cursos</strong>, <strong>69.821 avaliações</strong> e 2.604 instituições. A página Evasão passa a 34.353 cursos. Enade, IDD e insumos de 2019 vêm da planilha do CPC, com 3 casas decimais; podem diferir em até 0,001 da planilha do Enade. Nenhum registro dos outros ciclos mudou.</td></tr>',
+     '        <tr><td><strong>v2.16.0</strong></td><td>2026-12-16</td><td><strong>The 2019 cycle.</strong> Added: the <strong>8,368 programmes</strong> of INEP’s 2019 CPC (engineering, architecture, health, agricultural sciences, biomedicine and 6 technologist fields), with Enade, IDD, components and CPC; 179 came out with no score. Agricultural sciences now have two cycles, and engineering three (2017, 2019 and 2023). <strong>605 programmes</strong> appeared in no other cycle, and 11 institutions are new: the database now has <strong>35,449 programmes</strong>, <strong>69,821 assessments</strong> and 2,604 institutions. The Dropout page now covers 34,353 programmes. The 2019 Enade, IDD and components come from the CPC spreadsheet, with 3 decimal places; they may differ by up to 0.001 from the Enade spreadsheet. No record from the other cycles changed.</td></tr>'),
     ('        <tr><td><strong>v2.15.1</strong></td><td>2026-12-16</td><td><strong>Revisão crítica da base, conferida registro a registro com as planilhas do INEP.</strong> (1) <strong>CPC 2018</strong>: o aplicativo dizia que o INEP não o havia publicado. Foi publicado em 2019. Os <strong>8.821 cursos</strong> do ciclo passam a ter a faixa CPC verdadeira (8.520 com CPC contínuo; 301 sem conceito) e os componentes; até a v2.15.0 aparecia no lugar a faixa ENADE, diferente da faixa CPC em <strong>4.270 cursos</strong>. (2) <strong>Evasão × CPC</strong>: 6.783 cursos usavam a faixa ENADE como se fosse CPC; agora só entra CPC. A página passa a incluir também os cursos que chegaram na v2.15.0 (33.752 no total). As taxas de evasão não mudam. (3) <strong>Comparador</strong>: cada curso vale pelo ciclo mais recente com CPC, escolhido antes das faixas mínimas. Antes, um curso abaixo do mínimo podia voltar pela faixa ENADE ou por um CPC antigo, e o mesmo curso podia ocupar duas posições do TOP 10. A faixa ENADE de ciclo sem CPC passa a vir marcada com <sup>E</sup>. (4) <strong>Cursos e avaliações</strong>: a base tem <strong>34.844 cursos</strong> e <strong>61.453 avaliações</strong> (um curso conta uma vez por ciclo); os textos chamavam as avaliações de cursos. (5) A Ajuda passa a dizer que o ciclo 2019 não está na base, e números desatualizados dela foram corrigidos.</td></tr>',
      '        <tr><td><strong>v2.15.1</strong></td><td>2026-12-16</td><td><strong>Critical review of the database, checked record by record against INEP’s spreadsheets.</strong> (1) <strong>2018 CPC</strong>: the app said INEP had not published it. It was published in 2019. The <strong>8,821 programmes</strong> in that cycle now have their true CPC band (8,520 with a continuous CPC; 301 with no score) and the components; up to v2.15.0 the ENADE band was shown instead, and it differed from the CPC band in <strong>4,270 programmes</strong>. (2) <strong>Dropout × CPC</strong>: 6,783 programmes used the ENADE band as if it were the CPC; now only the CPC is used. The page also takes in the programmes added in v2.15.0 (33,752 in total). The dropout rates do not change. (3) <strong>Comparator</strong>: each programme is represented by its most recent cycle with a CPC, chosen before the minimum bands are applied. Before, a programme below the minimum could come back through the ENADE band or an old CPC, and the same programme could take two places in the TOP 10. The ENADE band of a cycle with no CPC is now marked <sup>E</sup>. (4) <strong>Programmes and assessments</strong>: the database has <strong>34,844 programmes</strong> and <strong>61,453 assessments</strong> (a programme counts once per cycle); the texts called the assessments programmes. (5) The Help now states that the 2019 cycle is not in the database, and outdated figures in it were corrected.</td></tr>'),
     ('        <tr><td><strong>v2.15.0</strong></td><td>2026-12-16</td><td><strong>Enade 2025 dos bacharelados e tecnólogos e Enamed 2026.</strong> Entram <strong>8.711 cursos</strong> do Enade 2025 (9 áreas de bacharelado, entre elas Administração, Direito e Psicologia, e 8 de tecnólogo; INEP, 10/12/2026) e os <strong>352 cursos de Medicina do Enamed 2026</strong> (INEP, 16/12/2026), que abre o ciclo 2026. A base passa a <strong>61.453 cursos</strong> e 2.593 instituições. O ciclo 2025 tem agora <strong>dois modelos</strong>: bacharelados e tecnólogos saem com <strong>nota contínua</strong> (0 a 5), como em 2018; licenciaturas e Medicina, com o percentual de concluintes igual ou acima do padrão. O aplicativo separa os dois nos avisos e na Distribuição por Faixa. Nenhum dos dois conjuntos tem CPC ou IDD, ainda não publicados. No CSV do Painel, a coluna <code>pct_concl_acima_padrao_2025</code> passa a se chamar <code>pct_concl_acima_padrao</code>. A página Evasão não mudou: ainda não inclui os cursos que entram na base nesta versão. Nenhum registro dos ciclos anteriores mudou.</td></tr>',
@@ -1592,7 +1594,7 @@ EVASAO = [
     ('<option value="mod">Modalidade</option>', '<option value="mod">Delivery mode</option>'),
     ('<option value="ies">Institui&#231;&#227;o (IES)</option>', '<option value="ies">Institution</option>'),
     ('<span id="statusLeft">Carregando...</span>', '<span id="statusLeft">Loading...</span>'),
-    ("MAPA-GR v2.15.1 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.15.1 &#8212; INEP dropout | Prof."),
+    ("MAPA-GR v2.16.0 &#8212; Evas&#227;o INEP | Prof.", "MAPA-GR v2.16.0 &#8212; INEP dropout | Prof."),
     # ------------------------------------------- aba Menor evasao (v2.14.0)
     ("    mnGrupos: 'Menor desistência por {g}',",
      "    mnGrupos: 'Lowest dropout by {g}',"),
