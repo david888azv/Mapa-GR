@@ -284,7 +284,7 @@ table.data-table tr:hover{background:#FFE0B2;}
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.15.0';
+const VERSION = '2.15.1';
 const UF_REGIAO = {
     'AC':'N','AM':'N','AP':'N','PA':'N','RO':'N','RR':'N','TO':'N',
     'AL':'NE','BA':'NE','CE':'NE','MA':'NE','PB':'NE','PE':'NE','PI':'NE','RN':'NE','SE':'NE',
@@ -466,7 +466,9 @@ function atualizar() {
     }
 
     // Compute stats
+    // `cursos` traz uma linha por curso E ciclo: um curso avaliado em 3 ciclos conta 3 vezes
     const totalCursos = cursos.length;
+    const nDistintos = new Set(cursos.map(c => c.cc)).size;
     const totalIES = new Set(cursos.map(c => c.ci || c.sg)).size;
     const totalUFs = new Set(cursos.map(c => c.u)).size;
     const totalNi = cursos.reduce((s, c) => s + (c.ni || 0), 0);
@@ -478,13 +480,14 @@ function atualizar() {
     // Summary cards
     html += '<div class="card"><h2>Vis\u00e3o Geral</h2>';
     html += '<div class="stats-row">';
-    html += '<div class="stat-box"><div class="value">' + totalCursos.toLocaleString('pt-BR') + '</div><div class="label">Cursos</div></div>';
+    html += '<div class="stat-box"><div class="value">' + nDistintos.toLocaleString('pt-BR') + '</div><div class="label">Cursos</div></div>';
+    html += '<div class="stat-box"><div class="value">' + totalCursos.toLocaleString('pt-BR') + '</div><div class="label">Avalia\u00e7\u00f5es</div></div>';
     html += '<div class="stat-box"><div class="value">' + totalIES.toLocaleString('pt-BR') + '</div><div class="label">IES</div></div>';
     html += '<div class="stat-box"><div class="value">' + totalUFs + '</div><div class="label">UFs</div></div>';
     html += '<div class="stat-box"><div class="value">' + totalNi.toLocaleString('pt-BR') + '</div><div class="label">Inscritos</div></div>';
     html += '<div class="stat-box"><div class="value">' + totalNp.toLocaleString('pt-BR') + '</div><div class="label">Participantes</div></div>';
     html += '<div class="stat-box"><div class="value">' + taxaParticipacao + '%</div><div class="label">Taxa Participa\u00e7\u00e3o</div></div>';
-    html += '</div></div>';
+    html += '</div><p style="font-size:11px;color:var(--txt2);margin:8px 0 0;">Nas tabelas e gr\u00e1ficos abaixo, cada curso conta uma vez por ciclo em que foi avaliado.</p></div>';
 
     // Tab sections
     html += '<div class="tabs-section" id="tabsSec">';
@@ -601,7 +604,7 @@ function atualizar() {
     main.innerHTML = html;
 
     setTimeout(function() { renderAllCharts(cursos, f); }, 30);
-    setStatus(totalCursos.toLocaleString('pt-BR') + ' cursos | ' + totalNi.toLocaleString('pt-BR') + ' inscritos');
+    setStatus(nDistintos.toLocaleString('pt-BR') + ' cursos | ' + totalNi.toLocaleString('pt-BR') + ' inscritos');
 }
 
 // === SECTION SWITCHING ===
@@ -867,7 +870,7 @@ function renderCicloCharts(cursos) {
     });
 
     var years = Object.keys(byCiclo).sort();
-    var coresCiclo = ['#1B5E20','#2196F3','#FF5722','#9C27B0','#FF9800'];
+    var coresCiclo = ['#1B5E20','#2196F3','#FF5722','#9C27B0','#FF9800','#00838F','#795548'];
 
     var elCC = document.getElementById('chartCicloCursos');
     if (elCC) {
@@ -1094,7 +1097,8 @@ function exportReport() {
     var totalUFs = new Set(cursos.map(function(c){ return c.u; })).size;
 
     p('TOTAIS GERAIS:');
-    p('  Cursos: ' + cursos.length.toLocaleString('pt-BR'));
+    p('  Cursos: ' + new Set(cursos.map(function(c){ return c.cc; })).size.toLocaleString('pt-BR'));
+    p('  Avalia\u00e7\u00f5es (curso x ciclo): ' + cursos.length.toLocaleString('pt-BR'));
     p('  IES distintas: ' + totalIES.toLocaleString('pt-BR'));
     p('  UFs: ' + totalUFs);
     p('  Alunos inscritos: ' + totalNi.toLocaleString('pt-BR'));

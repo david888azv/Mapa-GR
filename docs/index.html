@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F244A">
-<meta name="description" content="MAPA-GR — Análise da graduação brasileira a partir dos indicadores SINAES/INEP (CPC, ENADE, IDD, IGC). Dados de 61.453 cursos em 9 grandes áreas.">
+<meta name="description" content="MAPA-GR — Análise da graduação brasileira a partir dos indicadores SINAES/INEP (CPC, ENADE, IDD, IGC). Dados de 34.844 cursos (61.453 avaliações) em 9 grandes áreas.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
 <link rel="canonical" href="https://david888azv.github.io/Mapa-GR/">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="MAPA-GR">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="MAPA-GR — Análise da Graduação Brasileira (INEP/SINAES)">
-<meta property="og:description" content="Sistema interativo e gratuito para explorar os indicadores da graduação brasileira (CPC, ENADE, IDD, IGC): 61.453 cursos, 9 grandes áreas, dados públicos do INEP/SINAES.">
+<meta property="og:description" content="Sistema interativo e gratuito para explorar os indicadores da graduação brasileira (CPC, ENADE, IDD, IGC): 34.844 cursos, 61.453 avaliações, 9 grandes áreas, dados públicos do INEP/SINAES.">
 <meta property="og:url" content="https://david888azv.github.io/Mapa-GR/">
 <!-- Marca DA ciência (daciencia.org): peça oficial do projeto, 1200x630 — o formato que
      Facebook/LinkedIn/WhatsApp esperam. Antes apontava para icons/icon-512.png, um ícone
@@ -30,7 +30,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="MAPA-GR — Análise da Graduação Brasileira (INEP/SINAES)">
-<meta name="twitter:description" content="Indicadores da graduação brasileira (CPC, ENADE, IDD, IGC) de 61.453 cursos, em 9 grandes áreas. Dados públicos do INEP/SINAES.">
+<meta name="twitter:description" content="Indicadores da graduação brasileira (CPC, ENADE, IDD, IGC) de 34.844 cursos, em 9 grandes áreas. Dados públicos do INEP/SINAES.">
 <meta name="twitter:image" content="https://david888azv.github.io/Mapa-GR/og-da-ciencia.png">
 <meta name="twitter:image:alt" content="DA ciência — Ciência com dados. Educação com evidência.">
 <link rel="manifest" href="manifest.json">
@@ -256,7 +256,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.15.0</div>
+        <div id="headerVersion">v2.15.1</div>
     </div>
 </div>
 
@@ -398,7 +398,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.15.0 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.15.1 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -412,7 +412,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.15.0';
+const VERSION = '2.15.1';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -820,6 +820,8 @@ async function analisar() {
     cursos.forEach(c => { if (c.pf != null) fs[c.pf] = (fs[c.pf]||0)+1; });
     const ufs = new Set(cursos.map(c => c.u));
     const ies = new Set(cursos.map(iesKey));
+    // `cursos` traz uma linha por curso E ciclo; o cartão conta cada curso uma vez
+    const nCursos = new Set(cursos.map(c => c.cc)).size;
 
     // Check partial data
     const partialCount = cursos.filter(c => c._partial).length;
@@ -828,7 +830,7 @@ async function analisar() {
 
     let html = `<div class="card"><h2>${scopeTitle} ${partialBadge}</h2>
         <div class="stats-row">
-            <div class="stat-box"><div class="value">${cursos.length}</div><div class="label">Cursos filtrados</div></div>
+            <div class="stat-box"><div class="value">${nCursos}</div><div class="label">Cursos filtrados${nCursos < cursos.length ? ` (${cursos.length} avaliações)` : ''}</div></div>
             <div class="stat-box"><div class="value">${ies.size}</div><div class="label">IES</div></div>
             <div class="stat-box"><div class="value">${ufs.size}</div><div class="label">UFs</div></div>
             <div class="stat-box"><div class="value">${vals.length ? arred(avg, 2) : '—'}</div><div class="label">${metricaLabel} (média${vals.length && vals.length < cursos.length ? ', n=' + vals.length : ''})</div></div>
@@ -855,7 +857,7 @@ async function analisar() {
     const nNovo = cursos.filter(c => c._mn).length;
     if (nSemCPC > 0) {
         html += `<div class="card" style="background:#FFF3E0;border-left:4px solid #FF9800;">
-            <p style="font-size:12px;margin:0;"><b>Aviso metodológico:</b> ${nSemCPC} curso(s) desta análise vêm do ENADE 2018 ou do Enade 2025 dos bacharelados e tecnólogos, para os quais o INEP não publicou o CPC. Para esses cursos, o rank usa a <b>faixa ENADE</b> como proxy, e indicadores como % Doutores, Infraestrutura e Regime de Trabalho não estão disponíveis.</p>
+            <p style="font-size:12px;margin:0;"><b>Aviso metodológico:</b> ${nSemCPC} curso(s) desta análise vêm do Enade 2025 dos bacharelados e tecnólogos, para os quais o INEP ainda não publicou o CPC. Para esses cursos, o rank usa a <b>faixa ENADE</b> como proxy, e indicadores como % Doutores, Infraestrutura e Regime de Trabalho não estão disponíveis.</p>
         </div>`;
     }
     if (nNovo > 0) {
@@ -979,14 +981,14 @@ function destroyCharts() {
     _charts = {};
 }
 
-// Origem da faixa: CPC (2017, 2021, 2022, 2023), faixa ENADE sem CPC (2018 e os
+// Origem da faixa: CPC (2017 a 2023), faixa ENADE sem CPC (os
 // bacharelados e tecnólogos de 2025) ou Conceito Enade do modelo novo (`_mn`:
 // licenciaturas e Medicina 2025, Enamed 2026). O ano não basta: 2025 tem os dois. São escalas diferentes e,
 // até a v2.10.1, o gráfico somava as três numa barra só.
 function origemFaixa(c) { return c._mn ? 'e25' : (c._partial ? 'e18' : 'cpc'); }
 const ORIGEM_FAIXA = {
     cpc: { rot: 'Faixa CPC', cor: null },
-    e18: { rot: 'Faixa ENADE 2018/2025 (sem CPC)', cor: '#90A4AE' },
+    e18: { rot: 'Faixa ENADE 2025 (sem CPC)', cor: '#90A4AE' },
     e25: { rot: 'Conceito Enade, modelo novo (2025/2026)', cor: '#7E57C2' }
 };
 function renderCharts(cursos, f) {

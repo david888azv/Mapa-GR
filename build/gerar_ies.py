@@ -21,7 +21,7 @@ CATEGORIAS = ('Pública Federal', 'Pública Estadual', 'Pública Municipal',
               'Comunitária/Confessional', 'Especial')
 
 DOCS = os.path.join(os.path.dirname(__file__), '..', 'docs')
-files = [f for f in glob.glob(os.path.join(DOCS, 'dados', '*.json'))
+files = [f for f in sorted(glob.glob(os.path.join(DOCS, 'dados', '*.json')))
          if 'censo' not in os.path.basename(f) and 'metadata' not in os.path.basename(f)
          and not os.path.basename(f).startswith(('ies', 'evasao'))]
 
@@ -33,7 +33,10 @@ for f in files:
         if ci is None:
             continue
         it = inst.setdefault(ci, {'nomes': Counter(), 'siglas': Counter(),
-                                  'cts': {}, 'ufs': Counter(), 'ccs': set()})
+                                  'cts': {}, 'ufs': Counter(), 'ccs': set(), 'ult': {}})
+        for k in (c.get('ie'), (c.get('sg') or '').strip()):
+            if k:
+                it['ult'][k] = max(it['ult'].get(k, 0), c.get('y') or 0)
         if c.get('ie'):
             it['nomes'][c['ie']] += 1
         s = (c.get('sg') or '').strip()
@@ -48,9 +51,14 @@ for f in files:
             it['ccs'].add(c['cc'])
 
 
-def top(counter, default=''):
-    """Grafia mais frequente — o INEP varia caixa/pontuação entre os ciclos."""
-    return counter.most_common(1)[0][0] if counter else default
+def top(counter, default='', ultimo=None):
+    """Grafia mais frequente — o INEP varia caixa/pontuação entre os ciclos.
+
+    No empate vale a do ciclo mais recente (`ultimo`: grafia -> ano). Antes decidia a
+    ordem dos arquivos no disco, e a sigla mudava de uma máquina para outra."""
+    if not counter:
+        return default
+    return max(counter, key=lambda k: (counter[k], (ultimo or {}).get(k, 0), k))
 
 
 pub = []
@@ -60,8 +68,8 @@ for ci, it in inst.items():
     if True:
         pub.append({
             'ci': ci,                      # código INEP da IES — chave da referência
-            'sigla': top(it['siglas']).upper(),
-            'nome': top(it['nomes']) or str(ci),
+            'sigla': top(it['siglas'], ultimo=it['ult']).upper(),
+            'nome': top(it['nomes'], ultimo=it['ult']) or str(ci),
             'uf': top(it['ufs']),
             'ct': ct,                      # esfera: exibida no seletor
             'n_cursos': len(it['ccs']),

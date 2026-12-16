@@ -10,7 +10,8 @@ Fontes:
   - CPC_2021.xlsx (Licenciaturas pós-COVID)
   - CPC_2022.xlsx (Sociais Aplicadas)
   - CPC_2023.xlsx (Saúde/Eng/Agro)
-  - conceito_enade_2018.xlsx + IDD_2018.xlsx (Sociais Aplicadas 2018, parcial)
+  - conceito_enade_2018.xlsx + IDD_2018.xlsx + CPC_2018.xlsx (Sociais Aplicadas 2018;
+    no INEP, o último se chama portal_CPC_edicao2018.xlsx)
   - conceito_enade_licenciaturas_2025.xlsx, conceito_enade_medicina_2025.xlsx e
     conceito_enamed_2026.xlsx (parciais, modelo novo: % de concluintes >= padrão)
   - conceito_enade_bacharelados_e_tecnologos_2025.xlsx (parcial, nota contínua)
@@ -419,8 +420,16 @@ def extract_cpc_2023(path):
     return out
 
 
-def extract_enade_idd_2018(enade_path, idd_path):
-    """2018: só Conceito ENADE + IDD (CPC completo não publicado)."""
+def extract_2018(enade_path, idd_path, cpc_path):
+    """2018: três planilhas do INEP, cada uma como fonte só do que é dela.
+
+    Até a v2.15.0 este ciclo entrava sem CPC, sob a afirmação de que o INEP não o
+    publicara. Publicou (portal_CPC_edicao2018.xlsx, na aba 2018 dos Indicadores de
+    Qualidade; atualizado em 19/12/2019). O cadastro do curso, o Enade e o IDD
+    continuam vindo das planilhas próprias porque a do CPC 2018 grava AUSÊNCIA como
+    zero (111 IDD, 155 notas do Enade, 956 siglas "0") e traz 294 municípios
+    divergentes, com código IBGE 0 ou trocado. Dela saem só o CPC e os componentes
+    que não existem em outro lugar."""
     wb_e = openpyxl.load_workbook(enade_path, read_only=True, data_only=True)
     ws_e = wb_e['Conceito_Enade_2018']
     cursos = {}
@@ -434,8 +443,7 @@ def extract_enade_idd_2018(enade_path, idd_path):
             'y': 2018, 'ar': s(r[2]), 'ci': iint(r[3]), 'ie': s(r[4]), 'sg': s(r[5]),
             'o': s(r[6]), 'ct': s(r[7]), 'cc': cc, 'm': s(r[9]), 'mu': s(r[11]), 'u': s(r[12]),
             'ni': iint(r[13]), 'np': iint(r[14]), 'fg': fnum(r[15]), 'ce': fnum(r[17]),
-            'e': fnum(r[19]), 'pf': iint(r[20]),  # Faixa ENADE (1-5) como proxy do CPC
-            '_partial': 1,  # flag: indicadores parciais (sem CPC completo)
+            'e': fnum(r[19]),
             '_cm': s(r[10]),  # Código do Município: só para normalizar `mu`, some depois
         }
     wb_i = openpyxl.load_workbook(idd_path, read_only=True, data_only=True)
@@ -448,19 +456,44 @@ def extract_enade_idd_2018(enade_path, idd_path):
             continue
         cursos[cc]['ib'] = fnum(r[17])
         cursos[cc]['ip'] = fnum(r[18])
+    ws_c = openpyxl.load_workbook(cpc_path, read_only=True, data_only=True)['CPC']
+    vistos = set()
+    for i, r in enumerate(ws_c.iter_rows(values_only=True)):
+        if i == 0:
+            if (s(r[0]), s(r[36]), s(r[37])) != ('Ano', 'CPC (Contínuo)', 'CPC (Faixa)'):
+                raise SystemExit(f'{cpc_path}: leiaute inesperado')
+            continue
+        if not r or not r[0]:
+            continue
+        if iint(r[0]) != 2018:   # a pasta já teve este arquivo com nome de CPC 2017
+            raise SystemExit(f'{cpc_path}: linha {i + 1} é do ano {r[0]}, não de 2018')
+        cc = iint(r[6])
+        if cc not in cursos or cc in vistos:
+            raise SystemExit(f'{cpc_path}: curso {cc} repetido ou ausente do Enade 2018')
+        vistos.add(cc)
+        c = cursos[cc]
+        c['pc'], c['pf'] = fnum(r[36]), iint(r[37])
+        # questionário do estudante (escala 1-6) e docentes: sem nota bruta não há nota
+        # padronizada; nos três primeiros, bruta 0 é ausência (0 não existe na escala)
+        for k, j in (('op', 24), ('nf', 26), ('of', 28)):
+            c[k] = fnum(r[j + 1]) if fnum(r[j]) else None
+        for k, j in (('ms', 30), ('dr', 32), ('rg', 34)):
+            c[k] = fnum(r[j + 1]) if fnum(r[j]) is not None else None
+    if len(vistos) != len(cursos):
+        raise SystemExit(f'{cpc_path}: {len(cursos) - len(vistos)} cursos do Enade 2018 sem linha')
     return [clean(d) for d in cursos.values()]
 
 
 # Enade 2025: modelo novo do INEP. Não há nota bruta/padronizada nem Conceito
 # contínuo — só o PERCENTUAL de concluintes igual ou acima do padrão de
 # proficiência e a faixa (1-5). Tampouco há CPC ou IDD (o INEP ainda não os
-# publicou para 2025). Entra como ciclo parcial, igual a 2018, com um campo
+# publicou para 2025). Entra como ciclo parcial (`_partial`), com um campo
 # próprio `pp` (percentual 0-100) que NÃO é comparável ao ENADE contínuo `e`.
 # Publicado em duas planilhas: Licenciaturas (26/05/2026) e Medicina (07/07/2026).
 # O Enamed 2026 (Medicina, 16/12/2026) tem o mesmo leiaute e o mesmo modelo.
 #
 # ATENÇÃO: o ano NÃO identifica o modelo. Os bacharelados e tecnólogos de 2025
-# (10/12/2026) saíram com nota contínua (0-5), como em 2018. Por isso os registros
+# (10/12/2026) saíram com nota contínua (0-5). Por isso os registros
 # do modelo novo levam a marca `_mn`, e é ela, não `y`, que o app consulta.
 
 CT_2025 = {  # grafias da planilha 2025 -> as dos demais ciclos (filtros do app)
@@ -530,10 +563,10 @@ def main():
     print(f'Lendo arquivos de {IN_DIR}')
     d17 = extract_cpc_2017(os.path.join(IN_DIR, 'CPC_2017.xlsx'))
     print(f'  CPC 2017: {len(d17)} cursos')
-    d18 = extract_enade_idd_2018(
-        os.path.join(IN_DIR, 'conceito_enade_2018.xlsx'),
-        os.path.join(IN_DIR, 'IDD_2018.xlsx'))
-    print(f'  ENADE+IDD 2018: {len(d18)} cursos (parcial, sem CPC composto)')
+    d18 = extract_2018(os.path.join(IN_DIR, 'conceito_enade_2018.xlsx'),
+                       os.path.join(IN_DIR, 'IDD_2018.xlsx'),
+                       os.path.join(IN_DIR, 'CPC_2018.xlsx'))
+    print(f'  CPC 2018: {len(d18)} cursos')
     n_mu, n_tab, residuais = normalizar_municipios(d18, IN_DIR)
     print(f'    Municípios normalizados: {n_mu} registros '
           f'({n_mu - n_tab} pelo Código do Município, {n_tab} pela tabela local)')
@@ -585,8 +618,9 @@ def main():
         groups[g].append(c)
         areas_per_group[g].add(c.get('ar', ''))
         cycles_per_group[g].add(c.get('y'))
-        if c.get('sg'):
-            ies_per_group[g].add(c.get('sg'))
+        # pelo código do INEP: a sigla falta em parte dos cursos e se repete entre IES
+        if c.get('ci') is not None:
+            ies_per_group[g].add(c['ci'])
 
     if fora:
         print(f'  ! áreas sem grande área, descartadas: {dict(fora)}')

@@ -57,7 +57,7 @@ RECORTES_MENOR = ((2013, 2017), (2010, 2017), (2010, 2012), (2016, 2017))
 # turma de ingresso -> último ano de acompanhamento da edição do INEP
 COORTES = {2010: 2019, 2011: 2020, 2012: 2021, 2013: 2022, 2014: 2023, 2015: 2024,
            2016: 2025, 2017: 2025, 2018: 2025, 2019: 2025, 2020: 2025, 2021: 2025}
-VERSAO = '2.14.1'
+VERSAO = '2.15.1'
 ORDEM_GA = ['exatas', 'biologicas', 'engenharias', 'saude', 'agrarias',
             'sociais', 'humanas', 'letras', 'tecnologos']
 FONTE_URL = ('https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/'
@@ -74,7 +74,10 @@ def le_app():
             chave = (c['y'], ORDEM_GA.index(ga))
             if cc not in ref or chave > ref[cc][0]:
                 ref[cc] = (chave, ga, c)
-            if c.get('pf') not in (None, '') and (cc not in cpc or c['y'] > cpc[cc][0]):
+            # exige o CPC contínuo: nos ciclos sem CPC (`_partial`: 2025 e 2026) `pf` é a
+            # faixa do ENADE. Até a v2.15.0 ela entrava como CPC e tomava o lugar do CPC
+            # verdadeiro de um ciclo anterior
+            if c.get('pc') is not None and c.get('pf') and (cc not in cpc or c['y'] > cpc[cc][0]):
                 cpc[cc] = (c['y'], int(c['pf']), c.get('pc'))
     return ref, cpc
 

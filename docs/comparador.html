@@ -545,6 +545,18 @@ function contToFaixa(v) {
     return 5;
 }
 
+// Nos ciclos sem CPC a faixa é do ENADE, e a tabela precisa dizer; no modelo novo
+// (`_mn`) o ENADE é o % de concluintes igual ou acima do padrão, não nota de 0 a 5.
+function faixaCell(c) {
+    if (c.pf == null) return '<td>—</td>';
+    const semCPC = c._partial ? `<sup title="Faixa ENADE: ciclo ${c.y} sem CPC">E</sup>` : '';
+    return `<td class="cpc-${c.pf}">${c.pf}${semCPC}</td>`;
+}
+function enadeTxt(c) {
+    if (c._mn) return c.pp != null ? arred(c.pp, 1) + '%' : '—';
+    return c.e != null ? arred(c.e, 2) : '—';
+}
+
 // ===== Classificação Pública x Privada (por categoria administrativa) =====
 // Pública = Federal/Estadual/Municipal. Demais (Privada c/ e s/ fins,
 // Comunitária/Confessional, Especial) entram como "Privada".
@@ -552,7 +564,22 @@ function isPublica(ct) {
     return /^p[uú]blica/i.test((ct || '').trim());
 }
 
-// Ano mais recente COM CPC. Os ciclos parciais (2018, 2025 e 2026, `_partial`)
+// Um registro por curso: o do ciclo mais recente com CPC; sem CPC em ciclo nenhum, o
+// mais recente que houver. Vem ANTES das faixas mínimas: até a v2.15.0 um curso
+// reprovado no mínimo pelo CPC voltava pela faixa ENADE de 2025 ou por um CPC antigo,
+// e o mesmo curso podia ocupar duas posições do TOP 10, uma por ciclo.
+function umPorCurso(cursos) {
+    const m = new Map();
+    cursos.forEach(c => {
+        const k = c.cc != null ? c.cc : c;
+        const a = m.get(k);
+        const temC = c.pc != null, temA = a && a.pc != null;
+        if (!a || (temC && !temA) || (temC === temA && c.y > a.y)) m.set(k, c);
+    });
+    return [...m.values()];
+}
+
+// Ano mais recente COM CPC. Os ciclos parciais (2025 e 2026, `_partial`)
 // não têm CPC — e o modelo novo do Enade nem nota contínua —, então o ranking abaixo,
 // que ordena por CPC→ENADE→IDD, ficaria sem critério. Eles só entram quando o
 // curso não tem nenhum ciclo completo. Sem isto, a partir da v2.9.0 toda
@@ -566,8 +593,7 @@ function anoMaisRecente(arr) {
 // ===== Seleção do melhor curso por UF =====
 // tipo: 'pub' | 'priv' | null (sem restrição de tipo)
 function pickBestForUF(area, uf, cpcMin, enadeMin, iddMin, tipo) {
-    const cand = CURRENT_DATA.cursos.filter(c => {
-        if (c.ar !== area || c.u !== uf) return false;
+    const cand = umPorCurso(CURRENT_DATA.cursos.filter(c => c.ar === area && c.u === uf)).filter(c => {
         if (c.pf == null || c.pf < cpcMin) return false;
         // ENADE e IDD: usa faixa derivada do contínuo (só aplica se houver valor)
         const fe = contToFaixa(c.e);
@@ -686,8 +712,7 @@ function topFilterCursos(area) {
     const searchTerm = $('tSearchSigla').value.trim().toUpperCase();
     // Siglas da grande área carregada: se o termo é uma delas, casa só ela (senão "contém").
     const siglas = new Set(CURRENT_DATA.cursos.map(c => (c.sg || '').toUpperCase()).filter(Boolean));
-    const cursos = CURRENT_DATA.cursos.filter(c => {
-        if (c.ar !== area) return false;
+    const cursos = umPorCurso(CURRENT_DATA.cursos.filter(c => c.ar === area)).filter(c => {
         if (c.pc == null) return false; // precisa de CPC contínuo para ranquear
         if (searchOn && searchTerm && !siglaCasa(c.sg, searchTerm, siglas)) return false;
         const r = UF_REGIAO[c.u] || '?';
@@ -894,7 +919,7 @@ function renderTopResults(picks, area, slug, cfg) {
             <th>Infra</th><th>Org.Ped</th>
         </tr></thead><tbody>`;
     picks.forEach((c, i) => {
-        const pfCell = c.pf != null ? `<td class="cpc-${c.pf}">${c.pf}</td>` : '<td>—</td>';
+        const pfCell = faixaCell(c);
         const pub = isPublica(c.ct);
         const tipoCell = `<td style="color:${pub?'#1B5E20':'#5B2C6F'};font-weight:600;">${pub?'Pública':'Privada'}</td>`;
         html += `<tr>
@@ -906,7 +931,7 @@ function renderTopResults(picks, area, slug, cfg) {
             <td style="font-size:11px;white-space:nowrap;" title="Códigos e-MEC vigentes na inscrição do ENADE ${c.y}">${c.ci != null ? c.ci : '—'}<span style="color:#B0B6BD;"> / </span>${c.cc != null ? c.cc : '—'}</td>
             ${pfCell}
             <td>${c.pc != null ? arred(c.pc, 2) : '—'}</td>
-            <td>${c.e != null ? arred(c.e, 2) : '—'}</td>
+            <td>${enadeTxt(c)}</td>
             <td>${c.ip != null ? arred(c.ip, 2) : '—'}</td>
             <td>${c.dr != null ? arred(c.dr, 2) : '—'}</td>
             <td>${c.ms != null ? arred(c.ms, 2) : '—'}</td>
@@ -917,7 +942,7 @@ function renderTopResults(picks, area, slug, cfg) {
     });
     html += `</tbody></table></div>
     <p style="font-size:10px;color:var(--txt2);margin-top:6px;">
-        f = faixa (1-5). Tipo: Pública (Federal/Estadual/Municipal) ou Privada (demais categorias). %Dr/Ms/Regime/Infra/Org.Ped são notas padronizadas do CPC.
+        f = faixa (1-5). Tipo: Pública (Federal/Estadual/Municipal) ou Privada (demais categorias). %Dr/Ms/Regime/Infra/Org.Ped são notas padronizadas do CPC. <sup>E</sup> = faixa ENADE, de ciclo sem CPC; ENADE com % = concluintes no padrão ou acima (modelo novo).
     </p></div>`;
 
     // Detalhes IES
@@ -1081,7 +1106,7 @@ function renderResults(picks, missing, area, slug, thresholds) {
             <th>Infra</th><th>Org.Ped</th>
         </tr></thead><tbody>`;
     picks.forEach((c, i) => {
-        const pfCell = c.pf != null ? `<td class="cpc-${c.pf}">${c.pf}</td>` : '<td>—</td>';
+        const pfCell = faixaCell(c);
         const pub = isPublica(c.ct);
         const tipoCell = `<td style="color:${pub?'#1B5E20':'#5B2C6F'};font-weight:600;">${pub?'Pública':'Privada'}</td>`;
         html += `<tr>
@@ -1093,7 +1118,7 @@ function renderResults(picks, missing, area, slug, thresholds) {
             <td style="font-size:11px;white-space:nowrap;" title="Códigos e-MEC vigentes na inscrição do ENADE ${c.y}">${c.ci != null ? c.ci : '—'}<span style="color:#B0B6BD;"> / </span>${c.cc != null ? c.cc : '—'}</td>
             ${pfCell}
             <td>${c.pc != null ? arred(c.pc, 2) : '—'}</td>
-            <td>${c.e != null ? arred(c.e, 2) : '—'}</td>
+            <td>${enadeTxt(c)}</td>
             <td>${c.ip != null ? arred(c.ip, 2) : '—'}</td>
             <td>${c.dr != null ? arred(c.dr, 2) : '—'}</td>
             <td>${c.ms != null ? arred(c.ms, 2) : '—'}</td>
@@ -1104,7 +1129,7 @@ function renderResults(picks, missing, area, slug, thresholds) {
     });
     html += `</tbody></table></div>
     <p style="font-size:10px;color:var(--txt2);margin-top:6px;">
-        f = faixa (1-5). Tipo: Pública (Federal/Estadual/Municipal) ou Privada (demais categorias). %Dr/Ms/Regime/Infra/Org.Ped são notas padronizadas do CPC.
+        f = faixa (1-5). Tipo: Pública (Federal/Estadual/Municipal) ou Privada (demais categorias). %Dr/Ms/Regime/Infra/Org.Ped são notas padronizadas do CPC. <sup>E</sup> = faixa ENADE, de ciclo sem CPC; ENADE com % = concluintes no padrão ou acima (modelo novo).
     </p></div>`;
 
     // Detalhes IES
@@ -1177,7 +1202,7 @@ function renderChart(picks, area, sameYear) {
                                 '',
                                 `IES: ${c.ie || '—'}`,
                                 `Município: ${c.mu || '—'}`,
-                                `Faixa CPC: ${c.pf || '—'}`,
+                                `${c._partial ? 'Faixa ENADE (sem CPC)' : 'Faixa CPC'}: ${c.pf || '—'}`,
                                 `Categoria: ${c.ct || '—'}`
                             ];
                         }
