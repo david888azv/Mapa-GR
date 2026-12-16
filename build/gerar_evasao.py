@@ -43,6 +43,7 @@ import argparse
 import glob
 import json
 import os
+import unicodedata
 from datetime import datetime
 
 import pandas as pd
@@ -57,7 +58,7 @@ RECORTES_MENOR = ((2013, 2017), (2010, 2017), (2010, 2012), (2016, 2017))
 # turma de ingresso -> último ano de acompanhamento da edição do INEP
 COORTES = {2010: 2019, 2011: 2020, 2012: 2021, 2013: 2022, 2014: 2023, 2015: 2024,
            2016: 2025, 2017: 2025, 2018: 2025, 2019: 2025, 2020: 2025, 2021: 2025}
-VERSAO = '2.16.0'
+VERSAO = '2.16.1'
 ORDEM_GA = ['exatas', 'biologicas', 'engenharias', 'saude', 'agrarias',
             'sociais', 'humanas', 'letras', 'tecnologos']
 FONTE_URL = ('https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/'
@@ -80,6 +81,12 @@ def le_app():
             if c.get('pc') is not None and c.get('pf') and (cc not in cpc or c['y'] > cpc[cc][0]):
                 cpc[cc] = (c['y'], int(c['pf']), c.get('pc'))
     return ref, cpc
+
+
+def chave_nome(nome):
+    """Nome de curso sem acento, caixa nem espaço repetido."""
+    s = unicodedata.normalize('NFD', str(nome).upper())
+    return ' '.join(''.join(ch for ch in s if unicodedata.category(ch) != 'Mn').split())
 
 
 def le_coorte(pasta, coorte, ano_ref):
@@ -173,6 +180,15 @@ def main():
     print('  app: %d cursos (códigos e-MEC distintos)' % len(ref))
     tab = {c: le_coorte(a.trajetoria, c, r) for c, r in COORTES.items()}
 
+    # uma grafia por nome de curso: a fonte mistura "LíNGUA" e "LÍNGUA", "SANITARIA" e
+    # "SANITÁRIA", e o ranking por nome saía dividido em dois grupos (v2.16.1)
+    conta = {}
+    for c in tab:
+        for nome, n in tab[c].NO_CURSO.astype(str).str.strip().str.upper().value_counts().items():
+            conta.setdefault(chave_nome(nome), {}).setdefault(nome, 0)
+            conta[chave_nome(nome)][nome] += n
+    grafia = {k: max(v, key=lambda x: (sum(ord(ch) > 127 for ch in x), v[x])) for k, v in conta.items()}
+
     tabelas = {k: [] for k in ('ar', 'ie', 'ct', 'nome')}
     idx = {k: {} for k in tabelas}
 
@@ -216,7 +232,7 @@ def main():
         linhas.append([
             cc, ORDEM_GA.index(ga), ix('ar', c['ar']), c.get('sg') or '',
             ix('ie', c.get('ie') or ''), ix('ct', c.get('ct') or ''), c.get('u') or '',
-            ix('nome', str(inep.NO_CURSO).strip()),
+            ix('nome', grafia[chave_nome(inep.NO_CURSO)]),
             int(inep.TP_GRAU_ACADEMICO) if pd.notna(inep.TP_GRAU_ACADEMICO) else 0,
             int(inep.TP_MODALIDADE_ENSINO) if pd.notna(inep.TP_MODALIDADE_ENSINO) else 0,
             pf, y_cpc, pc])

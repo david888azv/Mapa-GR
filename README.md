@@ -27,7 +27,7 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
   2025 e 2026 ainda não têm CPC nem IDD. Bacharelados e tecnólogos de 2025 trazem nota contínua;
   licenciaturas (2025) e Medicina (2025 e Enamed 2026) seguem o modelo novo do INEP: só o Conceito Enade, calculado pelo
   percentual de concluintes acima do padrão de proficiência, sem CPC nem IDD
-- **Censo da Educação Superior**: matrículas, ingressantes e concluintes, 2017–2024
+- **Censo da Educação Superior**: matrículas, ingressantes e concluintes, 2017 e 2021–2025
 - **Evasão por curso** (v2.12; 12 turmas desde a v2.13): taxas de desistência, conclusão e
   permanência das turmas de ingresso de 2010 a 2021, cada uma acompanhada por até 10 anos (até
   2019–2025, conforme a turma) pelos *Indicadores de Trajetória da Educação Superior* do INEP, em

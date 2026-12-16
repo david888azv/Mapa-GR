@@ -1,4 +1,4 @@
-<!-- sha:34c295c1c21f093a -->
+<!-- sha:a74a2e2f516923c6 -->
 
 <div class="card">
     <h2>Data sources — INEP</h2>
@@ -38,7 +38,8 @@
     </table>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Ethnic-racial quotas in 2024:</strong> INEP discontinued the column for places reserved "on ethnic grounds" (valid from 2009 to 2023) and now splits it into Black, mixed-race and Indigenous (PPI), quilombola, and traditional peoples and communities. To keep the series, MAPA-GR uses the sum of the three in 2024 — 310,049 enrolments, against 306,423 in the old column in 2023.</p>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Format changes in 2025:</strong> the programme table now carries only places, applicants and totals; the breakdowns (sex, race, age, shift, FIES, PROUNI, quotas, disability) come in a table aggregated at three overlapping levels (institution, programme, teaching site), of which MAPA-GR uses only one, the teaching site, so nothing is counted three times. At that level INEP suppresses cells with up to 3 students (data-protection law): each programme's total stays exact and only the suppressed part is split among its sites by share of enrolments, which affects only the breakdown by state. The day shift no longer includes the full-time shift; to keep the series, MAPA-GR adds the two. The 2025 counts of entrants by entrance exam and by Enem exceed the total number of entrants and were left out. The delivery-mode variable gained the <strong>blended</strong> (semi-presential) format (Decree 12,456/2025), with 51 thousand enrolments.</p>
-    <p style="font-size:12px;color:var(--txt2);margin-top:8px;">The raw microdata (457 MB for 2024 alone; in 2025, 835 MB for the student table alone) are processed locally in Python/DuckDB to produce a light consolidated JSON (&#8776; 8 MB) that feeds the dashboard in the browser. The full pipeline is in the repository at <code>censo_sup/pipeline_censo.py</code>.</p>
+    <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>State, degree and quotas (v2.16.1):</strong> enrolments, entrants and graduates stay in the state of the teaching centre; places and applicants for distance and blended learning, which INEP reports per programme, count in the state of the institution’s main campus. Centres outside Brazil appear as “Abroad”. Programmes without a degree type in the Census are basic-cycle entry (ABI) and the few sequential ones. Quota types overlap and do not add up to the total. The 2018, 2019 and 2020 Censuses are not in the database.</p>
+    <p style="font-size:12px;color:var(--txt2);margin-top:8px;">The raw microdata (457 MB for 2024 alone; in 2025, 835 MB for the student table alone) are processed locally in Python/DuckDB to produce a light consolidated JSON (&#8776; 5 MB) that feeds the dashboard in the browser. The full pipeline is in the repository at <code>censo_sup/pipeline_censo.py</code>.</p>
 </div>
 <div class="card">
     <h2>Higher Education Trajectory Indicators (dropout by programme)</h2>
