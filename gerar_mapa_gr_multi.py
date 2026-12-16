@@ -11,6 +11,9 @@ Fontes:
   - CPC_2022.xlsx (Sociais Aplicadas)
   - CPC_2023.xlsx (Saúde/Eng/Agro)
   - conceito_enade_2018.xlsx + IDD_2018.xlsx (Sociais Aplicadas 2018, parcial)
+  - conceito_enade_licenciaturas_2025.xlsx, conceito_enade_medicina_2025.xlsx e
+    conceito_enamed_2026.xlsx (parciais, modelo novo: % de concluintes >= padrão)
+  - conceito_enade_bacharelados_e_tecnologos_2025.xlsx (parcial, nota contínua)
 
 Saída: docs/dados/{grande_area}.json (minificado)
 """
@@ -454,11 +457,18 @@ def extract_enade_idd_2018(enade_path, idd_path):
 # publicou para 2025). Entra como ciclo parcial, igual a 2018, com um campo
 # próprio `pp` (percentual 0-100) que NÃO é comparável ao ENADE contínuo `e`.
 # Publicado em duas planilhas: Licenciaturas (26/05/2026) e Medicina (07/07/2026).
+# O Enamed 2026 (Medicina, 16/12/2026) tem o mesmo leiaute e o mesmo modelo.
+#
+# ATENÇÃO: o ano NÃO identifica o modelo. Os bacharelados e tecnólogos de 2025
+# (10/12/2026) saíram com nota contínua (0-5), como em 2018. Por isso os registros
+# do modelo novo levam a marca `_mn`, e é ela, não `y`, que o app consulta.
 
 CT_2025 = {  # grafias da planilha 2025 -> as dos demais ciclos (filtros do app)
     'Comunitária/ Confessional': 'Comunitária/Confessional',
 }
-MODAL_2025 = {'presencial': 'Educação Presencial', 'ead': 'Educação a Distância',
+OA_2025 = {'Centro Universitario': 'Centro Universitário'}  # grafia do Enamed 2026
+MODAL_2025 = {'1': 'Educação Presencial',  # o Enamed 2026 traz o código, não o nome
+              'presencial': 'Educação Presencial', 'ead': 'Educação a Distância',
               'educação presencial': 'Educação Presencial',
               'educação a distância': 'Educação a Distância'}
 
@@ -478,24 +488,37 @@ def _pct(v):
     return None if v is None else round(v * 100, 1)
 
 
-def extract_enade_2025(path):
-    """Conceito Enade 2025 (Licenciaturas ou Medicina) — ciclo parcial, sem CPC/IDD."""
+def extract_enade_2025(path, modelo_novo=True):
+    """Conceito Enade 2025/Enamed 2026 — ciclo parcial, sem CPC/IDD.
+
+    modelo_novo=True:  colunas 17-18 = total e % de concluintes >= padrão (`pp`).
+    modelo_novo=False: colunas 17-18 = nota bruta e Conceito contínuo (`e`).
+    O cabeçalho é conferido: trocar os dois gravaria percentual como nota.
+    """
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     ws = wb.worksheets[0]
     out = []
     for i, r in enumerate(ws.iter_rows(values_only=True)):
+        if i == 0:
+            esperado = 'Percentual' if modelo_novo else 'Conceito Enade (Contínuo)'
+            if not s(r[17]).startswith(esperado) or 'Faixa' not in s(r[18]):
+                raise SystemExit(f'{path}: leiaute inesperado, coluna 18 = {r[17]!r}')
         if i == 0 or not r or not isinstance(r[0], int):
             continue  # cabeçalho e notas de rodapé
         ct = s(r[8]).replace('\u200b', '').strip()
         grau = s(r[3]).capitalize()
         d = {
-            'y': 2025, 'ar': _area_2025(r[2], r[3]), 'g': grau, 'ci': iint(r[4]),
-            'ie': s(r[5]), 'sg': s(r[6]), 'o': s(r[7]), 'ct': CT_2025.get(ct, ct),
+            'y': r[0], 'ar': _area_2025(r[2], r[3]), 'g': grau, 'ci': iint(r[4]),
+            'ie': s(r[5]), 'sg': s(r[6]), 'o': OA_2025.get(s(r[7]), s(r[7])), 'ct': CT_2025.get(ct, ct),
             'cc': iint(r[9]), 'm': MODAL_2025.get(s(r[10]).lower(), s(r[10])),
             'mu': s(r[12]), 'u': s(r[13]), 'ni': iint(r[14]), 'np': iint(r[15]),
-            'pp': _pct(r[17]), 'pf': iint(r[18]),
+            'pf': iint(r[18]),
             '_partial': 1,
         }
+        if modelo_novo:
+            d['pp'], d['_mn'] = _pct(r[17]), 1
+        else:
+            d['e'] = fnum(r[17])
         out.append(clean(d))
     wb.close()
     return out
@@ -528,9 +551,15 @@ def main():
 
     d25 = (extract_enade_2025(os.path.join(IN_DIR, 'conceito_enade_licenciaturas_2025.xlsx'))
            + extract_enade_2025(os.path.join(IN_DIR, 'conceito_enade_medicina_2025.xlsx')))
-    print(f'  ENADE 2025: {len(d25)} cursos (parcial: Conceito Enade no modelo novo, sem CPC/IDD)')
+    print(f'  ENADE 2025, modelo novo: {len(d25)} cursos (parcial, sem CPC/IDD)')
+    d25b = extract_enade_2025(
+        os.path.join(IN_DIR, 'conceito_enade_bacharelados_e_tecnologos_2025.xlsx'),
+        modelo_novo=False)
+    print(f'  ENADE 2025, bacharelados e tecnólogos: {len(d25b)} cursos (parcial, nota contínua)')
+    d26 = extract_enade_2025(os.path.join(IN_DIR, 'conceito_enamed_2026.xlsx'))
+    print(f'  Enamed 2026 (Medicina): {len(d26)} cursos (parcial, modelo novo)')
 
-    all_courses = d17 + d18 + d21 + d22 + d23 + d25
+    all_courses = d17 + d18 + d21 + d22 + d23 + d25 + d25b + d26
     print(f'\nTotal cursos consolidados: {len(all_courses)}')
 
     # Nome real do curso (Censo) -> campo `nc`, só onde a área ENADE (`ar`) esconde
@@ -546,16 +575,21 @@ def main():
     areas_per_group = defaultdict(set)
     cycles_per_group = defaultdict(set)
     ies_per_group = defaultdict(set)
+    fora = defaultdict(int)
 
     for c in all_courses:
         g = group_of(c.get('ar', ''))
         if g is None:
+            fora[c.get('ar', '')] += 1
             continue
         groups[g].append(c)
         areas_per_group[g].add(c.get('ar', ''))
         cycles_per_group[g].add(c.get('y'))
         if c.get('sg'):
             ies_per_group[g].add(c.get('sg'))
+
+    if fora:
+        print(f'  ! áreas sem grande área, descartadas: {dict(fora)}')
 
     # Escrever cada grande área
     out_dir_docs = os.path.join(BASE, 'docs', 'dados')

@@ -7,7 +7,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F244A">
-<meta name="description" content="MAPA-GR — Analysis of Brazilian undergraduate education through the official SINAES/INEP indicators (CPC, ENADE, IDD, IGC). Data on 52,390 programmes across 9 broad fields.">
+<meta name="description" content="MAPA-GR — Analysis of Brazilian undergraduate education through the official SINAES/INEP indicators (CPC, ENADE, IDD, IGC). Data on 61,453 programmes across 9 broad fields.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
 <link rel="canonical" href="https://david888azv.github.io/Mapa-GR/en/">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:title" content="MAPA-GR — Analysis of Brazilian Undergraduate Education (INEP/SINAES)">
-<meta property="og:description" content="A free, interactive system for exploring the indicators of Brazilian undergraduate education (CPC, ENADE, IDD, IGC): 52,390 programmes, 9 broad fields, public data from INEP/SINAES.">
+<meta property="og:description" content="A free, interactive system for exploring the indicators of Brazilian undergraduate education (CPC, ENADE, IDD, IGC): 61,453 programmes, 9 broad fields, public data from INEP/SINAES.">
 <meta property="og:url" content="https://david888azv.github.io/Mapa-GR/en/">
 <!-- Marca DA ciência (daciencia.org): peça oficial do projeto, 1200x630 — o formato que
      Facebook/LinkedIn/WhatsApp esperam. Antes apontava para icons/icon-512.png, um ícone
@@ -34,7 +34,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="MAPA-GR — Analysis of Brazilian Undergraduate Education (INEP/SINAES)">
-<meta name="twitter:description" content="Indicators of Brazilian undergraduate education (CPC, ENADE, IDD, IGC) for 52,390 programmes across 9 broad fields. Public data from INEP/SINAES.">
+<meta name="twitter:description" content="Indicators of Brazilian undergraduate education (CPC, ENADE, IDD, IGC) for 61,453 programmes across 9 broad fields. Public data from INEP/SINAES.">
 <meta name="twitter:image" content="https://david888azv.github.io/Mapa-GR/og-da-ciencia.png">
 <meta name="twitter:image:alt" content="DA ciência — Science with data. Education with evidence.">
 <link rel="manifest" href="manifest.json">
@@ -260,7 +260,7 @@ tr:hover { background: #EEF2F7; }
             <div class="langsel"><a href="../index.html" hreflang="pt-BR" lang="pt-BR">PT</a><span class="cur" aria-current="true">EN</span></div>
         <div>Prof. David L. Azevedo</div>
         <div id="headerDate"></div>
-        <div id="headerVersion">v2.14.1</div>
+        <div id="headerVersion">v2.15.0</div>
     </div>
 </div>
 
@@ -362,7 +362,7 @@ tr:hover { background: #EEF2F7; }
                 <option value="rg">Faculty contract type (std)</option>
                 <option value="nf">Infrastructure (std)</option>
                 <option value="op">Teaching organisation (std)</option>
-                <option value="pp">% graduates ≥ standard (Enade 2025)</option>
+                <option value="pp">% graduates ≥ standard (Enade 2025/2026)</option>
             </select>
         </div>
 
@@ -402,7 +402,7 @@ tr:hover { background: #EEF2F7; }
 
 <div class="status-bar">
     <span id="statusLeft">Pronto</span>
-    <span id="statusRight">MAPA-GR v2.14.1 | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.15.0 | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -416,7 +416,7 @@ function arred(v, d) {
     const r = a < 1e-6 ? 0 : Math.round(Number(a.toPrecision(15) + 'e' + d));
     return (v < 0 && r !== 0 ? '-' : '') + (r / Math.pow(10, d)).toFixed(d);
 }
-const VERSION = '2.14.1';
+const VERSION = '2.15.0';
 
 // --- Nome real do curso (Censo INEP) vs. área de avaliação ENADE (`ar`) ---
 // O CPC agrupa por área ENADE; cursos sem exame próprio caem em áreas genéricas
@@ -442,7 +442,7 @@ const METRIC_LABELS = {
     pc:'CPC (continuous)', e:'ENADE (continuous)', ip:'IDD (std/cont)',
     dr:'% w/ doctorate (std)', ms:'% w/ MSc (std)', rg:'Contract type (std)',
     nf:'Infrastructure (std)', op:'Teaching org. (std)',
-    pp:'% graduates ≥ standard (Enade 2025)'
+    pp:'% graduates ≥ standard (Enade 2025/2026)'
 };
 
 let META = null;
@@ -454,7 +454,7 @@ let _sortDir = 1;
 
 // === REFERÊNCIA (IES escolhida no seletor pós-consentimento) ===
 // Da v2.5 à v2.9 eram selecionáveis só as públicas; desde a v2.10, todas as
-// 2.461 IES da base, inclusive privadas e comunitárias. A escolhida é destacada
+// 2.593 IES da base, inclusive privadas e comunitárias. A escolhida é destacada
 // (★, magenta) em toda a análise, como era fixo para a UnB. Default UnB até a
 // escolha; deep-link via ?ies=SIGLA ou ?ies=<código INEP>.
 //
@@ -656,7 +656,7 @@ function normModal(m) {
     const low = m.toLowerCase();
     return (low.includes('dist') || low.includes('eadé') || low === 'ead') ? 'EAD' : 'Presencial';
 }
-// Grau do curso. O INEP só preenche o grau nos ciclos 2017, 2021 e 2025; em
+// Grau do curso. O INEP só preenche o grau nos ciclos 2017, 2021, 2025 e 2026; em
 // 2018, 2022 e 2023 o campo vem vazio, e em 2017 vem "Outro" para áreas sem
 // sufixo. Até a v2.10.0 todos esses (33.810 cursos: Direito, Administração,
 // Medicina, as Engenharias…) caíam em "Tecnólogo/Outro", e "só Bacharelado"
@@ -782,8 +782,8 @@ function notaOrigemFaixa(cursos) {
     if ((n.cpc > 0) + (n.e18 > 0) + (n.e25 > 0) < 2) return '';
     const partes = [];
     if (n.cpc) partes.push(`${n.cpc} with a CPC band`);
-    if (n.e18) partes.push(`${n.e18} with a 2018 ENADE band`);
-    if (n.e25) partes.push(`${n.e25} with a 2025 Enade score`);
+    if (n.e18) partes.push(`${n.e18} with an ENADE band and no CPC`);
+    if (n.e25) partes.push(`${n.e25} with a new-model Enade score`);
     return `<p style="font-size:11px;color:#455A64;margin:6px 0 0;">The band counts add up different scales: ${partes.join(', ')}. The "Distribution by band" chart shows each one separately.</p>`;
 }
 function rotuloFaixa(c) { return c.pf != null ? 'Band ' + c.pf : 'no score'; }
@@ -866,16 +866,16 @@ async function analisar() {
 
     if (global) html += `<div class="card" style="background:#E8F4FD;border-left:4px solid #1565C0;"><p style="font-size:12px;margin:0;">🔎 <b>Global search</b> for "<b>${escHtml(f.searchTerm)}</b>" across the 9 broad fields. <b>Degree, Mode, Category, Band and Region</b> always apply; <b>Field, Cycle and State</b> apply when you untick some option (with everything ticked, the search covers every field, cycle and state).</p></div>`;
 
-    const n2018 = cursos.filter(c => c._partial && c.y === 2018).length;
-    const n2025 = cursos.filter(c => c._partial && c.y === 2025).length;
-    if (n2018 > 0) {
+    const nSemCPC = cursos.filter(c => c._partial && !c._mn).length;
+    const nNovo = cursos.filter(c => c._mn).length;
+    if (nSemCPC > 0) {
         html += `<div class="card" style="background:#FFF3E0;border-left:4px solid #FF9800;">
-            <p style="font-size:12px;margin:0;"><b>Methodological note:</b> ${n2018} programme(s) in this analysis come from the 2018 ENADE cycle, for which INEP did not publish the full composite CPC. For these programmes the ranking uses the <b>ENADE band</b> as a proxy, and indicators such as % with doctorate, infrastructure and faculty contract type are not available.</p>
+            <p style="font-size:12px;margin:0;"><b>Methodological note:</b> ${nSemCPC} programme(s) in this analysis come from the 2018 ENADE or from the 2025 Enade for bachelor and technologist programmes, for which INEP has not published the CPC. For these programmes the ranking uses the <b>ENADE band</b> as a proxy, and indicators como % Doutores, Infraestrutura e Regime de Trabalho não estão disponíveis.</p>
         </div>`;
     }
-    if (n2025 > 0) {
+    if (nNovo > 0) {
         html += `<div class="card" style="background:#FFF3E0;border-left:4px solid #FF9800;">
-            <p style="font-size:12px;margin:0;"><b>Methodological note — Enade 2025:</b> ${n2025} programme(s) in this analysis come from the 2025 cycle (teacher-education degrees and Medicine), assessed under INEP's <b>new model</b>. There is no continuous score: the Enade Concept is derived from the <b>percentage of graduates at or above the proficiency standard</b> (ENADE column, shown with %). INEP has not yet published CPC or IDD for 2025, and the 2025 band is <b>not directly comparable</b> with earlier cycles. To rank these programmes, choose the metric <b>% graduates ≥ standard (Enade 2025)</b>.</p>
+            <p style="font-size:12px;margin:0;"><b>Methodological note — new Enade model:</b> ${nNovo} programme(s) in this analysis were assessed under the <b>new model</b> of INEP (teacher-education degrees and Medicine in 2025; Medicine, through Enamed, in 2026). There is no continuous score: the Enade Concept is derived from the <b>percentage of graduates at or above the proficiency standard</b> (ENADE column, shown with %). INEP has not yet published CPC or IDD for these cycles, and the new-model band is <b>not directly comparable</b> with that of the other programmes. To rank these programmes, choose the metric <b>% graduates ≥ standard (Enade 2025/2026)</b>.</p>
         </div>`;
     }
 
@@ -947,7 +947,7 @@ function linhaTabela(c) {
             <td style="font-size:10px;white-space:nowrap;" title="e-MEC codes in force at ENADE ${c.y} registration">${c.ci != null ? c.ci : '—'}<span style="color:#B0B6BD;"> / </span>${c.cc != null ? c.cc : '—'}</td>
             ${pfCell}
             <td>${c.pc != null ? arred(c.pc, 2) : '—'}</td>
-            <td${c.pp != null ? ' title="Enade 2025: % of graduates at or above the proficiency standard"' : ''}>${c.e != null ? arred(c.e, 2) : (c.pp != null ? c.pp.toFixed(1) + '%' : '—')}</td>
+            <td${c.pp != null ? ' title="New Enade model: % of graduates at or above the proficiency standard"' : ''}>${c.e != null ? arred(c.e, 2) : (c.pp != null ? c.pp.toFixed(1) + '%' : '—')}</td>
             <td>${c.ip != null ? arred(c.ip, 2) : '—'}</td>
             <td>${c.dr != null ? arred(c.dr, 2) : '—'}</td>
             <td>${c.nf != null ? arred(c.nf, 2) : '—'}</td>
@@ -956,9 +956,9 @@ function linhaTabela(c) {
 
 // Ordenação pelo cabeçalho. Até a v2.10.1 reordenava só as 500 linhas exibidas,
 // comparava texto ("—" no meio dos números) e misturava, na coluna ENADE, a nota
-// contínua (0–5) com o % ≥ padrão do Enade 2025 (0–100). Agora reordena o
+// contínua (0–5) com o % ≥ padrão do modelo novo (0–100). Agora reordena o
 // recorte inteiro e reexibe as 500 primeiras; sem valor vai sempre para o fim; na
-// coluna ENADE os cursos com nota contínua vêm antes dos de 2025, cada grupo na
+// coluna ENADE os cursos com nota contínua vêm antes dos do modelo novo, cada grupo na
 // sua escala.
 let _tbl = { rows: [], limit: 500 };
 const _COL_CHAVE = [
@@ -994,14 +994,15 @@ function destroyCharts() {
     _charts = {};
 }
 
-// Origem da faixa: CPC (2017, 2021, 2022, 2023), faixa ENADE de 2018 (o INEP não
-// publicou CPC) ou Conceito Enade 2025 (modelo novo). São escalas diferentes e,
+// Origem da faixa: CPC (2017, 2021, 2022, 2023), faixa ENADE sem CPC (2018 e os
+// bacharelados e tecnólogos de 2025) ou Conceito Enade do modelo novo (`_mn`:
+// licenciaturas e Medicina 2025, Enamed 2026). O ano não basta: 2025 tem os dois. São escalas diferentes e,
 // até a v2.10.1, o gráfico somava as três numa barra só.
-function origemFaixa(c) { return c.y === 2025 ? 'e25' : (c._partial ? 'e18' : 'cpc'); }
+function origemFaixa(c) { return c._mn ? 'e25' : (c._partial ? 'e18' : 'cpc'); }
 const ORIGEM_FAIXA = {
     cpc: { rot: 'CPC band', cor: null },
-    e18: { rot: 'ENADE band 2018 (no CPC)', cor: '#90A4AE' },
-    e25: { rot: 'Enade 2025 score (new model)', cor: '#7E57C2' }
+    e18: { rot: 'ENADE band 2018/2025 (no CPC)', cor: '#90A4AE' },
+    e25: { rot: 'Enade score, new model (2025/2026)', cor: '#7E57C2' }
 };
 function renderCharts(cursos, f) {
     destroyCharts();
@@ -1146,7 +1147,7 @@ function buildReport(cursos, f) {
         unbCursos.forEach(c => {
             p(`  ${c.nc ? c.nc+' (ENADE: '+c.ar+')' : c.ar} ${c.y} — ${c.mu}/${c.u}`);
             p(`    e-MEC: IES ${c.ci!=null?c.ci:'—'} | curso ${c.cc!=null?c.cc:'—'}`);
-            p(`    Faixa: ${c.pf||'?'} | CPC cont: ${c.pc!=null?arred(c.pc, 3):'—'} | ENADE: ${c.e!=null?arred(c.e, 3):(c.pp!=null?c.pp.toFixed(1)+'% ≥ standard (2025 model)':'—')}`);
+            p(`    Faixa: ${c.pf||'?'} | CPC cont: ${c.pc!=null?arred(c.pc, 3):'—'} | ENADE: ${c.e!=null?arred(c.e, 3):(c.pp!=null?c.pp.toFixed(1)+'% ≥ standard (new model)':'—')}`);
             p(`    IDD pad: ${c.ip!=null?arred(c.ip, 3):'—'} | %Dr: ${c.dr!=null?arred(c.dr, 3):'—'} | %Mst: ${c.ms!=null?arred(c.ms, 3):'—'}`);
             p(`    Infra: ${c.nf!=null?arred(c.nf, 3):'—'} | Org.Ped: ${c.op!=null?arred(c.op, 3):'—'} | Regime: ${c.rg!=null?arred(c.rg, 3):'—'}`);
         });
@@ -1212,7 +1213,7 @@ async function exportCSV() {
     const f = getFilters();
     const cursos = await cursosFiltrados(f);
     if (!cursos.length) { toast('Nothing to export'); return; }
-    const header = ['grande_area','ano','sigla','ies','cod_ies_emec','cod_curso_emec','uf','municipio','area','nome_curso','grau','modalidade','categoria','faixa','cpc_cont','enade_cont','idd_pad','mestres_pad','doutores_pad','regime_pad','infra_pad','n_inscritos','n_participantes','pct_concl_acima_padrao_2025'];
+    const header = ['grande_area','ano','sigla','ies','cod_ies_emec','cod_curso_emec','uf','municipio','area','nome_curso','grau','modalidade','categoria','faixa','cpc_cont','enade_cont','idd_pad','mestres_pad','doutores_pad','regime_pad','infra_pad','n_inscritos','n_participantes','pct_concl_acima_padrao'];
     const rows = cursos.map(c => [
         `"${(c._ga || CURRENT.label).replace(/"/g,'""')}"`, c.y, c.sg, `"${(c.ie||'').replace(/"/g,'""')}"`,
         c.ci != null ? c.ci : '', c.cc != null ? c.cc : '',
@@ -1290,7 +1291,7 @@ function showQuickHelp(depois) {
         <h2 style="color:#0F244A;font-size:19px;margin-bottom:4px;text-align:center;">🧭 How to search MAPA-GR</h2>
         <p style="color:#666;font-size:12px;margin-bottom:16px;text-align:center;">Three steps to build a search or analysis.</p>
         ${passo(1, '#1565C0', 'Choose what to compare.', 'Click the broad-field tab at the top of the screen (Exact Sciences, Engineering, Health…). In the sidebar, tick the ENADE <b>Fields</b>, a single <b>Cycle</b> (so the ranking does not mix assessments from different years), the <b>Degree type</b>, the <b>Delivery mode</b> and the <b>Category</b>. To find an institution or a programme, tick <b>Filter by text</b> and type the acronym, the name or the e-MEC code (e.g. “UFPE Engenharia”).')}
-        ${passo(2, '#F57C00', 'Set the scope.', 'The <b>CPC/ENADE band</b> filter starts with only 3, 4 and 5 ticked: also tick 1, 2 and <b>No score</b> to see every programme. Narrow down by <b>Region</b> and <b>State</b> if you wish, and pick the <b>Main metric</b>: continuous CPC up to the 2023 cycle, or % of graduates at or above the standard for Enade 2025.')}
+        ${passo(2, '#F57C00', 'Set the scope.', 'The <b>CPC/ENADE band</b> filter starts with only 3, 4 and 5 ticked: also tick 1, 2 and <b>No score</b> to see every programme. Narrow down by <b>Region</b> and <b>State</b> if you wish, and pick the <b>Main metric</b>: continuous CPC up to the 2023 cycle, continuous ENADE for the 2025 bachelor and technologist programmes, or % of graduates at or above the standard for teacher-education degrees (2025) and Medicine (2025 and 2026).')}
         ${passo(3, '#2E7D32', 'Click Analyse.', 'You get the summary, the distribution by band, the ranking and the Top institutions, with your reference institution highlighted (★). <b>Report</b> and <b>Export CSV</b> take the results with you; the Comparator, the ENADE Statistics and the Census pages round off the analysis.')}
         <p style="font-size:11px;color:#777;margin:4px 0 14px;text-align:center;">Details on each indicator are under <b>? Help / Documentation</b> in the sidebar.</p>
         <div style="text-align:center;"><button type="button" onclick="fecharQuickHelp()" style="background:#E91E63;color:#fff;border:none;padding:10px 36px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">Got it</button></div>
@@ -1492,7 +1493,7 @@ async function startRefPicker() {
     if (iesQS) {
         // aceita o código INEP (não ambíguo) ou a sigla (1ª ocorrência)
         const lista = IES_PUB.ies || [];
-        // sigla repetida (170 entre as 2.461 IES): fica a de mais cursos; o
+        // sigla repetida (176 entre as 2.593 IES): fica a de mais cursos; o
         // código INEP é o único deep-link sem ambiguidade
         const hit = (/^\d+$/.test(iesQS) ? lista.find(i => i.ci === Number(iesQS)) : null)
                  || lista.filter(i => i.sigla === iesQS).sort((a, b) => b.n_cursos - a.n_cursos)[0];

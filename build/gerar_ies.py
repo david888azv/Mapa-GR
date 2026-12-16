@@ -23,7 +23,7 @@ CATEGORIAS = ('Pública Federal', 'Pública Estadual', 'Pública Municipal',
 DOCS = os.path.join(os.path.dirname(__file__), '..', 'docs')
 files = [f for f in glob.glob(os.path.join(DOCS, 'dados', '*.json'))
          if 'censo' not in os.path.basename(f) and 'metadata' not in os.path.basename(f)
-         and not os.path.basename(f).startswith('ies_')]
+         and not os.path.basename(f).startswith(('ies', 'evasao'))]
 
 inst = {}  # ci -> {nomes, siglas, cts, ufs, ccs}
 for f in files:
@@ -71,7 +71,7 @@ for ci, it in inst.items():
 pub.sort(key=lambda x: x['nome'].upper())
 
 out = {
-    'gerado_em': '2026-11-17',
+    'gerado_em': '2026-12-16',
     'chave': 'ci',
     'categoria': 'Todas (públicas, privadas e especiais)',
     'categorias': list(CATEGORIAS),
