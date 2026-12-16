@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAPA-GR v2.16.0 — Documentação e Fontes de Dados</title>
+<title>MAPA-GR v2.16.1 — Documentação e Fontes de Dados</title>
 <meta name="description" content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES (CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
@@ -86,13 +86,13 @@ a{color:#2563EB;}
 <div class="header">
     <div class="left">
         <a class="brand" href="https://daciencia.org" target="_blank" rel="noopener" title="DA ciência — daciencia.org"><img src="mark-da-ciencia.png" alt="DA ciência" width="232" height="233"></a>
-        <h1><em>MAPA-GR</em> — Documentação v2.16.0</h1>
+        <h1><em>MAPA-GR</em> — Documentação v2.16.1</h1>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
         <div class="meta">
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/help-doc.html" hreflang="en" lang="en">EN</a></div>
             <div>Prof. David L. Azevedo</div>
-            <div>v2.16.0 — Dezembro 2026</div>
+            <div>v2.16.1 — Dezembro 2026</div>
         </div>
         <button onclick="window.close(); if(!window.closed) window.location.href='index.html';"
             style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3);"
@@ -399,7 +399,7 @@ a{color:#2563EB;}
         <tr>
             <td><strong>Cobertura</strong></td>
             <td>35.449 cursos (69.821 avaliações) que participaram do ENADE nos ciclos 2017, 2018, 2019, 2021, 2022, 2023, 2025 e 2026</td>
-            <td>~720 mil linhas de curso×IES×modalidade (&#8776; 10,23 milhões de matrículas em 2024)</td>
+            <td>~46 mil cursos em 923 mil locais de oferta (&#8776; 10,64 milhões de matrículas em 2025)</td>
         </tr>
         <tr>
             <td><strong>Granularidade útil</strong></td>
@@ -429,7 +429,7 @@ a{color:#2563EB;}
     no repositório). Resultado:</p>
     <div class="warn-box">
         <strong>Conclusão da auditoria:</strong> a fórmula <code>matrículas ≈ n_inscritos × duração × α / r</code>
-        acerta no <strong>agregado nacional</strong> (erro &#8776; &#177;2%), mas os erros por grau, área e UF
+        acertava o <strong>agregado nacional</strong> na base em que foi calibrada (erro &#8776; &#177;2%, abril de 2026), mas com a base atual, que tem mais ciclos, erra em +31%; e os erros por grau, área e UF
         chegam a <strong>±150%</strong> &#8212; inúteis para análise fina. <strong>Por isso usamos o Censo real</strong>, que o INEP
         publica anualmente. A auditoria completa e o script estão documentados na pasta <code>metodologia/</code>.
     </div>
@@ -484,7 +484,8 @@ a{color:#2563EB;}
     </table>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Cotas étnico-raciais em 2024:</strong> o INEP descontinuou a coluna de reserva de vagas “de cunho étnico” (válida de 2009 a 2023) e passou a separá-la em pretos, pardos e indígenas (PPI), quilombolas e povos e comunidades tradicionais. Para manter a série, o MAPA-GR usa a soma das três em 2024 — 310.049 matrículas, contra 306.423 da coluna antiga em 2023.</p>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Mudanças de formato em 2025:</strong> a tabela de cursos passou a trazer só vagas, inscritos e totais; os recortes (sexo, cor/raça, idade, turno, FIES, PROUNI, cotas, PcD) vêm numa tabela agregada em três níveis sobrepostos (IES, curso, local de oferta), da qual o MAPA-GR usa um só, o local de oferta, para não contar três vezes. Nesse nível o INEP suprime as células com até 3 alunos (LGPD): o total de cada curso continua exato e só a parte suprimida é repartida entre os locais pela proporção de matrículas, o que afeta apenas a divisão por UF. O turno diurno passou a excluir o integral; para manter a série, o MAPA-GR soma os dois. Os ingressantes por vestibular e por Enem de 2025 excedem o total de ingressantes e ficaram de fora. A variável de modalidade ganhou o formato <strong>semipresencial</strong> (Decreto 12.456/2025), com 51 mil matrículas.</p>
-    <p style="font-size:12px;color:var(--txt2);margin-top:8px;">Os microdados brutos (457 MB só de 2024; em 2025, 835 MB só na tabela de alunos) são processados localmente em Python/DuckDB para gerar um JSON consolidado e leve (&#8776; 8 MB) que alimenta o dashboard no navegador. O pipeline completo está no repositório em <code>censo_sup/pipeline_censo.py</code>.</p>
+    <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>UF, grau e cotas (v2.16.1):</strong> matrículas, ingressantes e concluintes ficam na UF do polo; vagas e inscritos do EAD e do semipresencial, que o INEP informa por curso, entram na UF da sede da instituição. Polos fora do Brasil aparecem como “Exterior”. Os cursos sem grau no Censo são a área básica de ingresso (ABI) e os poucos sequenciais. Os tipos de reserva de vaga se sobrepõem e não somam o total. Os Censos de 2018, 2019 e 2020 não estão na base.</p>
+    <p style="font-size:12px;color:var(--txt2);margin-top:8px;">Os microdados brutos (457 MB só de 2024; em 2025, 835 MB só na tabela de alunos) são processados localmente em Python/DuckDB para gerar um JSON consolidado e leve (&#8776; 5 MB) que alimenta o dashboard no navegador. O pipeline completo está no repositório em <code>censo_sup/pipeline_censo.py</code>.</p>
 </div>
 <div class="card">
     <h2>Indicadores de Trajetória da Educação Superior (evasão por curso)</h2>
@@ -606,6 +607,7 @@ a{color:#2563EB;}
         <tr><td><strong>v2.15.0</strong></td><td>2026-12-16</td><td><strong>Enade 2025 dos bacharelados e tecnólogos e Enamed 2026.</strong> Entram <strong>8.711 cursos</strong> do Enade 2025 (9 áreas de bacharelado, entre elas Administração, Direito e Psicologia, e 8 de tecnólogo; INEP, 10/12/2026) e os <strong>352 cursos de Medicina do Enamed 2026</strong> (INEP, 16/12/2026), que abre o ciclo 2026. A base passa a <strong>61.453 cursos</strong> e 2.593 instituições. O ciclo 2025 tem agora <strong>dois modelos</strong>: bacharelados e tecnólogos saem com <strong>nota contínua</strong> (0 a 5), como em 2018; licenciaturas e Medicina, com o percentual de concluintes igual ou acima do padrão. O aplicativo separa os dois nos avisos e na Distribuição por Faixa. Nenhum dos dois conjuntos tem CPC ou IDD, ainda não publicados. No CSV do Painel, a coluna <code>pct_concl_acima_padrao_2025</code> passa a se chamar <code>pct_concl_acima_padrao</code>. A página Evasão não mudou: ainda não inclui os cursos que entram na base nesta versão. Nenhum registro dos ciclos anteriores mudou.</td></tr>
         <tr><td><strong>v2.15.1</strong></td><td>2026-12-16</td><td><strong>Revisão crítica da base, conferida registro a registro com as planilhas do INEP.</strong> (1) <strong>CPC 2018</strong>: o aplicativo dizia que o INEP não o havia publicado. Foi publicado em 2019. Os <strong>8.821 cursos</strong> do ciclo passam a ter a faixa CPC verdadeira (8.520 com CPC contínuo; 301 sem conceito) e os componentes; até a v2.15.0 aparecia no lugar a faixa ENADE, diferente da faixa CPC em <strong>4.270 cursos</strong>. (2) <strong>Evasão × CPC</strong>: 6.783 cursos usavam a faixa ENADE como se fosse CPC; agora só entra CPC. A página passa a incluir também os cursos que chegaram na v2.15.0 (33.752 no total). As taxas de evasão não mudam. (3) <strong>Comparador</strong>: cada curso vale pelo ciclo mais recente com CPC, escolhido antes das faixas mínimas. Antes, um curso abaixo do mínimo podia voltar pela faixa ENADE ou por um CPC antigo, e o mesmo curso podia ocupar duas posições do TOP 10. A faixa ENADE de ciclo sem CPC passa a vir marcada com <sup>E</sup>. (4) <strong>Cursos e avaliações</strong>: a base tem <strong>34.844 cursos</strong> e <strong>61.453 avaliações</strong> (um curso conta uma vez por ciclo); os textos chamavam as avaliações de cursos. (5) A Ajuda passa a dizer que o ciclo 2019 não está na base, e números desatualizados dela foram corrigidos.</td></tr>
         <tr><td><strong>v2.16.0</strong></td><td>2026-12-16</td><td><strong>Ciclo 2019.</strong> Entram os <strong>8.368 cursos</strong> do CPC 2019 do INEP (Engenharias, Arquitetura, Saúde, Agrárias, Biomedicina e 6 áreas de tecnólogo), com Enade, IDD, componentes e CPC; 179 saíram sem conceito. As Agrárias passam a ter dois ciclos, e as Engenharias, três (2017, 2019 e 2023). São <strong>605 cursos</strong> que não apareciam em nenhum outro ciclo e 11 instituições novas: a base passa a <strong>35.449 cursos</strong>, <strong>69.821 avaliações</strong> e 2.604 instituições. A página Evasão passa a 34.353 cursos. Enade, IDD e insumos de 2019 vêm da planilha do CPC, com 3 casas decimais; podem diferir em até 0,001 da planilha do Enade. Nenhum registro dos outros ciclos mudou.</td></tr>
+        <tr><td><strong>v2.16.1</strong></td><td>2026-12-16</td><td><strong>Revisão da página Censo e da aba Menor evasão, conferidas com os microdados do INEP.</strong> (1) <strong>Vagas e inscritos do EAD</strong>: de 2017 a 2024 o INEP os informa sem UF, e a página os deixava de fora (17 a 19 milhões de vagas por ano em 2021–2024); a série dava um salto falso em 2025. Agora entram na UF da sede da instituição, em todos os anos. (2) <strong>Categoria administrativa</strong>: o filtro só mudava as abas Top IES e Cat. Administrativa; agora vale em toda a página, e o de Grande Área passa a valer também nessas duas. (3) <strong>Cursos sem grau</strong> (área básica de ingresso e sequenciais, 28 a 64 mil matrículas por ano) e polos no exterior (até 2,8 mil) deixam de ser descartados: com todos os filtros marcados, os números são os totais nacionais. (4) A categoria <strong>Especial</strong> conta como pública, como no INEP. (5) Cor/raça ganha a fatia “Não declarada” (15 % a 26 % das matrículas). (6) As cotas por tipo viram barras: os tipos se sobrepõem, e a rosca somava mais que o total. (7) Top IES cobre todas as instituições em todos os anos, com UF e região pela sede. (8) O crescimento por região mostra o período certo; a linha dos gráficos não é mais suavizada. (9) <strong>Menor evasão</strong>: contagens, taxas, marcas e ordem conferem com as planilhas do INEP; quatro nomes de curso com duas grafias, que dividiam o ranking por nome, foram unificados.</td></tr>
         <tr><td><strong>v2.14.1</strong></td><td>2026-12-12</td><td><strong>Menor evasão: marca § de entrada indireta.</strong> Na aba “Menor evasão”, a marca § mostra os cursos em que metade ou mais dos ingressantes da turma não consta como ingressante do curso no Censo do ano de entrada: em geral chegaram depois de um ciclo comum (Área Básica de Ingresso) ou por outro código. Quem saiu antes disso não é contado pelo INEP, e a evasão parece menor do que é. Uma caixa permite ocultar esses cursos, e o CSV ganha a coluna <code>entrada_indireta</code>. As taxas não mudam.</td></tr>
         <tr><td><strong>v2.11.6</strong></td><td>2026-12-04</td><td><strong>Siglas maiores.</strong> As siglas das UFs nos gráficos de barras por UF voltam ao tamanho padrão (12 px); só giram quando falta espaço.</td></tr>
         <tr><td><strong>v2.11.5</strong></td><td>2026-12-04</td><td><strong>Rótulos das UFs.</strong> Os gráficos de barras por UF (Painel, Estatísticas e Censo) passam a mostrar a sigla de <strong>todos</strong> os estados; antes o Chart.js pulava rótulos quando o espaço era curto (no Nordeste, só PE, BA, RN, PI e AL apareciam). Com muitas UFs, as siglas giram em vez de sumir.</td></tr>
@@ -736,7 +738,7 @@ a{color:#2563EB;}
 </div>
 
 <div class="contact">
-    <strong>MAPA-GR</strong> v2.16.0 | Prof. David L. Azevedo |
+    <strong>MAPA-GR</strong> v2.16.1 | Prof. David L. Azevedo |
     <a href="mailto:contato@daciencia.org">contato@daciencia.org</a> |
     <a href="https://daciencia.org" target="_blank" rel="noopener">daciencia.org</a>
 </div>

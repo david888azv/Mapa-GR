@@ -384,7 +384,7 @@ table.data-table th.ord:hover{background:var(--censo2);}
                         <label><input type="checkbox" id="mnInd" onchange="renderMenor()"> Hide programmes with indirect entry (&#167;)</label>
                     </div>
                     <p class="nota">This tab has its own classes and minimums and always measures at the end of follow-up. The other filters in the menu (field, area, degree, mode, region, state, institution type and acronym) apply here. The 2018 to 2021 classes are left out: some of their students are still enrolled, so dropout looks lower than it will be.</p>
-                    <div class="aviso" style="margin-top:8px;"><strong>Low dropout is no proof of quality.</strong> Entrance selection, student profile and form of admission weigh heavily. <strong>&#8225;</strong> Early graduation: more than half of the graduates finished by the midpoint of the standard duration, a sign that many enter with previous studies (second cycle after an interdisciplinary bachelor, second qualification, credit transfer). <strong>&#8224;</strong> At least one of the classes, with 30 or more entrants, records no dropouts: this is rare, and the record is worth checking with the institution. <strong>&#167;</strong> Indirect entry: half or more of the entrants in the class are not recorded as entrants of the programme in the Census of their entry year. Most arrived after a common first cycle (&#193;rea B&#225;sica de Ingresso) or under another programme code. Those who left before that are not counted, so dropout looks lower than it is.</div>
+                    <div class="aviso" style="margin-top:8px;"><strong>Low dropout is no proof of quality.</strong> Entrance selection, student profile and form of admission weigh heavily. <strong>&#8225;</strong> Early graduation (only programmes of 5 years or more): more than half of the graduates finished by the midpoint of the standard duration, a sign that many enter with previous studies (second cycle after an interdisciplinary bachelor, second qualification, credit transfer). <strong>&#8224;</strong> At least one of the classes, with 30 or more entrants, records no dropouts: this is rare, and the record is worth checking with the institution. <strong>&#167;</strong> Indirect entry: half or more of the entrants in the class are not recorded as entrants of the programme in the Census of their entry year. Most arrived after a common first cycle (&#193;rea B&#225;sica de Ingresso) or under another programme code. Those who left before that are not counted, so dropout looks lower than it is.</div>
                 </div>
                 <div id="menorCorpo"></div>
             </div>
@@ -394,13 +394,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Loading...</span>
-    <span id="statusRight">MAPA-GR v2.16.0 &#8212; INEP dropout | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.16.1 &#8212; INEP dropout | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.16.0';
+const VERSION = '2.16.1';
 const LOC = 'en-US';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -477,7 +477,7 @@ const T = {
     mnSemCurso: 'No programme meets the criteria in this selection.',
     mnBotao: 'Export CSV (lowest dropout)',
     mnMarcas: 'Marks',
-    mnCedoT: 'Early graduation: more than half of the graduates finished by the midpoint of the standard duration',
+    mnCedoT: 'Early graduation (programmes of 5 years or more): more than half of the graduates finished by the midpoint of the standard duration',
     mnZeroT: 'Class with 30 or more entrants and no dropouts',
     mnIndT: 'Indirect entry: half or more of the entrants did not enter the programme directly; dropout looks lower than it is',
     mnCsv: 'Lowest dropout',

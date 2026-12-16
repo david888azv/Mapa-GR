@@ -380,7 +380,7 @@ table.data-table th.ord:hover{background:var(--censo2);}
                         <label><input type="checkbox" id="mnInd" onchange="renderMenor()"> Ocultar cursos com entrada indireta (&#167;)</label>
                     </div>
                     <p class="nota">Esta aba tem turmas e m&#237;nimos pr&#243;prios e mede sempre no fim do acompanhamento. Os demais filtros do menu (&#225;rea, grau, modalidade, regi&#227;o, UF, categoria e sigla) valem aqui. As turmas de 2018 a 2021 ficam de fora: parte dos alunos ainda est&#225; matriculada, e a evas&#227;o parece menor do que ser&#225;.</p>
-                    <div class="aviso" style="margin-top:8px;"><strong>Evas&#227;o baixa n&#227;o &#233; prova de qualidade.</strong> Sele&#231;&#227;o na entrada, perfil dos alunos e forma de ingresso pesam muito. <strong>&#8225;</strong> Formatura precoce: mais da metade dos concluintes se formou at&#233; a metade do prazo do curso, sinal de que muitos entram com estudos j&#225; feitos (segundo ciclo depois de um bacharelado interdisciplinar, segunda habilita&#231;&#227;o, aproveitamento de cr&#233;ditos). <strong>&#8224;</strong> Ao menos uma das turmas, com 30 ou mais ingressantes, n&#227;o registra nenhum desistente: &#233; raro, e vale conferir o registro com a institui&#231;&#227;o. <strong>&#167;</strong> Entrada indireta: metade ou mais dos ingressantes da turma n&#227;o consta como ingressante do curso no Censo do ano de entrada. Em geral chegaram depois de um ciclo comum (&#193;rea B&#225;sica de Ingresso) ou por outro c&#243;digo de curso. Quem saiu antes disso n&#227;o &#233; contado, e a evas&#227;o do curso parece menor do que &#233;.</div>
+                    <div class="aviso" style="margin-top:8px;"><strong>Evas&#227;o baixa n&#227;o &#233; prova de qualidade.</strong> Sele&#231;&#227;o na entrada, perfil dos alunos e forma de ingresso pesam muito. <strong>&#8225;</strong> Formatura precoce (s&#243; cursos com prazo de 5 anos ou mais): mais da metade dos concluintes se formou at&#233; a metade do prazo do curso, sinal de que muitos entram com estudos j&#225; feitos (segundo ciclo depois de um bacharelado interdisciplinar, segunda habilita&#231;&#227;o, aproveitamento de cr&#233;ditos). <strong>&#8224;</strong> Ao menos uma das turmas, com 30 ou mais ingressantes, n&#227;o registra nenhum desistente: &#233; raro, e vale conferir o registro com a institui&#231;&#227;o. <strong>&#167;</strong> Entrada indireta: metade ou mais dos ingressantes da turma n&#227;o consta como ingressante do curso no Censo do ano de entrada. Em geral chegaram depois de um ciclo comum (&#193;rea B&#225;sica de Ingresso) ou por outro c&#243;digo de curso. Quem saiu antes disso n&#227;o &#233; contado, e a evas&#227;o do curso parece menor do que &#233;.</div>
                 </div>
                 <div id="menorCorpo"></div>
             </div>
@@ -390,13 +390,13 @@ table.data-table th.ord:hover{background:var(--censo2);}
 
 <div class="status-bar">
     <span id="statusLeft">Carregando...</span>
-    <span id="statusRight">MAPA-GR v2.16.0 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
+    <span id="statusRight">MAPA-GR v2.16.1 &#8212; Evas&#227;o INEP | Prof. David L. Azevedo</span>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const VERSION = '2.16.0';
+const VERSION = '2.16.1';
 const LOC = 'pt-BR';
 
 // Textos da interface montados pelo JS. Um por linha: a versao em ingles
@@ -473,7 +473,7 @@ const T = {
     mnSemCurso: 'Nenhum curso atende aos critérios neste recorte.',
     mnBotao: 'Exportar CSV (menor evasão)',
     mnMarcas: 'Marcas',
-    mnCedoT: 'Formatura precoce: mais da metade dos concluintes se formou até a metade do prazo',
+    mnCedoT: 'Formatura precoce (cursos de 5 anos ou mais): mais da metade dos concluintes se formou até a metade do prazo',
     mnZeroT: 'Turma com 30 ou mais ingressantes e nenhum desistente',
     mnIndT: 'Entrada indireta: metade ou mais dos ingressantes não entrou diretamente no curso; a evasão parece menor do que é',
     mnCsv: 'Menor evasão',

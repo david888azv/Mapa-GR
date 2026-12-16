@@ -12,3 +12,7 @@ __pycache__/
 # Estado local dos vigias de dados abertos (build/vigia_inep_dados.py)
 build/vigia_inep_estado.json
 build/vigia_inep.log
+
+# Censo: microdados e saídas do pipeline ficam fora do repositório
+censo_sup/cache/
+censo_sup/out/

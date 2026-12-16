@@ -158,9 +158,11 @@ for c in cursos_ni:
 # ---------- Load real ----------
 censo = json.loads(CENSO_PATH.read_text())
 tot_real_nacional = censo["totais_nacionais_por_ano"][ANO_REF]["mat"]
-rows_ga_mod_grau = censo["agregacoes_por_ano"]["por_ga_mod_grau"][ANO_REF]
-rows_uf_ga_mod_grau = censo["agregacoes_por_ano"]["por_uf_ga_mod_grau"][ANO_REF]
-rows_reg_ga_mod_grau = censo["agregacoes_por_ano"]["por_reg_ga_mod_grau"][ANO_REF]
+# v2.16.1: uma tabela por ano, em colunas (uf, ga, cat_adm, mod, grau e as métricas)
+_t = censo["tabela_por_ano"][ANO_REF]
+_uf_regiao = censo["referencias"]["uf_regiao"]
+rows = [dict(zip(_t, v), regiao=_uf_regiao.get(v[0], "EX")) for v in zip(*_t.values())]
+rows_ga_mod_grau = rows_uf_ga_mod_grau = rows_reg_ga_mod_grau = rows
 
 real_por_censo_slug = defaultdict(int)
 real_por_mod = defaultdict(int)

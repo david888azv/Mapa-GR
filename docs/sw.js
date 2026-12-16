@@ -1,4 +1,4 @@
-const CACHE = 'mapa-gr-v2.16.0';
+const CACHE = 'mapa-gr-v2.16.1';
 
 // Essential assets cached on install
 const CORE_ASSETS = [
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (e) => {
         const fetchPromise = fetch(req).then((res) => {
           if (res && res.status === 200) cache.put(req, res.clone());
           return res;
-        }).catch(() => cached);
+        }).catch(() => cached || cache.match(req, { ignoreSearch: true }));   // ?v=: cai no pré-cache
         return cached || fetchPromise;
       })
     );

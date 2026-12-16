@@ -38,6 +38,10 @@ python auditoria_estimativa.py
 
 ## Resultados da auditoria (Censo 2023 como baseline)
 
+> Resultados com a base original (27.698 cursos), em que a fórmula foi calibrada. Com a base
+> da v2.16.1 (37.206 observações, mais ciclos) o mesmo script dá **+31,4 %** no total nacional:
+> nem o agregado serve mais sem recalibrar.
+
 | Dimensão | Qualidade | Observação |
 |---|---|---|
 | **Total nacional** | −1,5% ✓ | Excelente no agregado |
