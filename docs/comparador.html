@@ -552,8 +552,8 @@ function isPublica(ct) {
     return /^p[uú]blica/i.test((ct || '').trim());
 }
 
-// Ano mais recente COM CPC. Os ciclos parciais (2018 e Enade 2025, `_partial`)
-// não têm CPC nem IDD — e o de 2025 nem nota contínua —, então o ranking abaixo,
+// Ano mais recente COM CPC. Os ciclos parciais (2018, 2025 e 2026, `_partial`)
+// não têm CPC — e o modelo novo do Enade nem nota contínua —, então o ranking abaixo,
 // que ordena por CPC→ENADE→IDD, ficaria sem critério. Eles só entram quando o
 // curso não tem nenhum ciclo completo. Sem isto, a partir da v2.9.0 toda
 // licenciatura e a Medicina passariam do CPC 2021/2023 para o Enade 2025.

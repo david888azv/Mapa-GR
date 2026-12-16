@@ -3,7 +3,7 @@
 **Monitoramento e Análise da Formação Acadêmica na Graduação**
 
 Sistema interativo e gratuito para explorar a qualidade da graduação brasileira pelos
-indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **52.390 cursos** de todas as
+indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **61.453 cursos** de todas as
 9 grandes áreas do conhecimento.
 
 ### 🔗 Abrir o aplicativo: **https://david888azv.github.io/Mapa-GR/**
@@ -21,10 +21,11 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
 
 ## Escopo
 
-- **Cobertura**: 52.390 cursos de graduação, em 9 grandes áreas (Exatas, Biológicas,
+- **Cobertura**: 61.453 cursos de graduação, em 9 grandes áreas (Exatas, Biológicas,
   Engenharias, Agrárias, Saúde, Sociais Aplicadas, Humanas, Letras e Tecnólogos)
-- **Ciclos ENADE**: 2017, 2018, 2021, 2022, 2023 e 2025 (conforme a área). O de 2025
-  (licenciaturas e Medicina) segue o modelo novo do INEP: só o Conceito Enade, calculado pelo
+- **Ciclos ENADE**: 2017, 2018, 2021, 2022, 2023, 2025 e 2026 (conforme a área). Os de
+  2025 e 2026 ainda não têm CPC nem IDD. Bacharelados e tecnólogos de 2025 trazem nota contínua;
+  licenciaturas (2025) e Medicina (2025 e Enamed 2026) seguem o modelo novo do INEP: só o Conceito Enade, calculado pelo
   percentual de concluintes acima do padrão de proficiência, sem CPC nem IDD
 - **Censo da Educação Superior**: matrículas, ingressantes e concluintes, 2017–2024
 - **Evasão por curso** (v2.12; 12 turmas desde a v2.13): taxas de desistência, conclusão e
@@ -36,11 +37,11 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
   `build/gerar_evasao.py`. No recorte por curso, quem troca de curso conta como desistente
 - **Indicadores**: CPC, ENADE, IDD, IGC, % Doutores, Infraestrutura, Organização
   Didático-Pedagógica, Regime de Trabalho
-- **Instituição de referência** (v2.10): ao abrir, escolhe-se uma entre as **2.461
-  instituições** da base — 261 públicas, 2.072 privadas, 96 comunitárias ou confessionais e
-  32 especiais —, que passa a ser destacada (★) na comparação. Busca por sigla, nome, UF ou
+- **Instituição de referência** (v2.10): ao abrir, escolhe-se uma entre as **2.593
+  instituições** da base — 260 públicas, 2.190 privadas, 109 comunitárias ou confessionais e
+  34 especiais —, que passa a ser destacada (★) na comparação. Busca por sigla, nome, UF ou
   categoria; link direto por sigla (`?ies=UFMG`, `?ies=UNIEURO`) ou pelo código da IES do
-  INEP (`?ies=1113`), obrigatório nas 170 siglas usadas por mais de uma instituição. O
+  INEP (`?ies=1113`), obrigatório nas 176 siglas usadas por mais de uma instituição. O
   seletor define só o destaque: os cursos de **todas** as instituições sempre entram na
   análise. Até a v2.9 só as públicas eram selecionáveis.
 - **Códigos e-MEC** (v2.6): cada linha do ranking traz os códigos e-MEC da **IES** e do
@@ -54,9 +55,9 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
 - **Funciona offline** (PWA) e não coleta dados de quem usa — o botão de sugestões não muda
   isso: só sai daqui o que a pessoa escrever, de propósito, no formulário
 
-> A **USP só aparece no ciclo 2025**: até 2023 não participava do ENADE e não tem uma única
-> linha nos Indicadores de Qualidade do INEP — ausência da fonte. No Enade 2025 das licenciaturas
-> e da Medicina ela entra, com 29 cursos.
+> A **USP só aparece a partir do ciclo 2025**: até 2023 não participava do ENADE e não tem uma única
+> linha nos Indicadores de Qualidade do INEP — ausência da fonte. Em 2025 ela entra,
+> com 47 cursos, e no Enamed 2026, com os 3 de Medicina.
 
 ## Distinção MAPA-PG × MAPA-GR
 
@@ -86,7 +87,7 @@ mapa-gr/
 ├── help-doc.html            # documentação
 ├── gerar_mapa_gr.py         # script de extração dos XLSX do INEP
 ├── build/
-│   └── gerar_ies.py         # índice das 2.461 IES, públicas e privadas (seletor de referência)
+│   └── gerar_ies.py         # índice das 2.593 IES, públicas e privadas (seletor de referência)
 ├── docs/                    # PWA servida pelo GitHub Pages
 │   ├── index.html
 │   ├── manifest.json
