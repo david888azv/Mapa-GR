@@ -3,7 +3,7 @@
 **Monitoramento e Análise da Formação Acadêmica na Graduação**
 
 Sistema interativo e gratuito para explorar a qualidade da graduação brasileira pelos
-indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **61.453 cursos** de todas as
+indicadores do **INEP/SINAES** — CPC, ENADE, IDD e IGC — em **34.844 cursos** (61.453 avaliações) de todas as
 9 grandes áreas do conhecimento.
 
 ### 🔗 Abrir o aplicativo: **https://david888azv.github.io/Mapa-GR/**
@@ -21,9 +21,9 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
 
 ## Escopo
 
-- **Cobertura**: 61.453 cursos de graduação, em 9 grandes áreas (Exatas, Biológicas,
+- **Cobertura**: 34.844 cursos de graduação (61.453 avaliações, uma por curso e ciclo), em 9 grandes áreas (Exatas, Biológicas,
   Engenharias, Agrárias, Saúde, Sociais Aplicadas, Humanas, Letras e Tecnólogos)
-- **Ciclos ENADE**: 2017, 2018, 2021, 2022, 2023, 2025 e 2026 (conforme a área). Os de
+- **Ciclos ENADE**: 2017, 2018, 2021, 2022, 2023, 2025 e 2026 (conforme a área); o ciclo 2019 ainda não está na base. Os de
   2025 e 2026 ainda não têm CPC nem IDD. Bacharelados e tecnólogos de 2025 trazem nota contínua;
   licenciaturas (2025) e Medicina (2025 e Enamed 2026) seguem o modelo novo do INEP: só o Conceito Enade, calculado pelo
   percentual de concluintes acima do padrão de proficiência, sem CPC nem IDD
@@ -31,7 +31,7 @@ Parte do projeto de divulgação científica **DA ciência** — https://dacienc
 - **Evasão por curso** (v2.12; 12 turmas desde a v2.13): taxas de desistência, conclusão e
   permanência das turmas de ingresso de 2010 a 2021, cada uma acompanhada por até 10 anos (até
   2019–2025, conforme a turma) pelos *Indicadores de Trajetória da Educação Superior* do INEP, em
-  32.716 cursos (83–92 % dos ingressantes, conforme a turma); turmas marcadas são somadas e cada
+  33.752 cursos (83–92 % dos ingressantes, conforme a turma); turmas marcadas são somadas e cada
   uma vem de `docs/dados/evasao_<turma>.json`. Três momentos (1º ano, prazo do curso, fim do acompanhamento),
   recortes por área, UF, rede e IES, evasão × CPC e lista de cursos. Gerado por
   `build/gerar_evasao.py`. No recorte por curso, quem troca de curso conta como desistente

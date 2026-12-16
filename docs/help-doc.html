@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAPA-GR v2.15.0 — Documentação e Fontes de Dados</title>
+<title>MAPA-GR v2.15.1 — Documentação e Fontes de Dados</title>
 <meta name="description" content="Documentação do MAPA-GR: metodologia, glossário dos indicadores do SINAES (CPC, ENADE, IDD, IGC) e fontes de dados públicas do INEP.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="David L. Azevedo">
@@ -86,13 +86,13 @@ a{color:#2563EB;}
 <div class="header">
     <div class="left">
         <a class="brand" href="https://daciencia.org" target="_blank" rel="noopener" title="DA ciência — daciencia.org"><img src="mark-da-ciencia.png" alt="DA ciência" width="232" height="233"></a>
-        <h1><em>MAPA-GR</em> — Documentação v2.15.0</h1>
+        <h1><em>MAPA-GR</em> — Documentação v2.15.1</h1>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
         <div class="meta">
             <div class="langsel"><span class="cur" aria-current="true">PT</span><a href="en/help-doc.html" hreflang="en" lang="en">EN</a></div>
             <div>Prof. David L. Azevedo</div>
-            <div>v2.15.0 — Dezembro 2026</div>
+            <div>v2.15.1 — Dezembro 2026</div>
         </div>
         <button onclick="window.close(); if(!window.closed) window.location.href='index.html';"
             style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.3);"
@@ -219,8 +219,8 @@ a{color:#2563EB;}
     <p>Logo após o <strong>"Concordo"</strong>, escolha a <strong>instituição de referência</strong> — uma das <strong>2.593 instituições</strong> da base, públicas ou privadas. Use a <strong>busca por sigla, nome, UF ou categoria</strong> (ex.: <code>UEMA</code>, <code>UFMG</code>, "federal de minas", <code>privada</code>, <code>DF</code>) e clique em <strong>OK</strong>. A instituição escolhida passa a ser <strong>destacada em rosa (★)</strong> em todos os gráficos, na tabela e no relatório, comparada aos demais cursos de cada área. Link direto: <code>?ies=SIGLA</code> ou, nas 176 siglas usadas por mais de uma instituição, <code>?ies=</code> seguido do código da IES no INEP (ex.: <code>?ies=568</code>).</p>
     <ul style="padding-left:20px;font-size:13px;line-height:2;">
         <li><strong>Trocar referência:</strong> use o botão <strong>"↺ Trocar instituição de referência"</strong> no topo da barra lateral, a qualquer momento.</li>
-        <li><strong>Etiqueta de esfera:</strong> cada opção da lista mostra se a instituição é <strong>federal</strong>, <strong>estadual</strong> ou <strong>municipal</strong>. As 7 instituições sem sigla no cadastro do INEP aparecem pelo nome.</li>
-        <li><strong>Link direto:</strong> acrescente <code>?ies=SIGLA</code> à URL (ex.: <code>?ies=UFMG</code>) para abrir já com a referência escolhida, sem passar pelo seletor — ideal para compartilhar. Também vale o <strong>código da IES do INEP</strong> (ex.: <code>?ies=568</code>), que é a forma <strong>não ambígua</strong>: a sigla <code>FATEC</code>, por exemplo, pertence a 5 instituições distintas, e por sigla abre-se a primeira delas.</li>
+        <li><strong>Etiqueta de esfera:</strong> cada opção da lista mostra se a instituição é <strong>federal</strong>, <strong>estadual</strong>, <strong>municipal</strong>, <strong>privada</strong> (com ou sem fins lucrativos), <strong>comunitária/confessional</strong> ou <strong>especial</strong>. As 363 instituições sem sigla no cadastro do INEP aparecem pelo nome.</li>
+        <li><strong>Link direto:</strong> acrescente <code>?ies=SIGLA</code> à URL (ex.: <code>?ies=UFMG</code>) para abrir já com a referência escolhida, sem passar pelo seletor — ideal para compartilhar. Também vale o <strong>código da IES do INEP</strong> (ex.: <code>?ies=568</code>), que é a forma <strong>não ambígua</strong>: a sigla <code>FATEC</code>, por exemplo, pertence a 11 instituições distintas, e por sigla abre-se a que tem mais cursos.</li>
     </ul>
 
     <h3>2. Abas no topo</h3>
@@ -228,12 +228,12 @@ a{color:#2563EB;}
 
     <h3>3. Filtros (Barra Lateral)</h3>
     <ul style="padding-left:20px;font-size:13px;line-height:2;">
-        <li><strong>Busca (global):</strong> campo de texto que varre as <strong>9 grandes áreas</strong> (não só a aba atual), <strong>acento-insensível</strong>, casando <strong>sigla da IES, nome real do curso, área ENADE, nome da IES e município</strong>. Vários termos separados por espaço combinam com <strong>"E"</strong>: <code>ufpe biomedica</code> acha exatamente a Engenharia Biomédica da UFPE; <code>biomedica</code> sozinho lista todas. Cursos sem exame ENADE próprio (ex.: Engenharia Biomédica, avaliada sob a área genérica "ENGENHARIA") são encontrados pelo nome. Em modo de busca, os filtros de <strong>Área, Ciclo e UF</strong> (específicos da aba) não se aplicam.</li>
+        <li><strong>Busca (global):</strong> campo de texto que varre as <strong>9 grandes áreas</strong> (não só a aba atual), <strong>acento-insensível</strong>, casando <strong>sigla da IES, nome real do curso, área ENADE, nome da IES e município</strong>. Vários termos separados por espaço combinam com <strong>"E"</strong>: <code>ufpe biomedica</code> acha exatamente a Engenharia Biomédica da UFPE; <code>biomedica</code> sozinho lista todas. Cursos sem exame ENADE próprio (ex.: Engenharia Biomédica, avaliada sob a área genérica "ENGENHARIA") são encontrados pelo nome. Em modo de busca, os filtros de <strong>Área, Ciclo e UF</strong> só valem quando você desmarca alguma opção; com tudo marcado, a busca cobre todas as áreas, ciclos e UFs.</li>
         <li><strong>Área:</strong> Multisseleção das <strong>áreas de avaliação do ENADE</strong> dentro da grande área atual — é a <strong>unidade de comparação</strong> do INEP. Nomes de curso não aparecem aqui (para achar um curso pelo nome, use a busca acima).</li>
         <li><strong>Ciclo:</strong> Anos ENADE disponíveis para a grande área</li>
         <li><strong>Grau:</strong> Licenciatura, Bacharelado, Tecnólogo/Outro</li>
         <li><strong>Modalidade:</strong> Presencial e/ou EAD</li>
-        <li><strong>Categoria:</strong> Pública Federal/Estadual/Municipal, Privada com/sem fins, Especial</li>
+        <li><strong>Categoria:</strong> Pública Federal/Estadual/Municipal, Privada com/sem fins, Comunitária/Confessional, Especial</li>
         <li><strong>Faixa:</strong> 1 a 5 (CPC ou ENADE para ciclos sem CPC composto)</li>
         <li><strong>Região:</strong> Norte, Nordeste, Centro-Oeste, Sudeste, Sul</li>
         <li><strong>Métrica principal:</strong> CPC, ENADE, IDD, % Doutores, % Mestres, Regime, Infraestrutura</li>
@@ -254,7 +254,7 @@ a{color:#2563EB;}
     <div class="warn-box" style="text-align:justify;">
         <strong>Os códigos e-MEC são um retrato do momento da inscrição no ENADE</strong>, não o estado atual do cadastro. É o que o próprio INEP declara na planilha de origem: <em>"Nome, sigla, Organização Acadêmica, Categoria Administrativa e código e-MEC da IES são divulgados considerando o status de cada dado no momento da inscrição no Enade"</em>. Por isso o código vem sempre <strong>ao lado do ano do ciclo</strong> — e por isso pode divergir de uma consulta feita hoje no e-MEC.
         <br><br>
-        A divergência não é rara nem é erro: na base do MAPA-GR, <strong>214 códigos de curso</strong> aparecem sob mais de uma instituição ao longo dos ciclos, e <strong>339 códigos de IES</strong> aparecem com mais de uma sigla. O caso típico é o desmembramento — o curso de código <code>1188880</code>, por exemplo, aparece sob a UFMT (<code>ci=1</code>) num ciclo e sob a UFR de Rondonópolis (<code>ci=25352</code>) noutro, porque a instituição mudou entre um ENADE e o seguinte. O par exibido é fiel ao ciclo daquela linha.
+        A divergência não é rara nem é erro: na base do MAPA-GR, <strong>296 códigos de curso</strong> aparecem sob mais de uma instituição ao longo dos ciclos, e <strong>308 códigos de IES</strong> aparecem com mais de uma sigla. O caso típico é o desmembramento — o curso de código <code>1188880</code>, por exemplo, aparece sob a UFMT (<code>ci=1</code>) num ciclo e sob a UFR de Rondonópolis (<code>ci=25352</code>) noutro, porque a instituição mudou entre um ENADE e o seguinte. O par exibido é fiel ao ciclo daquela linha.
     </div>
 
     <div class="info-box" style="text-align:justify;">
@@ -262,11 +262,11 @@ a{color:#2563EB;}
     </div>
 
     <div class="warn-box" style="text-align:justify;">
-        <strong>Ciclo 2018 (Sociais Aplicadas + Humanas):</strong> Para o ciclo ENADE 2018 (Administração, Direito, Contábeis, Psicologia e outras), o INEP <strong>não publicou o CPC composto completo</strong> — apenas o Conceito ENADE e o IDD. Para esses cursos, o MAPA-GR usa a faixa ENADE (1-5) como proxy, e indicadores como % Doutores, Infraestrutura, Regime de Trabalho <strong>não estão disponíveis</strong>. Os cursos afetados aparecem marcados com aviso "sem CPC composto".
+        <strong>Ciclo 2019 — fora da base:</strong> o INEP avaliou em 2019 as Engenharias, a Saúde, as Agrárias e parte dos tecnólogos (8.368 cursos, com CPC). O MAPA-GR <strong>ainda não inclui esse ciclo</strong>: nas Engenharias, a comparação no tempo salta de 2017 para 2023; as Agrárias têm só 2023; e os cursos avaliados só em 2019 não aparecem.
     </div>
 
     <div class="warn-box" style="text-align:justify;">
-        <strong>Ciclo 2025 (bacharelados + tecnólogos) — nota contínua, sem CPC:</strong> em 10/12/2026 o INEP publicou o Conceito Enade 2025 de 8.711 cursos de Administração, Ciências Contábeis, Ciências Econômicas, Design, Direito, Jornalismo, Psicologia, Publicidade e Propaganda, Relações Internacionais e oito áreas de tecnólogo. Eles têm <strong>nota contínua</strong> (0 a 5), não percentual, mas ainda não têm CPC nem IDD. O MAPA-GR os trata como os de 2018: a faixa ENADE entra como proxy e eles aparecem marcados "sem CPC composto". Para ranqueá-los, use a métrica <em>ENADE contínuo</em>.
+        <strong>Ciclo 2025 (bacharelados + tecnólogos) — nota contínua, sem CPC:</strong> em 10/12/2026 o INEP publicou o Conceito Enade 2025 de 8.711 cursos de Administração, Ciências Contábeis, Ciências Econômicas, Design, Direito, Jornalismo, Psicologia, Publicidade e Propaganda, Relações Internacionais e oito áreas de tecnólogo. Eles têm <strong>nota contínua</strong> (0 a 5), não percentual, mas ainda não têm CPC nem IDD. O MAPA-GR os trata como ciclo parcial: a faixa ENADE entra como proxy e eles aparecem marcados "sem CPC composto". Para ranqueá-los, use a métrica <em>ENADE contínuo</em>.
     </div>
 
     <div class="warn-box" style="text-align:justify;">
@@ -402,7 +402,7 @@ a{color:#2563EB;}
         </tr>
         <tr>
             <td><strong>Cobertura</strong></td>
-            <td>~61 mil cursos que participaram do ENADE nos ciclos 2017, 2018, 2021, 2022, 2023, 2025 e 2026</td>
+            <td>34.844 cursos (61.453 avaliações) que participaram do ENADE nos ciclos 2017, 2018, 2021, 2022, 2023, 2025 e 2026</td>
             <td>~720 mil linhas de curso×IES×modalidade (&#8776; 10,23 milhões de matrículas em 2024)</td>
         </tr>
         <tr>
@@ -455,7 +455,7 @@ a{color:#2563EB;}
     <div class="info-box">
         <strong>Portal:</strong> <a href="https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos" target="_blank">gov.br/inep/pt-br/acesso-a-informacao/dados-abertos</a><br>
         <strong>Licença:</strong> Dados abertos governamentais — Lei n. 12.527/2011<br>
-        <strong>Total:</strong> 47.094 cursos em 9 grandes áreas
+        <strong>Total:</strong> 61.453 avaliações de 34.844 cursos, em 9 grandes áreas
     </div>
 </div>
 
@@ -464,8 +464,8 @@ a{color:#2563EB;}
     <table>
         <tr><th>Ano</th><th>URL</th><th>Cursos</th><th>Cobertura</th></tr>
         <tr><td><strong>2017</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/igc_cpc/2018/resultado_cpc_2017.xlsx" target="_blank" style="word-break:break-all;">resultado_cpc_2017.xlsx</a></td><td>10.570</td><td>Licenciaturas + Engenharias pré-COVID</td></tr>
-        <tr><td><strong>2018</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/legislacao/2019/resultados_conceito_enade_2018.xlsx" target="_blank" style="word-break:break-all;">resultados_conceito_enade_2018.xlsx</a></td><td>8.821</td><td>Adm, Dir, Contábeis, Psicologia etc. — <strong>sem CPC composto</strong></td></tr>
-        <tr><td><strong>2021</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2021/CPC_2021.xlsx" target="_blank" style="word-break:break-all;">CPC_2021.xlsx</a></td><td>8.000</td><td>Licenciaturas pós-COVID</td></tr>
+        <tr><td><strong>2018</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/legislacao/2019/resultados_conceito_enade_2018.xlsx" target="_blank" style="word-break:break-all;">resultados_conceito_enade_2018.xlsx</a><br><a href="https://download.inep.gov.br/educacao_superior/igc_cpc/2018/portal_CPC_edicao2018.xlsx" target="_blank" style="word-break:break-all;">portal_CPC_edicao2018.xlsx</a></td><td>8.821</td><td>Adm, Dir, Contábeis, Psicologia etc. CPC e componentes vêm da segunda planilha</td></tr>
+        <tr><td><strong>2021</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2021/CPC_2021.xlsx" target="_blank" style="word-break:break-all;">CPC_2021.xlsx</a></td><td>7.997</td><td>Licenciaturas pós-COVID</td></tr>
         <tr><td><strong>2022</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2022/cpc_2022.xlsx" target="_blank" style="word-break:break-all;">cpc_2022.xlsx</a></td><td>9.891</td><td>Sociais Aplicadas pós-COVID com CPC completo</td></tr>
         <tr><td><strong>2023</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2023/CPC_2023.xlsx" target="_blank" style="word-break:break-all;">CPC_2023.xlsx</a></td><td>9.812</td><td>Engenharias, Saúde, Agrárias</td></tr>
         <tr><td><strong>2025</strong></td><td><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2025/conceito_enade_licenciaturas.xlsx" target="_blank" style="word-break:break-all;">conceito_enade_licenciaturas.xlsx</a><br><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2025/conceito_enade_medicina_2025.xlsx" target="_blank" style="word-break:break-all;">conceito_enade_medicina_2025.xlsx</a><br><a href="https://download.inep.gov.br/educacao_superior/indicadores/resultados/2025/planilha_de_divulgacao_conceito_enade_bacharelados_e_tecnologos_2025.xlsx" target="_blank" style="word-break:break-all;">planilha_de_divulgacao_conceito_enade_bacharelados_e_tecnologos_2025.xlsx</a></td><td>14.010</td><td>Licenciaturas (4.948) e Medicina (351), com Conceito Enade no modelo novo; bacharelados (6.199) e tecnólogos (2.512), com nota contínua — <strong>sem CPC nem IDD</strong></td></tr>
@@ -494,18 +494,18 @@ a{color:#2563EB;}
     <p>Fonte da página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a>, desde a v2.12.0. O INEP acompanha cada turma de ingressantes, curso a curso, ano a ano, e conta quem concluiu, quem desistiu, quem faleceu e quem continua matriculado. O MAPA-GR usa as turmas que ingressaram de <strong>2010</strong> a <strong>2021</strong> (desde a v2.13.0; antes, só 2016 e 2017), cada uma acompanhada até o último ano da sua edição: 10 anos nas turmas de 2010 a 2016 e menos nas mais recentes (5 anos na de 2021). Os cursos são casados com os do painel pelo código e-MEC.</p>
     <table>
         <tr><th>Turma</th><th>Acompanhada até (anos)</th><th>Arquivo</th><th>Cursos (INEP)</th><th>Cursos no MAPA-GR</th><th>Ingressantes cobertos</th></tr>
-        <tr><td><strong>2010</strong></td><td>2019 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/Indicadores_Educacionais_Indicadores_Fluxo_Educacao_Superior_2010_2019.zip" target="_blank" style="word-break:break-all;">Indicadores_Educacionais_Indicadores_Fluxo_Educacao_Superior_2010_2019.zip</a></td><td>25.923</td><td>17.907</td><td>82,6 %</td></tr>
-        <tr><td><strong>2011</strong></td><td>2020 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/Indicadores_Fluxo_ES_2011_2020.zip" target="_blank" style="word-break:break-all;">Indicadores_Fluxo_ES_2011_2020.zip</a></td><td>25.966</td><td>19.005</td><td>85,6 %</td></tr>
-        <tr><td><strong>2012</strong></td><td>2021 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/Indicadores_Fluxo_ES_2012_2021.zip" target="_blank" style="word-break:break-all;">Indicadores_Fluxo_ES_2012_2021.zip</a></td><td>26.831</td><td>20.176</td><td>87,5 %</td></tr>
-        <tr><td><strong>2013</strong></td><td>2022 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_fluxo_es_2013-2022.zip" target="_blank" style="word-break:break-all;">indicadores_fluxo_es_2013-2022.zip</a></td><td>26.695</td><td>21.108</td><td>89,5 %</td></tr>
-        <tr><td><strong>2014</strong></td><td>2023 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_fluxo_es_2014-2023.zip" target="_blank" style="word-break:break-all;">indicadores_fluxo_es_2014-2023.zip</a></td><td>27.394</td><td>22.345</td><td>91,1 %</td></tr>
-        <tr><td><strong>2015</strong></td><td>2024 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2015_2024.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2015_2024.zip</a></td><td>28.143</td><td>23.353</td><td>91,6 %</td></tr>
-        <tr><td><strong>2016</strong></td><td>2025 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2016-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2016-2025.zip</a></td><td>29.244</td><td>24.473</td><td>92,1 %</td></tr>
-        <tr><td><strong>2017</strong></td><td>2025 (9)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2017-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2017-2025.zip</a></td><td>30.902</td><td>25.836</td><td>91,5 %</td></tr>
-        <tr><td><strong>2018</strong></td><td>2025 (8)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2018-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2018-2025.zip</a></td><td>32.889</td><td>27.058</td><td>90,5 %</td></tr>
-        <tr><td><strong>2019</strong></td><td>2025 (7)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2019-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2019-2025.zip</a></td><td>34.470</td><td>27.882</td><td>88,8 %</td></tr>
-        <tr><td><strong>2020</strong></td><td>2025 (6)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2020-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2020-2025.zip</a></td><td>34.830</td><td>27.524</td><td>86,3 %</td></tr>
-        <tr><td><strong>2021</strong></td><td>2025 (5)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2021-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2021-2025.zip</a></td><td>33.862</td><td>25.785</td><td>82,7 %</td></tr>
+        <tr><td><strong>2010</strong></td><td>2019 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/Indicadores_Educacionais_Indicadores_Fluxo_Educacao_Superior_2010_2019.zip" target="_blank" style="word-break:break-all;">Indicadores_Educacionais_Indicadores_Fluxo_Educacao_Superior_2010_2019.zip</a></td><td>25.923</td><td>17.938</td><td>82,8 %</td></tr>
+        <tr><td><strong>2011</strong></td><td>2020 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/Indicadores_Fluxo_ES_2011_2020.zip" target="_blank" style="word-break:break-all;">Indicadores_Fluxo_ES_2011_2020.zip</a></td><td>25.966</td><td>19.034</td><td>85,8 %</td></tr>
+        <tr><td><strong>2012</strong></td><td>2021 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/Indicadores_Fluxo_ES_2012_2021.zip" target="_blank" style="word-break:break-all;">Indicadores_Fluxo_ES_2012_2021.zip</a></td><td>26.831</td><td>20.212</td><td>87,6 %</td></tr>
+        <tr><td><strong>2013</strong></td><td>2022 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_fluxo_es_2013-2022.zip" target="_blank" style="word-break:break-all;">indicadores_fluxo_es_2013-2022.zip</a></td><td>26.695</td><td>21.145</td><td>89,6 %</td></tr>
+        <tr><td><strong>2014</strong></td><td>2023 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_fluxo_es_2014-2023.zip" target="_blank" style="word-break:break-all;">indicadores_fluxo_es_2014-2023.zip</a></td><td>27.394</td><td>22.380</td><td>91,2 %</td></tr>
+        <tr><td><strong>2015</strong></td><td>2024 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2015_2024.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2015_2024.zip</a></td><td>28.143</td><td>23.382</td><td>91,7 %</td></tr>
+        <tr><td><strong>2016</strong></td><td>2025 (10)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2016-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2016-2025.zip</a></td><td>29.244</td><td>24.512</td><td>92,2 %</td></tr>
+        <tr><td><strong>2017</strong></td><td>2025 (9)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2017-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2017-2025.zip</a></td><td>30.902</td><td>25.884</td><td>91,6 %</td></tr>
+        <tr><td><strong>2018</strong></td><td>2025 (8)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2018-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2018-2025.zip</a></td><td>32.889</td><td>27.162</td><td>90,7 %</td></tr>
+        <tr><td><strong>2019</strong></td><td>2025 (7)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2019-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2019-2025.zip</a></td><td>34.470</td><td>28.319</td><td>89,7 %</td></tr>
+        <tr><td><strong>2020</strong></td><td>2025 (6)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2020-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2020-2025.zip</a></td><td>34.830</td><td>28.204</td><td>87,6 %</td></tr>
+        <tr><td><strong>2021</strong></td><td>2025 (5)</td><td><a href="https://download.inep.gov.br/informacoes_estatisticas/indicadores_educacionais/indicadores_trajetoria_es_2021-2025.zip" target="_blank" style="word-break:break-all;">indicadores_trajetoria_es_2021-2025.zip</a></td><td>33.862</td><td>26.753</td><td>84,4 %</td></tr>
     </table>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Taxas.</strong> Taxa de desistência acumulada (TDA) = desistentes / (ingressantes − falecidos); a de conclusão (TCA) é a mesma conta com os concluintes; o que sobra são os que ainda estão matriculados. A página mostra três momentos: o fim do 1º ano, o fim do prazo de integralização do curso e o fim do acompanhamento da turma. Quando o prazo do curso termina depois do fim do acompanhamento (comum nas turmas recentes), o curso fica de fora da taxa no prazo. Ao somar cursos (por área, UF, rede etc.), somam-se as contagens e a taxa é recalculada, como o INEP faz; conferido na geração: a conta reproduz, curso a curso, a TDA e a TCA publicadas.</p>
     <p style="font-size:12px;color:var(--txt2);margin-top:8px;"><strong>Cuidados de leitura.</strong> (1) No recorte por curso, quem <strong>troca de curso</strong>, mesmo dentro da mesma instituição, conta como desistente (metodologia do INEP): a taxa mede a saída do curso, não do ensino superior. (2) Ficam de fora os cursos que nunca fizeram Enade, porque não estão no MAPA-GR (de 8 % a 17 % dos ingressantes, conforme a turma). (3) Turmas pequenas dão taxas instáveis: por padrão a lista de cursos e a correlação com o CPC só usam cursos com pelo menos 20 ingressantes. (4) O CPC é o do ciclo mais recente do curso que tem CPC, medido durante ou depois da trajetória da turma: a relação com a evasão é correlação, não causa. (5) Na aba <strong>Menor evasão</strong> (v2.14.0), evasão baixa não prova qualidade: seleção na entrada, perfil dos alunos e forma de ingresso pesam. A marca ‡ indica os cursos com prazo de 5 anos ou mais em que, nas turmas de 2010 a 2017 somadas, mais da metade dos concluintes (30 ou mais) se formou até a metade do prazo. A marca § (v2.14.1) indica <strong>entrada indireta</strong>: metade ou mais dos ingressantes das turmas somadas não consta como ingressante do curso no Censo da Educação Superior do ano de entrada, em geral porque chegou depois de um ciclo comum (Área Básica de Ingresso) ou por outro código de curso. O INEP não conta quem sai antes dessa chegada, e a evasão do curso fica subestimada. Sem dados do Censo para ao menos metade dos ingressantes, o curso não é avaliado. Gerado por <code>build/gerar_evasao.py</code>.</p>
@@ -521,7 +521,8 @@ a{color:#2563EB;}
     <h3>Totais Gerais</h3>
     <table>
         <tr><th>Métrica</th><th>Valor</th></tr>
-        <tr><td><strong>Total de cursos avaliados</strong></td><td>61.453</td></tr>
+        <tr><td><strong>Cursos distintos</strong></td><td>34.844</td></tr>
+        <tr><td><strong>Avaliações (curso × ciclo)</strong></td><td>61.453</td></tr>
         <tr><td><strong>IES distintas</strong></td><td>2.593</td></tr>
         <tr><td><strong>Alunos inscritos (ni)</strong></td><td>3.435.833</td></tr>
         <tr><td><strong>Participantes ENADE (np)</strong></td><td>2.613.216</td></tr>
@@ -556,7 +557,7 @@ a{color:#2563EB;}
     </table>
 
     <div class="info-box">
-        <strong>Nota:</strong> Os campos "Inscritos" (ni) e "Participantes" (np) referem-se aos alunos <strong>concluintes</strong> inscritos e que efetivamente participaram do ENADE em cada ciclo, <strong>não</strong> ao total de matriculados na instituição. Totais acumulados ao longo de 7 ciclos (2017–2026).
+        <strong>Nota:</strong> Os campos "Inscritos" (ni) e "Participantes" (np) referem-se aos alunos <strong>concluintes</strong> inscritos e que efetivamente participaram do ENADE em cada ciclo, <strong>não</strong> ao total de matriculados na instituição. Totais acumulados ao longo de 7 ciclos (2017–2026). Nas tabelas por área e por ciclo, a coluna “Cursos” conta avaliações: um curso avaliado em três ciclos entra três vezes.
     </div>
 
     <p style="margin-top:16px;text-align:center;">
@@ -605,6 +606,7 @@ a{color:#2563EB;}
         <tr><td><strong>v2.13.5</strong></td><td>2026-12-11</td><td><strong>Números dos eixos do Censo no formato brasileiro.</strong> Os eixos e rótulos dos gráficos da página Censo Ed. Superior seguiam o idioma do navegador e podiam mostrar 9,000,000 na página em português; agora mostram 9.000.000 (na página em inglês, 9,000,000).</td></tr>
         <tr><td><strong>v2.14.0</strong></td><td>2026-12-12</td><td><strong>Evasão: aba “Menor evasão”.</strong> A página <a href="evasao.html" style="color:var(--accent);font-weight:700;">Evasão por curso (INEP)</a> ganha uma aba com as áreas e os cursos em que menos alunos desistem: ranking por área de avaliação ou por nome do curso, os 3 primeiros cursos de cada grande área e a lista de cursos, com CSV próprio. Por padrão soma as turmas de 2013 a 2017, porque a taxa de uma turma só oscila muito, e só lista cursos com pelo menos 100 ingressantes e no máximo 10 % deles ainda matriculados. Duas marcas pedem cuidado na leitura: ‡ formatura precoce (mais da metade dos concluintes até a metade do prazo, sinal de aluno que entra com estudos já feitos) e † turma com 30 ou mais ingressantes e nenhum desistente.</td></tr>
         <tr><td><strong>v2.15.0</strong></td><td>2026-12-16</td><td><strong>Enade 2025 dos bacharelados e tecnólogos e Enamed 2026.</strong> Entram <strong>8.711 cursos</strong> do Enade 2025 (9 áreas de bacharelado, entre elas Administração, Direito e Psicologia, e 8 de tecnólogo; INEP, 10/12/2026) e os <strong>352 cursos de Medicina do Enamed 2026</strong> (INEP, 16/12/2026), que abre o ciclo 2026. A base passa a <strong>61.453 cursos</strong> e 2.593 instituições. O ciclo 2025 tem agora <strong>dois modelos</strong>: bacharelados e tecnólogos saem com <strong>nota contínua</strong> (0 a 5), como em 2018; licenciaturas e Medicina, com o percentual de concluintes igual ou acima do padrão. O aplicativo separa os dois nos avisos e na Distribuição por Faixa. Nenhum dos dois conjuntos tem CPC ou IDD, ainda não publicados. No CSV do Painel, a coluna <code>pct_concl_acima_padrao_2025</code> passa a se chamar <code>pct_concl_acima_padrao</code>. A página Evasão não mudou: ainda não inclui os cursos que entram na base nesta versão. Nenhum registro dos ciclos anteriores mudou.</td></tr>
+        <tr><td><strong>v2.15.1</strong></td><td>2026-12-16</td><td><strong>Revisão crítica da base, conferida registro a registro com as planilhas do INEP.</strong> (1) <strong>CPC 2018</strong>: o aplicativo dizia que o INEP não o havia publicado. Foi publicado em 2019. Os <strong>8.821 cursos</strong> do ciclo passam a ter a faixa CPC verdadeira (8.520 com CPC contínuo; 301 sem conceito) e os componentes; até a v2.15.0 aparecia no lugar a faixa ENADE, diferente da faixa CPC em <strong>4.270 cursos</strong>. (2) <strong>Evasão × CPC</strong>: 6.783 cursos usavam a faixa ENADE como se fosse CPC; agora só entra CPC. A página passa a incluir também os cursos que chegaram na v2.15.0 (33.752 no total). As taxas de evasão não mudam. (3) <strong>Comparador</strong>: cada curso vale pelo ciclo mais recente com CPC, escolhido antes das faixas mínimas. Antes, um curso abaixo do mínimo podia voltar pela faixa ENADE ou por um CPC antigo, e o mesmo curso podia ocupar duas posições do TOP 10. A faixa ENADE de ciclo sem CPC passa a vir marcada com <sup>E</sup>. (4) <strong>Cursos e avaliações</strong>: a base tem <strong>34.844 cursos</strong> e <strong>61.453 avaliações</strong> (um curso conta uma vez por ciclo); os textos chamavam as avaliações de cursos. (5) A Ajuda passa a dizer que o ciclo 2019 não está na base, e números desatualizados dela foram corrigidos.</td></tr>
         <tr><td><strong>v2.14.1</strong></td><td>2026-12-12</td><td><strong>Menor evasão: marca § de entrada indireta.</strong> Na aba “Menor evasão”, a marca § mostra os cursos em que metade ou mais dos ingressantes da turma não consta como ingressante do curso no Censo do ano de entrada: em geral chegaram depois de um ciclo comum (Área Básica de Ingresso) ou por outro código. Quem saiu antes disso não é contado pelo INEP, e a evasão parece menor do que é. Uma caixa permite ocultar esses cursos, e o CSV ganha a coluna <code>entrada_indireta</code>. As taxas não mudam.</td></tr>
         <tr><td><strong>v2.11.6</strong></td><td>2026-12-04</td><td><strong>Siglas maiores.</strong> As siglas das UFs nos gráficos de barras por UF voltam ao tamanho padrão (12 px); só giram quando falta espaço.</td></tr>
         <tr><td><strong>v2.11.5</strong></td><td>2026-12-04</td><td><strong>Rótulos das UFs.</strong> Os gráficos de barras por UF (Painel, Estatísticas e Censo) passam a mostrar a sigla de <strong>todos</strong> os estados; antes o Chart.js pulava rótulos quando o espaço era curto (no Nordeste, só PE, BA, RN, PI e AL apareciam). Com muitas UFs, as siglas giram em vez de sumir.</td></tr>
@@ -735,7 +737,7 @@ a{color:#2563EB;}
 </div>
 
 <div class="contact">
-    <strong>MAPA-GR</strong> v2.15.0 | Prof. David L. Azevedo |
+    <strong>MAPA-GR</strong> v2.15.1 | Prof. David L. Azevedo |
     <a href="mailto:contato@daciencia.org">contato@daciencia.org</a> |
     <a href="https://daciencia.org" target="_blank" rel="noopener">daciencia.org</a>
 </div>
